@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PAS Ganjil 1 Matematika Kelas 5 (KTSP) — 40 Soal &amp; Pembahasan Interaktif</title>
+  <meta name="description" content="Pembahasan lengkap dan simulasi interaktif 40 soal PAS Ganjil 1 Matematika Kelas 5 SD (KTSP - RTO-60V4F78): Sifat Operasi Hitung, Taksiran, FPB & KPK, Bilangan Bulat, Pangkat Dua, Waktu, Sudut, Jarak & Kecepatan." />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background,#f1f5f9)] text-[var(--foreground,#0f172a)] antialiased p-2 md:p-3 m-0">
+  <div class="max-w-7xl mx-auto flex flex-col gap-2.5 pb-16 lg:pb-4">
+
+    <!-- Top Header & Control Bar -->
+    <div class="bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] rounded-xl px-3 py-2.5 shadow-sm flex flex-col gap-2">
+      <!-- Row 1: Title, Package Code, Score, Timer, Table Modal & Theme -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] shrink-0">PAS GANJIL • 40 SOAL</span>
+          <div class="min-w-0">
+            <h1 class="text-xs sm:text-sm md:text-base font-bold tracking-tight truncate">PAS Ganjil 1 Matematika Kelas 5 (KTSP) • RTO-60V4F78</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 text-xs flex-wrap">
+          <div id="timer-box" class="hidden px-2.5 py-1 rounded-lg border border-[var(--primary,#2563eb)] bg-[var(--background,#f1f5f9)] font-mono font-bold text-[var(--primary,#2563eb)]">
+            ⏳ <span id="timer-display">01:30:00</span>
+          </div>
+          <div class="px-2.5 py-1 rounded-lg bg-[var(--background,#f1f5f9)] border border-[var(--border,#cbd5e1)] font-mono">
+            Benar: <strong id="stat-correct" class="text-[var(--success,#16a34a)]">0</strong>/<span id="stat-answered">0</span> (<strong id="stat-score" class="text-[var(--primary,#2563eb)]">0</strong>%)
+          </div>
+          <button onclick="toggleSummaryModal()" class="px-2.5 py-1 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] hover:bg-[var(--content,#e2e8f0)] font-semibold transition" title="Tabel Ringkasan 40 Soal">📋 Tabel 40 Soal</button>
+          <button onclick="toggleDark()" id="btn-theme" class="px-2 py-1 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] font-medium" title="Mode Gelap/Terang">🌗</button>
+        </div>
+      </div>
+
+      <!-- Row 2: Mode, Status Filter & Topic Filter -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-1.5 border-t border-[var(--border,#cbd5e1)]">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <div class="inline-flex rounded-lg border border-[var(--border,#cbd5e1)] p-0.5 bg-[var(--background,#f1f5f9)] shrink-0">
+            <button id="mode-review" onclick="activateReviewMode()" class="px-2.5 py-1 rounded font-medium transition">📖 Mode Pembahasan</button>
+            <button id="mode-practice" onclick="activatePracticeMode(false)" class="px-2.5 py-1 rounded font-medium transition">✍️ Mode Latihan</button>
+            <button id="mode-timer" onclick="activatePracticeMode(true)" class="px-2.5 py-1 rounded font-medium transition">⏱️ Ujian (90m)</button>
+          </div>
+
+          <div class="inline-flex rounded-lg border border-[var(--border,#cbd5e1)] p-0.5 bg-[var(--background,#f1f5f9)] shrink-0">
+            <button id="filter-all" onclick="setFilter('all')" class="px-2 py-1 rounded font-medium transition">Semua (40)</button>
+            <button id="filter-wrong" onclick="setFilter('wrong')" class="px-2 py-1 rounded font-medium transition">❌ Salah (0)</button>
+            <button id="filter-empty" onclick="setFilter('empty')" class="px-2 py-1 rounded font-medium transition">⚪ Kosong (40)</button>
+            <button id="filter-correct" onclick="setFilter('correct')" class="px-2 py-1 rounded font-medium transition">✅ Benar (0)</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label for="topic-select" class="text-[var(--muted-foreground,#475569)] font-medium shrink-0">Subbab:</label>
+          <select id="topic-select" onchange="setTopicFilter(this.value)" class="px-2 py-1 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-[var(--foreground,#0f172a)] text-xs font-medium">
+            <option value="all">Semua Subbab Materi (40 Soal)</option>
+            <option value="Sifat Operasi Hitung">1. Sifat-Sifat Operasi Hitung (No. 1–5)</option>
+            <option value="Pembulatan & Taksiran">2. Pembulatan &amp; Taksiran Hasil (No. 6–10)</option>
+            <option value="FPB dan KPK">3. FPB dan KPK (No. 11–15)</option>
+            <option value="Operasi Bilangan Bulat">4. Operasi Hitung Bilangan Bulat (No. 16–20)</option>
+            <option value="Perpangkatan Dua">5. Perpangkatan Dua / Kuadrat (No. 21–25)</option>
+            <option value="Pengukuran Waktu">6. Pengukuran Waktu (No. 26–30)</option>
+            <option value="Pengukuran Sudut">7. Pengukuran Sudut (No. 31–35)</option>
+            <option value="Jarak, Waktu & Kecepatan">8. Jarak, Waktu &amp; Kecepatan (No. 36–40)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Row 3: Number Strip 1-40 -->
+      <div class="flex items-center gap-1 pt-1.5 border-t border-[var(--border,#cbd5e1)] overflow-x-auto no-scrollbar">
+        <span class="text-xs font-bold text-[var(--muted-foreground,#475569)] shrink-0 mr-1">No:</span>
+        <div id="palette-strip" class="flex items-center gap-1 flex-1"></div>
+      </div>
+
+      <!-- Row 4 (Mobile Only): View Switcher -->
+      <div class="flex lg:hidden items-center gap-1 pt-1.5 border-t border-[var(--border,#cbd5e1)] text-xs">
+        <button id="mobview-split" onclick="setMobileView('split')" class="flex-1 py-1.5 rounded-lg font-semibold text-center transition">📱 Soal + Pembahasan</button>
+        <button id="mobview-question" onclick="setMobileView('question')" class="flex-1 py-1.5 rounded-lg font-semibold text-center transition">❓ Fokus Soal</button>
+        <button id="mobview-solution" onclick="setMobileView('solution')" class="flex-1 py-1.5 rounded-lg font-semibold text-center transition">🎓 Fokus Pembahasan</button>
+      </div>
+    </div>
+
+    <!-- Main Split Grid: Question (Left) + Detailed Solution (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
+      <div id="left-question-panel" class="lg:col-span-5 bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] rounded-xl p-3.5 flex flex-col justify-between gap-3 shadow-sm"></div>
+      <div id="right-solution-panel" class="lg:col-span-7 bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] rounded-xl p-3.5 flex flex-col justify-between gap-3 shadow-sm"></div>
+    </div>
+
+  </div>
+
+  <!-- Summary Table Modal (All 40 Questions Overview) -->
+  <div id="summary-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3">
+    <div class="bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] rounded-xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-[var(--border,#cbd5e1)] flex items-center justify-between">
+        <div>
+          <h2 class="text-sm md:text-base font-bold">📋 Tabel Ringkasan &amp; Kunci Jawaban 40 Soal PAS Ganjil Kelas 5</h2>
+          <p class="text-xs text-[var(--muted-foreground,#475569)]">Klik baris soal mana saja untuk langsung melompat ke pembahasan nomor tersebut.</p>
+        </div>
+        <button onclick="toggleSummaryModal()" class="px-2.5 py-1 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-bold">✕ Tutup</button>
+      </div>
+      <div id="summary-modal-body" class="p-3 overflow-y-auto text-xs space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <div id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--card,#ffffff)] border-t border-[var(--border,#cbd5e1)] px-3 py-2 flex items-center justify-between gap-2 shadow-lg"></div>
+
+  <script>
+    const CLOCK_SVG_34 = `
+      <div class="flex flex-col items-center justify-center p-2.5 my-1 rounded-xl border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)]">
+        <svg viewBox="0 0 160 160" class="w-32 h-32">
+          <circle cx="80" cy="80" r="70" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+          <text x="80" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">12</text>
+          <text x="137" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">3</text>
+          <text x="80" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">6</text>
+          <text x="23" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">9</text>
+          <!-- Yellow dots for 1,2,4,5,7,8,10,11 -->
+          <circle cx="109" cy="30" r="3.5" fill="#facc15" stroke="#eab308" stroke-width="0.8"/>
+          <circle cx="130" cy="51" r="3.5" fill="#facc15" stroke="#eab308" stroke-width="0.8"/>
+          <circle cx="130" cy="109" r="3.5" fill="#facc15" stroke="#eab308" stroke-width="0.8"/>
+          <circle cx="109" cy="130" r="3.5" fill="#facc15" stroke="#eab308" stroke-width="0.8"/>
+          <circle cx="51" cy="130" r="3.5" fill="#facc15" stroke="#eab308" stroke-width="0.8"/>
+          <circle cx="30" cy="109" r="3.5" fill="#facc15" stroke="#eab308" stroke-width="0.8"/>
+          <circle cx="30" cy="51" r="3.5" fill="#facc15" stroke="#eab308" stroke-width="0.8"/>
+          <circle cx="51" cy="30" r="3.5" fill="#facc15" stroke="#eab308" stroke-width="0.8"/>
+          <!-- Reflex angle arc (240 deg) -->
+          <path d="M 80 52 A 28 28 0 1 1 56 94" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="3 2"/>
+          <!-- Minute hand near 12 -->
+          <line x1="80" y1="80" x2="72" y2="32" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+          <!-- Hour hand pointing to 8 -->
+          <line x1="80" y1="80" x2="43" y2="101" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
+          <polygon points="37,105 46,96 48,104" fill="#2563eb"/>
+          <circle cx="80" cy="80" r="4.5" fill="#1e40af"/>
+        </svg>
+        <span class="text-xs text-[var(--muted-foreground,#475569)] mt-1">Ilustrasi Jam Soal No. 34 (Jarum pendek di 8, jarum panjang di 12)</span>
+      </div>
+    `;
+
+    const RHOMBUS_SVG_35 = `
+      <div class="flex flex-col items-center justify-center p-2.5 my-1 rounded-xl border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)]">
+        <svg viewBox="0 0 220 180" class="w-44 h-36">
+          <polygon points="110,22 178,92 110,162 42,92" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+          <!-- Arc at C (76 deg) -->
+          <path d="M 97 148 A 20 20 0 0 1 123 148" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="110" y="138" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">76°</text>
+          <!-- Arc at D (ADC) -->
+          <path d="M 55 78 A 20 20 0 0 1 55 106" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <text x="72" y="96" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">?</text>
+          <!-- Labels A, B, C, D -->
+          <text x="110" y="15" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">A</text>
+          <text x="188" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">B</text>
+          <text x="110" y="176" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">C</text>
+          <text x="30" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">D</text>
+        </svg>
+        <span class="text-xs text-[var(--muted-foreground,#475569)] mt-1">Belah Ketupat ABCD dengan ∠BCD = 76°</span>
+      </div>
+    `;
+
+    const QUESTIONS = [
+      {
+        num: 1,
+        qn_id: "tbGARf9RQq4",
+        topic: "Sifat Operasi Hitung",
+        difficulty: "Mudah",
+        q_id: "24 × (60 − 15) = (24 × 60) − (24 × 15)\nPenyelesaian soal tersebut menggunakan sifat operasi hitung ....",
+        options: [
+          { label: "A", text: "asosiatif" },
+          { label: "B", text: "distributif" },
+          { label: "C", text: "komutatif" },
+          { label: "D", text: "inisiatif" }
+        ],
+        correct: "B",
+        concept: "Sifat Distributif (Penyebaran) berlaku pada perkalian terhadap penjumlahan atau pengurangan: a × (b − c) = (a × b) − (a × c).",
+        steps: [
+          "Perhatikan bentuk ruas kiri: 24 × (60 − 15), yaitu perkalian di luar kurung terhadap pengurangan di dalam kurung.",
+          "Pada ruas kanan, pengali 24 disebarkan ke masing-masing bilangan di dalam kurung menjadi (24 × 60) − (24 × 15).",
+          "Sifat penyebaran perkalian terhadap pengurangan ini disebut sifat distributif."
+        ],
+        fastTrick: "Jika angka pengali di luar kurung (24) muncul dua kali di ruas kanan untuk mengalikan masing-masing suku, pasti itu sifat DISTRIBUTIF (penyebaran)!",
+        mistakeAnalysis: "Jangan terkecoh memilih asosiatif hanya karena ada tanda kurung. Asosiatif hanya berlaku jika tanda operasinya sejenis semua (× semua atau + semua).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div class="font-sans font-bold text-[var(--primary,#2563eb)] mb-1">🔄 Pola Sifat Distributif (Penyebaran)</div>
+          <div><b class="text-[var(--primary,#2563eb)]">24</b> × (60 − 15) = (<b class="text-[var(--primary,#2563eb)]">24</b> × 60) − (<b class="text-[var(--primary,#2563eb)]">24</b> × 15) → <b class="text-[var(--success,#16a34a)]">Distributif ✓</b></div>
+        </div>`
+      },
+      {
+        num: 2,
+        qn_id: "VImJpli6aqf",
+        topic: "Sifat Operasi Hitung",
+        difficulty: "Mudah",
+        q_id: "Operasi hitung menggunakan cara pertukaran disebut sifat operasi hitung ....",
+        options: [
+          { label: "A", text: "asosiatif" },
+          { label: "B", text: "distributif" },
+          { label: "C", text: "komutatif" },
+          { label: "D", text: "inisiatif" }
+        ],
+        correct: "C",
+        concept: "Komutatif = Pertukaran (a + b = b + a atau a × b = b × a). Asosiatif = Pengelompokan. Distributif = Penyebaran.",
+        steps: [
+          "Identifikasi kata kunci pada soal, yaitu 'cara pertukaran'.",
+          "Dalam matematika, sifat pertukaran urutan dua bilangan pada penjumlahan atau perkalian tanpa mengubah hasil disebut sifat komutatif."
+        ],
+        fastTrick: "Hafalkan singkatan: KO-Tukar (Komutatif = Pertukaran), ASO-Kelompok (Asosiatif = Pengelompokan), DIS-Sebar (Distributif = Penyebaran).",
+        mistakeAnalysis: "Istilah 'inisiatif' (Opsi D) bukan merupakan sifat operasi hitung matematika, melainkan pengecoh bahasa.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>• <b>Komutatif</b> = Pertukaran (a + b = b + a) <b class="text-[var(--success,#16a34a)]">✓</b></div>
+          <div>• <b>Asosiatif</b> = Pengelompokan ((a+b)+c = a+(b+c))</div>
+          <div>• <b>Distributif</b> = Penyebaran (a×(b+c) = (a×b)+(a×c))</div>
+        </div>`
+      },
+      {
+        num: 3,
+        qn_id: "HirRJ3ipieA",
+        topic: "Sifat Operasi Hitung",
+        difficulty: "Mudah",
+        q_id: "45 × (37 × 20) = (43 × 37) × 20\nPenyelesaian soal di atas menggunakan sifat operasi hitung ....",
+        options: [
+          { label: "A", text: "asosiatif" },
+          { label: "B", text: "distributif" },
+          { label: "C", text: "komutatif" },
+          { label: "D", text: "inisiatif" }
+        ],
+        correct: "A",
+        concept: "Sifat Asosiatif (Pengelompokan) pada perkalian: a × (b × c) = (a × b) × c. Menggeser posisi tanda kurung pada perkalian tiga bilangan tidak mengubah hasil.",
+        steps: [
+          "Perhatikan bahwa seluruh operasi hitung pada persamaan tersebut adalah perkalian (×).",
+          "Urutan ketiga bilangan tetap sama (catatan: angka 43 di ruas kanan pada soal asli adalah salah ketik/typo dari angka 45).",
+          "Yang berpindah hanyalah posisi tanda kurung pengelompokan: dari mengelompokkan (37 × 20) menjadi mengelompokkan (45 × 37).",
+          "Sifat pengelompokan ini dinamakan sifat asosiatif."
+        ],
+        fastTrick: "Operasi sama semua (× semua), urutan bilangan tetap, hanya tanda kurung yang bergeser → pasti ASOSIATIF!",
+        mistakeAnalysis: "Tertukar dengan distributif karena melihat tanda kurung. Ingat: pada asosiatif tidak ada penyebaran angka ke dalam kurung.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div class="font-sans font-bold text-[var(--primary,#2563eb)] mb-1">📦 Sifat Asosiatif (Pengelompokan Kurung)</div>
+          <div>45 × <b class="text-[var(--primary,#2563eb)]">(37 × 20)</b> = <b class="text-[var(--primary,#2563eb)]">(45 × 37)</b> × 20 → <b class="text-[var(--success,#16a34a)]">Asosiatif ✓</b></div>
+        </div>`
+      },
+      {
+        num: 4,
+        qn_id: "Eb46YRHmUL5",
+        topic: "Sifat Operasi Hitung",
+        difficulty: "Mudah",
+        q_id: "25 × 89 = (25 × n) − (25 × 11), nilai n adalah ....",
+        options: [
+          { label: "A", text: "100" },
+          { label: "B", text: "78" },
+          { label: "C", text: "67" },
+          { label: "D", text: "54" }
+        ],
+        correct: "A",
+        concept: "Sifat distributif perkalian terhadap pengurangan digunakan untuk memecah bilangan menjadi selisih dua bilangan yang mudah dikalikan: 25 × (n − 11) = (25 × n) − (25 × 11).",
+        steps: [
+          "Gabungkan bentuk di ruas kanan menggunakan sifat distributif: (25 × n) − (25 × 11) = 25 × (n − 11).",
+          "Samakan dengan ruas kiri: 25 × 89 = 25 × (n − 11).",
+          "Karena pengali 25 sudah sama, maka 89 = n − 11.",
+          "Pindahkan −11 ke ruas kiri menjadi penjumlahan: n = 89 + 11 = 100."
+        ],
+        fastTrick: "Tidak perlu menghitung 25 × 89! Cukup lihat: 89 diperoleh dari n dikurangi 11 (n − 11 = 89), sehingga n = 89 + 11 = 100!",
+        mistakeAnalysis: "Kesalahan paling sering adalah mengurangi 89 − 11 = 78 (Opsi B) karena melihat tanda kurang di soal.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>25 × <b>89</b> = 25 × (<b>n − 11</b>)</div>
+          <div>n − 11 = 89  ⇒  n = 89 + 11 = <b class="text-[var(--success,#16a34a)]">100 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 5,
+        qn_id: "Kx2P29iWMXB",
+        topic: "Sifat Operasi Hitung",
+        difficulty: "Mudah",
+        q_id: "(64 × 32) + (64 × 44) = 64 × ...",
+        options: [
+          { label: "A", text: "86" },
+          { label: "B", text: "76" },
+          { label: "C", text: "67" },
+          { label: "D", text: "12" }
+        ],
+        correct: "B",
+        concept: "Berdasarkan sifat distributif perkalian terhadap penjumlahan: (a × b) + (a × c) = a × (b + c).",
+        steps: [
+          "Perhatikan bahwa kedua suku sama-sama memiliki faktor pengali 64.",
+          "Keluarkan pengali 64 menggunakan sifat distributif: (64 × 32) + (64 × 44) = 64 × (32 + 44).",
+          "Jumlahkan angka di dalam kurung: 32 + 44 = 76.",
+          "Maka bilangan untuk mengisi titik-titik tersebut adalah 76."
+        ],
+        fastTrick: "Angka kembar (64) sudah ditulis di kanan, tanda hubungnya tambah (+), langsung jumlahkan dua angka lainnya: 32 + 44 = 76!",
+        mistakeAnalysis: "Mengurangi 44 − 32 = 12 (Opsi D) atau salah menjumlahkan puluhan 30 + 40 menjadi 80 sehingga menjawab 86 (Opsi A).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>(<b>64</b> × 32) + (<b>64</b> × 44) = <b>64</b> × (32 + 44) = 64 × <b class="text-[var(--success,#16a34a)]">76 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 6,
+        qn_id: "Gh8nNxyGhth",
+        topic: "Pembulatan & Taksiran",
+        difficulty: "Mudah",
+        q_id: "Pada pembulatan ke puluhan terdekat apabila angka satuannya kurang dari 5 maka dibulatkan ....",
+        options: [
+          { label: "A", text: "ke bawah menjadi bilangan 1" },
+          { label: "B", text: "ke bawah menjadi bilangan 0" },
+          { label: "C", text: "ke atas menjadi bilangan 1" },
+          { label: "D", text: "ke atas menjadi bilangan 0" }
+        ],
+        correct: "B",
+        concept: "Aturan pembulatan ke puluhan terdekat melihat angka satuan: jika < 5 (1, 2, 3, 4) dibulatkan ke bawah menjadi 0; jika ≥ 5 (5, 6, 7, 8, 9) dibulatkan ke atas (puluhan + 1, satuan menjadi 0).",
+        steps: [
+          "Karena angka satuannya kurang dari 5, arah pembulatannya adalah ke bawah.",
+          "Saat dibulatkan ke bawah ke puluhan terdekat, angka satuannya diubah menjadi 0 dan angka puluhannya tetap.",
+          "Jadi jawabannya adalah dibulatkan ke bawah menjadi bilangan 0."
+        ],
+        fastTrick: "Kurang dari 5 → turun (ke bawah) jadi 0. Contoh: 23 → angka satuan 3 (< 5) turun menjadi 0 sehingga menjadi 20.",
+        mistakeAnalysis: "Tertukar antara arah 'ke bawah' dan 'ke atas', atau mengira dibulatkan menjadi angka 1.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>• Satuan <b>1, 2, 3, 4 (&lt; 5)</b> → <b class="text-[var(--success,#16a34a)]">ke bawah menjadi 0 ✓</b></div>
+          <div>• Satuan <b>5, 6, 7, 8, 9 (≥ 5)</b> → ke atas (puluhan + 1)</div>
+        </div>`
+      },
+      {
+        num: 7,
+        qn_id: "9leVS5EXBco",
+        topic: "Pembulatan & Taksiran",
+        difficulty: "Mudah",
+        q_id: "Taksiran tinggi dari 64 × 35 adalah ....",
+        options: [
+          { label: "A", text: "1800" },
+          { label: "B", text: "2400" },
+          { label: "C", text: "2600" },
+          { label: "D", text: "2800" }
+        ],
+        correct: "D",
+        concept: "Taksiran Tinggi (Taksiran Atas) mengharuskan SEMUA bilangan dibulatkan KE ATAS ke nilai tempat terdekat, meskipun angka satuannya kurang dari 5.",
+        steps: [
+          "Perhatikan jenis taksiran yang diminta: Taksiran Tinggi (semua bilangan dibulatkan ke atas).",
+          "Bulatkan 64 ke atas ke puluhan terdekat: 64 → 70.",
+          "Bulatkan 35 ke atas ke puluhan terdekat: 35 → 40.",
+          "Kalikan kedua bilangan hasil taksiran tinggi: 70 × 40 = 2.800."
+        ],
+        fastTrick: "Taksiran tinggi = naikkan semua angka depan (+1) lalu beri nol: (6+1)0 × (3+1)0 = 70 × 40 = 2.800!",
+        mistakeAnalysis: "Jebakan utama: menggunakan taksiran baik (60 × 40 = 2.400, Opsi B) atau taksiran rendah (60 × 30 = 1.800, Opsi A). Baca teliti kata 'Taksiran tinggi'!",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>• <b>Taksiran Tinggi (Atas):</b> 64→70, 35→40 ⇒ 70 × 40 = <b class="text-[var(--success,#16a34a)]">2.800 ✓</b></div>
+          <div>• <b>Taksiran Baik:</b> 64→60, 35→40 ⇒ 60 × 40 = 2.400</div>
+          <div>• <b>Taksiran Rendah (Bawah):</b> 64→60, 35→30 ⇒ 60 × 30 = 1.800</div>
+        </div>`
+      },
+      {
+        num: 8,
+        qn_id: "bCTTdKLfcFu",
+        topic: "Pembulatan & Taksiran",
+        difficulty: "Mudah",
+        q_id: "Taksiran baik dari 1.580 : 435 adalah ....",
+        options: [
+          { label: "A", text: "400" },
+          { label: "B", text: "40" },
+          { label: "C", text: "4" },
+          { label: "D", text: "0,4" }
+        ],
+        correct: "C",
+        concept: "Pada taksiran baik pembagian ratusan/ribuan, bulatkan masing-masing bilangan ke ratusan terdekat sesuai aturan baku (< 50 ke bawah, ≥ 50 ke atas).",
+        steps: [
+          "Bulatkan 1.580 ke ratusan terdekat: karena dua angka terakhir 80 ≥ 50, maka 1.580 dibulatkan ke atas menjadi 1.600.",
+          "Bulatkan 435 ke ratusan terdekat: karena dua angka terakhir 35 < 50, maka 435 dibulatkan ke bawah menjadi 400.",
+          "Bagi hasil pembulatannya: 1.600 : 400 = 16 : 4 = 4."
+        ],
+        fastTrick: "1.580 dekat ke 1.600, sedangkan 435 dekat ke 400. Coret dua nolnya: 16 : 4 = 4!",
+        mistakeAnalysis: "Lupa mencoret dua angka nol pada pembagi 400 sehingga menjawab 400 (Opsi A).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>1.580 → <b>1.600</b>  |  435 → <b>400</b></div>
+          <div>1.600 : 400 = 16 : 4 = <b class="text-[var(--success,#16a34a)]">4 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 9,
+        qn_id: "PXoehP4xwtq",
+        topic: "Pembulatan & Taksiran",
+        difficulty: "Mudah",
+        q_id: "Ani memiliki dua bilangan yaitu 12.567 dan 54.342. Dua bilangan tersebut kemudian dijumlahkan oleh Ani. Apabila ditaksir ke ratusan terdekat jumlah kedua bilangan Ani adalah ....",
+        options: [
+          { label: "A", text: "87.000" },
+          { label: "B", text: "76.300" },
+          { label: "C", text: "66.910" },
+          { label: "D", text: "66.900" }
+        ],
+        correct: "D",
+        concept: "Pembulatan ke ratusan terdekat melihat angka puluhan (dua digit terakhir): jika < 50 dibulatkan ke bawah (ratusan tetap), jika ≥ 50 dibulatkan ke atas (ratusan + 1).",
+        steps: [
+          "Bulatkan 12.567 ke ratusan terdekat: angka puluhannya 67 (≥ 50), sehingga 567 dibulatkan ke atas menjadi 600 → 12.600.",
+          "Bulatkan 54.342 ke ratusan terdekat: angka puluhannya 42 (< 50), sehingga 342 dibulatkan ke bawah menjadi 300 → 54.300.",
+          "Jumlahkan kedua hasil taksiran: 12.600 + 54.300 = 66.900."
+        ],
+        fastTrick: "Taksiran ke ratusan terdekat pasti berakhiran dua nol (00) dan ribuan 12 + 54 = 66 ribu. Langsung pilih 66.900 (Opsi D)!",
+        mistakeAnalysis: "Memilih 66.910 (Opsi C) yang merupakan hasil pembulatan ke puluhan terdekat (12.570 + 54.340 = 66.910), padahal soal meminta ratusan terdekat.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>12.567 → <b>12.600</b> (karena 67 ≥ 50)</div>
+          <div>54.342 → <b>54.300</b> (karena 42 &lt; 50)</div>
+          <div>Jumlah = 12.600 + 54.300 = <b class="text-[var(--success,#16a34a)]">66.900 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 10,
+        qn_id: "sbi6M5DgbpI",
+        topic: "Pembulatan & Taksiran",
+        difficulty: "Sedang",
+        q_id: "Pak Bono memiliki 2 tempat peternakan kambing. Peternakan pertama di Kota A berisi 14 kandang kambing. Setiap kandang tersebut berisi 38 ekor kambing. Peternakan kedua di Kota B berisi 23 kandang kambing. Setiap kandang tersebut berisi 47 kambing. Apabila dihitung dengan taksiran ke puluhan terdekat maka jumlah kambing Pak Bono adalah ....",
+        options: [
+          { label: "A", text: "1.900" },
+          { label: "B", text: "1.800" },
+          { label: "C", text: "1.400" },
+          { label: "D", text: "1.300" }
+        ],
+        correct: "C",
+        concept: "Bulatkan setiap bilangan (banyak kandang dan isi per kandang) ke puluhan terdekat terlebih dahulu, lalu kalikan dan jumlahkan kedua peternakan.",
+        steps: [
+          "Peternakan Kota A: 14 kandang → dibulatkan ke puluhan terdekat menjadi 10; 38 ekor → dibulatkan menjadi 40. Jumlah di Kota A = 10 × 40 = 400 ekor.",
+          "Peternakan Kota B: 23 kandang → dibulatkan ke puluhan terdekat menjadi 20; 47 ekor → dibulatkan menjadi 50. Jumlah di Kota B = 20 × 50 = 1.000 ekor.",
+          "Jumlah seluruh kambing Pak Bono = 400 + 1.000 = 1.400 ekor."
+        ],
+        fastTrick: "(14 × 38) + (23 × 47) ≈ (10 × 40) + (20 × 50) = 400 + 1.000 = 1.400!",
+        mistakeAnalysis: "Mengalikan nilai eksak terlebih dahulu (14×38 + 23×47 = 532 + 1.081 = 1.613) sehingga bingung karena tidak ada di opsi jawaban.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>🐐 <b>Kota A:</b> 14→10 kandang × 38→40 ekor = <b>400</b></div>
+          <div>🐐 <b>Kota B:</b> 23→20 kandang × 47→50 ekor = <b>1.000</b></div>
+          <div>Total = 400 + 1.000 = <b class="text-[var(--success,#16a34a)]">1.400 ekor ✓</b></div>
+        </div>`
+      },
+      {
+        num: 11,
+        qn_id: "7AWiLH0OuGi",
+        topic: "FPB dan KPK",
+        difficulty: "Mudah",
+        q_id: "KPK dari 35 dan 105 adalah ....",
+        options: [
+          { label: "A", text: "105" },
+          { label: "B", text: "110" },
+          { label: "C", text: "140" },
+          { label: "D", text: "210" }
+        ],
+        correct: "A",
+        concept: "Jika bilangan yang lebih besar merupakan kelipatan dari bilangan yang lebih kecil (habis dibagi), maka KPK dari kedua bilangan tersebut adalah bilangan yang lebih besar itu sendiri.",
+        steps: [
+          "Cek apakah 105 habis dibagi oleh 35: 105 : 35 = 3 (habis dibagi!).",
+          "Atau menggunakan faktorisasi prima: 35 = 5 × 7 dan 105 = 3 × 5 × 7.",
+          "Ambil semua faktor prima dengan pangkat terbesar: KPK = 3 × 5 × 7 = 105."
+        ],
+        fastTrick: "Selalu cek dulu apakah angka besar habis dibagi angka kecil! Karena 35 × 3 = 105, langsung jawab 105 dalam 3 detik!",
+        mistakeAnalysis: "Mengalikan 105 × 2 = 210 (Opsi D) karena mengira KPK tidak boleh sama dengan salah satu bilangan soal.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>35 = 5 × 7  |  105 = 3 × 5 × 7 (105 = 3 × 35)</div>
+          <div>KPK(35, 105) = <b class="text-[var(--success,#16a34a)]">105 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 12,
+        qn_id: "OJZEncAcOne",
+        topic: "FPB dan KPK",
+        difficulty: "Mudah",
+        q_id: "FPB dari 120 dan 90 adalah ....",
+        options: [
+          { label: "A", text: "6" },
+          { label: "B", text: "10" },
+          { label: "C", text: "15" },
+          { label: "D", text: "30" }
+        ],
+        correct: "D",
+        concept: "FPB (Faktor Persekutuan Terbesar) adalah bilangan bulat positif terbesar yang dapat membagi habis kedua bilangan. Dengan faktorisasi prima, kalikan faktor prima yang SAMA dengan pangkat TERKECIL.",
+        steps: [
+          "Uraikan faktorisasi prima: 120 = 2³ × 3 × 5 dan 90 = 2 × 3² × 5.",
+          "Ambil faktor prima yang sama (2, 3, dan 5) dengan pangkat terkecilnya: 2¹ × 3¹ × 5¹.",
+          "Kalikan: FPB = 2 × 3 × 5 = 30."
+        ],
+        fastTrick: "Gunakan selisih kedua bilangan: 120 − 90 = 30. Cek apakah 120 dan 90 habis dibagi 30? Ya (120:30=4, 90:30=3). Maka FPB pasti 30!",
+        mistakeAnalysis: "Memilih 10 (Opsi B) atau 15 (Opsi C) yang memang faktor persekutuan dari 120 dan 90, tetapi bukan yang TERBESAR.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>120 = 2³ × 3¹ × 5¹  |  90 = 2¹ × 3² × 5¹</div>
+          <div>FPB = 2¹ × 3¹ × 5¹ = <b class="text-[var(--success,#16a34a)]">30 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 13,
+        qn_id: "SXyu6YO08bS",
+        topic: "FPB dan KPK",
+        difficulty: "Sedang",
+        q_id: "KPK dan FPB dari 24 dan 64 adalah ....",
+        options: [
+          { label: "A", text: "96 dan 4" },
+          { label: "B", text: "192 dan 8" },
+          { label: "C", text: "8 dan 192" },
+          { label: "D", text: "128 dan 8" }
+        ],
+        correct: "B",
+        concept: "Perhatikan urutan pertanyaan: 'KPK dan FPB', sehingga bilangan pertama adalah KPK (pangkat terbesar, semua faktor) dan bilangan kedua adalah FPB (pangkat terkecil, faktor yang sama).",
+        steps: [
+          "Tentukan faktorisasi prima dari 24 dan 64: 24 = 8 × 3 = 2³ × 3¹ dan 64 = 2⁶.",
+          "Hitung KPK (semua faktor prima dengan pangkat terbesar): 2⁶ × 3¹ = 64 × 3 = 192.",
+          "Hitung FPB (faktor prima yang sama dengan pangkat terkecil): 2³ = 8.",
+          "Sesuai urutan 'KPK dan FPB', jawabannya adalah 192 dan 8."
+        ],
+        fastTrick: "KPK selalu ≥ bilangan terbesar (64), FPB selalu ≤ bilangan terkecil (24). Maka Opsi C (8 dan 192) langsung gugur! Tinggal kalikan 64 × 3 = 192 → 192 dan 8.",
+        mistakeAnalysis: "Terbalik memilih Opsi C (8 dan 192) karena menuliskan FPB terlebih dahulu.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>24 = 2³ × 3¹  |  64 = 2⁶</div>
+          <div>• <b>KPK</b> = 2⁶ × 3¹ = 64 × 3 = <b>192</b></div>
+          <div>• <b>FPB</b> = 2³ = <b>8</b>  ⇒ <b class="text-[var(--success,#16a34a)]">192 dan 8 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 14,
+        qn_id: "P4KmyOure4m",
+        topic: "FPB dan KPK",
+        difficulty: "Sedang",
+        q_id: "Ada 3 lampu. Lampu A menyala setiap 12 menit, lampu B setiap 15 menit, dan lampu C setiap 20 menit. Apabila terakhir menyala bersama pada pukul 20.18 maka akan menyala bersama lagi pada pukul ....",
+        options: [
+          { label: "A", text: "20.30" },
+          { label: "B", text: "20.38" },
+          { label: "C", text: "21.18" },
+          { label: "D", text: "21.28" }
+        ],
+        correct: "C",
+        concept: "Soal cerita dengan kata kunci 'setiap ... menit' dan 'menyala bersama lagi' diselesaikan menggunakan KPK (Kelipatan Persekutuan Terkecil).",
+        steps: [
+          "Cari KPK dari 12, 15, dan 20: 12 = 2² × 3, 15 = 3 × 5, dan 20 = 2² × 5.",
+          "KPK(12, 15, 20) = 2² × 3 × 5 = 4 × 3 × 5 = 60 menit.",
+          "Ubah 60 menit menjadi satuan jam: 60 menit = 1 jam.",
+          "Tambahkan ke waktu terakhir menyala bersama: pukul 20.18 + 1 jam = pukul 21.18."
+        ],
+        fastTrick: "Cek kelipatan angka terbesar (20): 20, 40, 60. Angka 60 habis dibagi 15 dan 12! Jadi KPK = 60 menit = 1 jam. Pukul 20.18 + 1 jam = 21.18!",
+        mistakeAnalysis: "Menambahkan 12 menit saja menjadi 20.30 (Opsi A) atau menambahkan 20 menit menjadi 20.38 (Opsi B).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>KPK(12, 15, 20) = <b>60 menit = 1 jam</b></div>
+          <div>Menyala bersama lagi = 20.18 + 01.00 = <b class="text-[var(--success,#16a34a)]">21.18 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 15,
+        qn_id: "PrQbXjWPDJb",
+        topic: "FPB dan KPK",
+        difficulty: "Sedang",
+        q_id: "Santi membeli 40 buah jambu air, 60 buah salak, dan 15 buah naga. Santi akan menempatkan buah-buah tersebut ke dalam wadah dengan jumlah yang sama banyak. Jumlah wadah yang paling banyak digunakan adalah ....",
+        options: [
+          { label: "A", text: "3" },
+          { label: "B", text: "5" },
+          { label: "C", text: "6" },
+          { label: "D", text: "8" }
+        ],
+        correct: "B",
+        concept: "Soal cerita pembagian barang ke dalam wadah/kelompok dengan 'jumlah sama banyak' dan menanyakan 'jumlah wadah paling banyak' menggunakan konsep FPB.",
+        steps: [
+          "Cari FPB dari 40, 60, dan 15.",
+          "Faktorisasi prima: 40 = 2³ × 5, 60 = 2² × 3 × 5, dan 15 = 3 × 5.",
+          "Faktor prima yang dimiliki oleh ketiga bilangan sekaligus hanyalah angka 5 (pangkat 1).",
+          "Maka FPB(40, 60, 15) = 5 wadah."
+        ],
+        fastTrick: "Semua angka berakhiran 0 atau 5 (40, 60, 15), artinya ketiganya pasti habis dibagi 5! Apakah bisa dibagi 15? Tidak (40 tidak habis dibagi 15). Jadi FPB langsung = 5!",
+        mistakeAnalysis: "Menjawab 8 (Opsi D) yang merupakan banyaknya buah jambu air di dalam setiap wadah (40 : 5 = 8), bukan jumlah wadahnya.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>FPB(40, 60, 15) = <b class="text-[var(--success,#16a34a)]">5 wadah ✓</b></div>
+          <div class="text-[var(--muted-foreground,#475569)]">Isi tiap wadah: 8 jambu air, 12 salak, 3 buah naga</div>
+        </div>`
+      },
+      {
+        num: 16,
+        qn_id: "qIsXJIFoA7G",
+        topic: "Operasi Bilangan Bulat",
+        difficulty: "Mudah",
+        q_id: "Aku adalah bilangan bernilai negatif. Apabila aku dikalikan dengan positif lalu dikalikan negatif lagi maka aku akan bernilai ....",
+        options: [
+          { label: "A", text: "positif" },
+          { label: "B", text: "negatif" },
+          { label: "C", text: "tak tentu" },
+          { label: "D", text: "sama saja" }
+        ],
+        correct: "A",
+        concept: "Aturan perkalian tanda bilangan bulat: tanda yang sama dikalikan menghasilkan POSITIF ((−) × (−) = (+)), sedangkan tanda yang berbeda dikalikan menghasilkan NEGATIF ((−) × (+) = (−)).",
+        steps: [
+          "Mulai dari bilangan bernilai negatif: (−).",
+          "Langkah 1: dikalikan dengan bilangan positif → (−) × (+) = (−) (hasil sementara negatif).",
+          "Langkah 2: hasil tersebut dikalikan dengan bilangan negatif lagi → (−) × (−) = (+) (positif).",
+          "Maka hasil akhirnya bernilai positif."
+        ],
+        fastTrick: "Hitung banyaknya bilangan negatif yang dikalikan: ada 2 kali negatif (genap). Perkalian dengan jumlah tanda negatif GENAP pasti hasilnya POSITIF!",
+        mistakeAnalysis: "Berhenti di langkah pertama ((−) × (+) = negatif) tanpa mengalikan dengan negatif yang kedua.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div><b>(−)</b> × (+) = (−)  ⇒  (−) × <b>(−)</b> = <b class="text-[var(--success,#16a34a)]">(+) Positif ✓</b></div>
+        </div>`
+      },
+      {
+        num: 17,
+        qn_id: "0quaMMYECx2",
+        topic: "Operasi Bilangan Bulat",
+        difficulty: "Mudah",
+        q_id: "Hasil dari 13 × (−25) − 234 adalah ....",
+        options: [
+          { label: "A", text: "-628" },
+          { label: "B", text: "-559" },
+          { label: "C", text: "-170" },
+          { label: "D", text: "-91" }
+        ],
+        correct: "B",
+        concept: "Kerjakan operasi perkalian terlebih dahulu sebelum pengurangan. Pada bilangan bulat, −a − b = −(a + b).",
+        steps: [
+          "Hitung perkalian terlebih dahulu: 13 × (−25) = −325.",
+          "Kurangkan hasilnya dengan 234: −325 − 234.",
+          "Karena kedua bilangan bertanda negatif, jumlahkan angkanya dan beri tanda negatif: −(325 + 234) = −559."
+        ],
+        fastTrick: "13 × (−25) = −325. Lalu −325 − 234: lihat angka satuannya 5 + 4 = 9 (bertanda negatif). Satu-satunya opsi yang berakhiran angka 9 adalah −559!",
+        mistakeAnalysis: "Mengurangkan 325 − 234 = 91 lalu memberi tanda minus menjadi −91 (Opsi D). Ingat: −325 − 234 artinya mundur 325 langkah lalu mundur lagi 234 langkah!",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>13 × (−25) − 234 = <b>−325</b> − 234 = −(325 + 234) = <b class="text-[var(--success,#16a34a)]">−559 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 18,
+        qn_id: "K1YdGWrY2xz",
+        topic: "Operasi Bilangan Bulat",
+        difficulty: "Sedang",
+        q_id: "18216 − 512 : (−8) × k = 8936\nNilai k dari operasi bilangan tersebut adalah ....",
+        options: [
+          { label: "A", text: "-928" },
+          { label: "B", text: "-296" },
+          { label: "C", text: "-145" },
+          { label: "D", text: "-64" }
+        ],
+        correct: "C",
+        concept: "Pada operasi campuran, pembagian dan perkalian memiliki prioritas lebih tinggi daripada pengurangan, dan dikerjakan berurutan dari kiri ke kanan.",
+        steps: [
+          "Hitung pembagian 512 : (−8) terlebih dahulu: 512 : (−8) = −64.",
+          "Substitusikan ke persamaan: 18.216 − (−64 × k) = 8.936 ⇒ 18.216 + 64k = 8.936.",
+          "Cari nilai 64k dengan mengurangkan kedua ruas: 64k = 8.936 − 18.216 = −9.280.",
+          "Bagi −9.280 dengan 64: k = −9.280 : 64 = −145."
+        ],
+        fastTrick: "Dari 64 × k = −9.280, lihat angka bukan nol terakhirnya (80). Angka satuan 4 pada 64 dikali berapa yang menghasilkan angka satuan 0 (selain 0)? Harus dikali 5! Satu-satunya opsi berakhiran 5 adalah −145!",
+        mistakeAnalysis: "Berhenti pada hasil 512 : (−8) = −64 (Opsi D) tanpa menyelesaikan persamaan hingga menemukan nilai k.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>18.216 − (<b>−64</b> × k) = 8.936</div>
+          <div>18.216 + 64k = 8.936  ⇒  64k = −9.280</div>
+          <div>k = −9.280 : 64 = <b class="text-[var(--success,#16a34a)]">−145 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 19,
+        qn_id: "Y9S7s1Pjepv",
+        topic: "Operasi Bilangan Bulat",
+        difficulty: "Sedang",
+        q_id: "Andro mengikuti seleksi OSN Matematika. Pada seleksi tersebut peserta mengerjakan soal sebanyak 50 soal. Andro dapat mengerjakan 7/10 soal dengan benar, 1/10 soal salah, dan 3/15 tidak dijawab. Apabila benar dikali 4, salah dikali –2, dan tidak dijawab skor –1, maka skor yang akan didapatkan Andro adalah ....",
+        options: [
+          { label: "A", text: "90" },
+          { label: "B", text: "100" },
+          { label: "C", text: "110" },
+          { label: "D", text: "120" }
+        ],
+        correct: "D",
+        concept: "Hitung jumlah butir soal untuk setiap kategori (Benar, Salah, Kosong) dengan mengalikan pecahan terhadap total 50 soal, lalu kalikan dengan bobot skor masing-masing.",
+        steps: [
+          "Banyak soal Benar = (7/10) × 50 = 35 soal → Skor Benar = 35 × 4 = 140.",
+          "Banyak soal Salah = (1/10) × 50 = 5 soal → Skor Salah = 5 × (−2) = −10.",
+          "Banyak soal Tidak Dijawab = (3/15) × 50 = (1/5) × 50 = 10 soal → Skor Kosong = 10 × (−1) = −10.",
+          "Total skor Andro = 140 + (−10) + (−10) = 140 − 20 = 120."
+        ],
+        fastTrick: "Sederhanakan 3/15 = 1/5 = 2/10. Karena 1/10 dari 50 adalah 5 soal, maka: Benar = 35, Salah = 5, Kosong = 10. Skor = 140 − 10 − 10 = 120!",
+        mistakeAnalysis: "Lupa mengurangi skor dari soal yang tidak dijawab (hanya menghitung 140 − 10 = 130) atau salah menghitung 3/15 × 50.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>✅ <b>Benar:</b> 7/10 × 50 = 35 soal × (+4) = <b>+140</b></div>
+          <div>❌ <b>Salah:</b> 1/10 × 50 = 5 soal × (−2) = <b>−10</b></div>
+          <div>⚪ <b>Kosong:</b> 3/15 × 50 = 10 soal × (−1) = <b>−10</b></div>
+          <div>Total Skor = 140 − 10 − 10 = <b class="text-[var(--success,#16a34a)]">120 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 20,
+        qn_id: "hTv8VuRroya",
+        topic: "Operasi Bilangan Bulat",
+        difficulty: "Sedang",
+        q_id: "Pramesthi mengerjakan soal pilihan ganda Matematika. Soal tersebut memiliki ketentuan penilaian jika benar skor 4, salah skor –2, dan tidak dijawab skor –1. Pramesthi mendapatkan skor total 95 dengan salah 5 dan tidak dijawab 7. Soal benar yang dijawab Pramesthi adalah ....",
+        options: [
+          { label: "A", text: "28" },
+          { label: "B", text: "29" },
+          { label: "C", text: "30" },
+          { label: "D", text: "31" }
+        ],
+        correct: "A",
+        concept: "Skor Total = (Benar × 4) + (Salah × (−2)) + (Kosong × (−1)). Untuk mencari Skor Benar, tambahkan kembali poin yang hilang akibat jawaban salah dan kosong ke Skor Total.",
+        steps: [
+          "Hitung poin pengurangan dari jawaban salah: 5 × (−2) = −10.",
+          "Hitung poin pengurangan dari soal tidak dijawab: 7 × (−1) = −7.",
+          "Total pengurangan skor = (−10) + (−7) = −17.",
+          "Karena (Benar × 4) − 17 = 95, maka Benar × 4 = 95 + 17 = 112.",
+          "Banyak soal benar = 112 : 4 = 28 soal."
+        ],
+        fastTrick: "Skor murni benar = Skor akhir + total denda = 95 + 10 + 7 = 112. Bagi 4: 112 : 4 = 28 soal!",
+        mistakeAnalysis: "Mengurangi 95 − 17 = 78 вместо menjumlahkan 95 + 17 = 112. Ingat: sebelum dipotong denda 17 poin, skor benar harus lebih tinggi dari 95!",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>4 × Benar + 5×(−2) + 7×(−1) = 95</div>
+          <div>4 × Benar − 17 = 95  ⇒  4 × Benar = 112</div>
+          <div>Benar = 112 : 4 = <b class="text-[var(--success,#16a34a)]">28 soal ✓</b></div>
+        </div>`
+      },
+      {
+        num: 21,
+        qn_id: "r1aY5U9Fjap",
+        topic: "Perpangkatan Dua",
+        difficulty: "Mudah",
+        q_id: "Hasil dari 2² × 3² adalah ....",
+        options: [
+          { label: "A", text: "12" },
+          { label: "B", text: "18" },
+          { label: "C", text: "36" },
+          { label: "D", text: "46" }
+        ],
+        correct: "C",
+        concept: "Perpangkatan dua (kuadrat) artinya mengalikan bilangan dengan dirinya sendiri: a² = a × a. Berlaku juga sifat (a × b)² = a² × b².",
+        steps: [
+          "Hitung nilai 2² = 2 × 2 = 4.",
+          "Hitung nilai 3² = 3 × 3 = 9.",
+          "Kalikan kedua hasil kuadrat tersebut: 4 × 9 = 36."
+        ],
+        fastTrick: "Gunakan sifat pangkat sama: 2² × 3² = (2 × 3)² = 6² = 36!",
+        mistakeAnalysis: "Mengira 3² = 3 × 2 = 6 lalu menghitung 2 × 6 = 12 (Opsi A) atau 3² × 2 = 18 (Opsi B).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>2² × 3² = (2 × 2) × (3 × 3) = 4 × 9 = <b class="text-[var(--success,#16a34a)]">36 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 22,
+        qn_id: "mOSA8dTyfLe",
+        topic: "Perpangkatan Dua",
+        difficulty: "Mudah",
+        q_id: "Sebuah persegi memiliki panjang sisi 32 cm. Luas persegi tersebut adalah ... cm².",
+        options: [
+          { label: "A", text: "1.024" },
+          { label: "B", text: "1.042" },
+          { label: "C", text: "1.840" },
+          { label: "D", text: "1.960" }
+        ],
+        correct: "A",
+        concept: "Luas persegi dengan panjang sisi s dirumuskan sebagai L = s × s = s².",
+        steps: [
+          "Diketahui panjang sisi persegi s = 32 cm.",
+          "Substitusikan ke rumus luas persegi: L = 32² = 32 × 32.",
+          "Hitung 32 × 32 = 1.024 cm²."
+        ],
+        fastTrick: "Lihat angka satuan dari 32 × 32: karena 2 × 2 = 4, maka hasil akhirnya pasti berakhiran angka 4. Dari keempat opsi, HANYA Opsi A (1.024) yang berakhiran 4!",
+        mistakeAnalysis: "Terbalik menuliskan dua digit terakhir menjadi 1.042 (Opsi B).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>Luas Persegi = s² = 32² = 32 × 32 = <b class="text-[var(--success,#16a34a)]">1.024 cm² ✓</b></div>
+        </div>`
+      },
+      {
+        num: 23,
+        qn_id: "e91IdUjJXiG",
+        topic: "Perpangkatan Dua",
+        difficulty: "Mudah",
+        q_id: "28² + 15²\nHasil dari penjumlahan pangkat tersebut adalah ....",
+        options: [
+          { label: "A", text: "784" },
+          { label: "B", text: "864" },
+          { label: "C", text: "909" },
+          { label: "D", text: "1.009" }
+        ],
+        correct: "D",
+        concept: "Kuadratkan masing-masing bilangan terlebih dahulu, baru kemudian jumlahkan hasilnya. Ingat: a² + b² tidak sama dengan (a + b)².",
+        steps: [
+          "Hitung 28² = 28 × 28 = 784.",
+          "Hitung 15² = 15 × 15 = 225.",
+          "Jumlahkan keduanya: 784 + 225 = 1.009."
+        ],
+        fastTrick: "28² saja sudah 784, ditambah 15² = 225 pasti hasilnya LEBIH DARI 1.000! Satu-satunya opsi yang lebih dari 1.000 adalah 1.009 (Opsi D).",
+        mistakeAnalysis: "Menjawab 784 (Opsi A) yang baru merupakan nilai 28² saja (lupa menambahkan 15² = 225), atau salah menyimpan puluhan saat menjumlahkan 784 + 225 menjadi 909 (Opsi C).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>28² + 15² = 784 + 225 = <b class="text-[var(--success,#16a34a)]">1.009 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 24,
+        qn_id: "p1t9BrL4tB2",
+        topic: "Perpangkatan Dua",
+        difficulty: "Sedang",
+        q_id: "Hasil dari (30 + 17)² − (28 − 11)² adalah ....",
+        options: [
+          { label: "A", text: "1.919" },
+          { label: "B", text: "1.920" },
+          { label: "C", text: "2.209" },
+          { label: "D", text: "2.498" }
+        ],
+        correct: "B",
+        concept: "Selesaikan operasi di dalam kurung terlebih dahulu. Untuk menghitung selisih dua bilangan kuadrat dengan cepat, gunakan identitas: a² − b² = (a + b) × (a − b).",
+        steps: [
+          "Hitung operasi di dalam kurung pertama: 30 + 17 = 47, sehingga (30 + 17)² = 47² = 2.209.",
+          "Hitung operasi di dalam kurung kedua: 28 − 11 = 17, sehingga (28 − 11)² = 17² = 289.",
+          "Kurangkan kedua hasil kuadrat: 2.209 − 289 = 1.920."
+        ],
+        fastTrick: "Gunakan rumus Selisih Dua Kuadrat: 47² − 17² = (47 + 17) × (47 − 17) = 64 × 30 = 1.920! Jauh lebih cepat tanpa harus menghitung 47 × 47!",
+        mistakeAnalysis: "Menjawab 2.209 (Opsi C, baru nilai 47² saja) atau menjumlahkan 2.209 + 289 = 2.498 (Opsi D).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>(30 + 17)² − (28 − 11)² = 47² − 17²</div>
+          <div>• Cara biasa: 2.209 − 289 = <b>1.920</b></div>
+          <div>• Trik Olimpiade: (47+17) × (47−17) = 64 × 30 = <b class="text-[var(--success,#16a34a)]">1.920 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 25,
+        qn_id: "gyIxp69Yb98",
+        topic: "Perpangkatan Dua",
+        difficulty: "Sedang",
+        q_id: "Hasil dari 14² + 871² : 67² − 843 adalah ....",
+        options: [
+          { label: "A", text: "-478" },
+          { label: "B", text: "-816" },
+          { label: "C", text: "-956" },
+          { label: "D", text: "-1098" }
+        ],
+        correct: "A",
+        concept: "Gunakan sifat pembagian bilangan kuadrat: a² : b² = (a : b)². Kerjakan pembagian kuadrat terlebih dahulu sebelum penjumlahan dan pengurangan.",
+        steps: [
+          "Sederhanakan 871² : 67² menjadi (871 : 67)².",
+          "Bagi 871 dengan 67: karena 67 × 10 = 670 dan 67 × 3 = 201 (670 + 201 = 871), maka 871 : 67 = 13.",
+          "Kuadratkan hasilnya: 13² = 169.",
+          "Hitung 14² = 196.",
+          "Selesaikan operasi hitung dari kiri ke kanan: 196 + 169 − 843 = 365 − 843 = −478."
+        ],
+        fastTrick: "Jangan pernah menghitung 871 × 871! Cukup bagi dulu pokoknya: 871 : 67 = 13, lalu kuadratkan menjadi 13² = 169. Maka 196 + 169 − 843 = −478!",
+        mistakeAnalysis: "Menghitung 871² secara manual yang memakan waktu lama dan rawan salah hitung.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>871² : 67² = (871 : 67)² = 13² = <b>169</b></div>
+          <div>14² + 169 − 843 = 196 + 169 − 843 = 365 − 843 = <b class="text-[var(--success,#16a34a)]">−478 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 26,
+        qn_id: "Qhs5X7TrjIk",
+        topic: "Pengukuran Waktu",
+        difficulty: "Mudah",
+        q_id: "Satu windu sama dengan ... tahun.",
+        options: [
+          { label: "A", text: "7" },
+          { label: "B", text: "8" },
+          { label: "C", text: "9" },
+          { label: "D", text: "10" }
+        ],
+        correct: "B",
+        concept: "Konversi satuan waktu tahunan: 1 lustrum = 5 tahun, 1 windu = 8 tahun, 1 dasawarsa/dekade = 10 tahun, 1 abad = 100 tahun.",
+        steps: [
+          "Berdasarkan satuan waktu baku, 1 windu adalah 8 tahun."
+        ],
+        fastTrick: "Hafalkan pasangan: Lustrum = 5, Windu = 8, Dasawarsa = 10, Abad = 100.",
+        mistakeAnalysis: "Tertukar dengan 1 dasawarsa (10 tahun, Opsi D).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>• 1 lustrum = 5 tahun</div>
+          <div>• <b>1 windu = <span class="text-[var(--success,#16a34a)]">8 tahun ✓</span></b></div>
+          <div>• 1 dasawarsa = 10 tahun  |  1 abad = 100 tahun</div>
+        </div>`
+      },
+      {
+        num: 27,
+        qn_id: "jcGJes7u1oD",
+        topic: "Pengukuran Waktu",
+        difficulty: "Mudah",
+        q_id: "Pukul 19.30 sama dengan pukul ... malam.",
+        options: [
+          { label: "A", text: "10.30" },
+          { label: "B", text: "09.30" },
+          { label: "C", text: "08.30" },
+          { label: "D", text: "07.30" }
+        ],
+        correct: "D",
+        concept: "Untuk mengubah notasi waktu 24 jam (setelah pukul 12.00 siang) menjadi notasi 12 jam (sore/malam), kurangi angka jamnya dengan 12.00.",
+        steps: [
+          "Kurangi pukul 19.30 dengan 12.00.",
+          "19.30 − 12.00 = 07.30 malam."
+        ],
+        fastTrick: "19 − 12 = 7 → pukul 07.30 malam!",
+        mistakeAnalysis: "Salah mengurangi 19 − 10 = 9 sehingga memilih 09.30 (Opsi B).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>19.30 − 12.00 = <b class="text-[var(--success,#16a34a)]">07.30 malam ✓</b></div>
+        </div>`
+      },
+      {
+        num: 28,
+        qn_id: "yW5kSnRlnjP",
+        topic: "Pengukuran Waktu",
+        difficulty: "Mudah",
+        q_id: "3 jam + 24 menit + 720 detik = ... menit",
+        options: [
+          { label: "A", text: "205" },
+          { label: "B", text: "214" },
+          { label: "C", text: "216" },
+          { label: "D", text: "365" }
+        ],
+        correct: "C",
+        concept: "Samakan semua satuan waktu ke dalam satuan tujuan (menit): 1 jam = 60 menit (dikali 60), dan 1 menit = 60 detik (detik ke menit dibagi 60).",
+        steps: [
+          "Ubah 3 jam menjadi menit: 3 × 60 menit = 180 menit.",
+          "Suku kedua tetap: 24 menit.",
+          "Ubah 720 detik menjadi menit: 720 : 60 = 12 menit.",
+          "Jumlahkan ketiganya: 180 + 24 + 12 = 216 menit."
+        ],
+        fastTrick: "180 + 24 + 12: lihat angka satuannya 0 + 4 + 2 = 6. Satu-satunya opsi yang berakhiran angka 6 adalah 216!",
+        mistakeAnalysis: "Salah membagi 720 : 60 menjadi 10 menit sehingga menjawab 180 + 24 + 10 = 214 (Opsi B).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>(3 × 60) + 24 + (720 : 60) = 180 + 24 + 12 = <b class="text-[var(--success,#16a34a)]">216 menit ✓</b></div>
+        </div>`
+      },
+      {
+        num: 29,
+        qn_id: "bmMponXboEy",
+        topic: "Pengukuran Waktu",
+        difficulty: "Sedang",
+        q_id: "Ibu sekarang berusia 48 tahun 2 minggu. Usia ibu sama dengan ... hari.",
+        options: [
+          { label: "A", text: "17.534 hari" },
+          { label: "B", text: "17.354 hari" },
+          { label: "C", text: "17.294 hari" },
+          { label: "D", text: "17.154 hari" }
+        ],
+        correct: "A",
+        concept: "Konversi satuan waktu ke hari: 1 tahun = 365 hari dan 1 minggu = 7 hari.",
+        steps: [
+          "Ubah 48 tahun ke dalam satuan hari: 48 × 365 hari = 17.520 hari.",
+          "Ubah 2 minggu ke dalam satuan hari: 2 × 7 hari = 14 hari.",
+          "Jumlahkan keduanya: 17.520 + 14 = 17.534 hari."
+        ],
+        fastTrick: "Hitung cepat 48 × 365 = (50 × 365) − (2 × 365) = 18.250 − 730 = 17.520. Ditambah 14 hari = 17.534 hari!",
+        mistakeAnalysis: "Menggunakan 1 tahun = 360 hari (48 × 360 + 14 = 17.280 + 14 = 17.294, Opsi C) atau terbalik menuliskan angka ratusan dan puluhan menjadi 17.354 (Opsi B).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>(48 × 365 hari) + (2 × 7 hari) = 17.520 + 14 = <b class="text-[var(--success,#16a34a)]">17.534 hari ✓</b></div>
+        </div>`
+      },
+      {
+        num: 30,
+        qn_id: "8byesDCS14R",
+        topic: "Pengukuran Waktu",
+        difficulty: "Sedang",
+        q_id: "Siswa SD Negeri 45 berwisata ke Pantai Sadranan menggunakan bus. Perjalanan pulang dan pergi masing-masing membutuhkan waktu 3,5 jam. Saat perjalanan berangkat, bus mengisi bahan bakar selama 1/4 jam. Sesampainya di pantai, rombongan menghabiskan waktu selama 4 jam 30 menit. Rombongan mampir pula untuk makan malam menghabiskan waktu 60 menit. Apabila rombongan berangkat pukul 07.20 maka mereka sampai di sekolah kembali sekitar pukul ....",
+        options: [
+          { label: "A", text: "20.00" },
+          { label: "B", text: "20.05" },
+          { label: "C", text: "20.30" },
+          { label: "D", text: "20.35" }
+        ],
+        correct: "B",
+        concept: "Waktu Tiba = Waktu Berangkat + Total Durasi Seluruh Kegiatan. Perhatikan kata 'pulang dan pergi masing-masing membutuhkan waktu 3,5 jam', sehingga waktu perjalanan dihitung 2 kali (berangkat + pulang).",
+        steps: [
+          "Durasi perjalanan pergi + pulang = 3,5 jam + 3,5 jam = 7 jam.",
+          "Durasi mengisi bahan bakar = 1/4 jam = 15 menit.",
+          "Durasi berada di pantai = 4 jam 30 menit.",
+          "Durasi makan malam = 60 menit = 1 jam.",
+          "Total durasi = 7 jam + 15 menit + 4 jam 30 menit + 1 jam = 12 jam 45 menit.",
+          "Tambahkan ke waktu berangkat: 07.20 + 12.45 = 19.65 = pukul 20.05."
+        ],
+        fastTrick: "Cek menitnya saja! Berangkat menit .20 + isi bensin 15 menit + pantai 30 menit = .65 menit → lewat 5 menit (.05)! Satu-satunya opsi yang menitnya .05 adalah 20.05 (Opsi B)!",
+        mistakeAnalysis: "Lupa menambahkan waktu isi bahan bakar 15 menit (menjawab 19.50/20.00) atau mengira waktu pantai 4 jam saja sehingga menjawab 20.35.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>🚌 Jalan PP (3,5 + 3,5) = <b>7 jam 00 menit</b></div>
+          <div>⛽ Isi BBM (1/4 jam) = <b>0 jam 15 menit</b></div>
+          <div>🏖️ Pantai + 🍽️ Makan = 4j 30m + 1j = <b>5 jam 30 menit</b></div>
+          <div>Total Durasi = <b>12 jam 45 menit</b> ⇒ 07.20 + 12.45 = <b class="text-[var(--success,#16a34a)]">20.05 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 31,
+        qn_id: "wbuwkLVSVRW",
+        topic: "Pengukuran Sudut",
+        difficulty: "Mudah",
+        q_id: "Besar sudut satu putaran penuh adalah ....",
+        options: [
+          { label: "A", text: "< 90⁰" },
+          { label: "B", text: "90⁰" },
+          { label: "C", text: "180⁰" },
+          { label: "D", text: "360⁰" }
+        ],
+        correct: "D",
+        concept: "Besar sudut satu putaran penuh (satu lingkaran penuh) adalah 360°, setengah putaran (sudut lurus) adalah 180°, dan seperempat putaran (sudut siku-siku) adalah 90°.",
+        steps: [
+          "Satu putaran penuh membentuk satu lingkaran penuh.",
+          "Besar sudut satu lingkaran penuh adalah 360°."
+        ],
+        fastTrick: "1/4 putaran = 90° (siku-siku), 1/2 putaran = 180° (lurus), 1 putaran penuh = 360°.",
+        mistakeAnalysis: "Tertukar dengan sudut lurus (180°, Opsi C).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>• 1/4 putaran = 90°  |  1/2 putaran = 180°  |  <b>1 putaran penuh = <span class="text-[var(--success,#16a34a)]">360° ✓</span></b></div>
+        </div>`
+      },
+      {
+        num: 32,
+        qn_id: "bY8YARJd4FJ",
+        topic: "Pengukuran Sudut",
+        difficulty: "Mudah",
+        q_id: "Sudut lurus besarnya ....",
+        options: [
+          { label: "A", text: "< 90⁰" },
+          { label: "B", text: "> 90⁰" },
+          { label: "C", text: "90⁰" },
+          { label: "D", text: "180⁰" }
+        ],
+        correct: "D",
+        concept: "Sudut lurus adalah sudut yang kedua kakinya membentuk garis lurus berlawanan arah (setengah putaran penuh), sehingga besarnya tepat 180°.",
+        steps: [
+          "Sudut lancip besarnya < 90°, sudut siku-siku besarnya 90°, sudut tumpul antara 90° dan 180°.",
+          "Sudut lurus besarnya tepat 180°."
+        ],
+        fastTrick: "Sudut lurus = garis lurus = setengah lingkaran = 180°.",
+        mistakeAnalysis: "Memilih > 90° (Opsi B) yang kurang spesifik karena sudut lurus nilainya pasti tepat 180°.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>Lancip (&lt;90°) • Siku-siku (90°) • Tumpul (90°–180°) • <b>Lurus (<span class="text-[var(--success,#16a34a)]">180° ✓</span>)</b></div>
+        </div>`
+      },
+      {
+        num: 33,
+        qn_id: "khGyfTmxJgj",
+        topic: "Pengukuran Sudut",
+        difficulty: "Sedang",
+        q_id: "Sudut terkecil yang dibentuk oleh pukul 11.40 adalah ....",
+        options: [
+          { label: "A", text: "120°" },
+          { label: "B", text: "110°" },
+          { label: "C", text: "105°" },
+          { label: "D", text: "101°" }
+        ],
+        correct: "B",
+        concept: "Tiap 1 langkah angka pada jam bernilai 360° : 12 = 30°. Selain itu, jarum pendek ikut bergeser 0,5° setiap 1 menit. Rumus cepat sudut jam pukul H.M: |30H − 5,5M|.",
+        steps: [
+          "Pada pukul 11.40, jarum panjang menunjuk tepat ke angka 8 (karena 40 : 5 = 8).",
+          "Jarum pendek berada di angka 11 ditambah pergeseran selama 40 menit: (40/60) × 30° = 20° melewati angka 11.",
+          "Sudut dari angka 8 ke angka 11 adalah (11 − 8) × 30° = 3 × 30° = 90°.",
+          "Tambahkan pergeseran jarum pendek: 90° + 20° = 110°."
+        ],
+        fastTrick: "Pakai Rumus Cepat Sudut Jam: |30H − 5,5M| = |30(11) − 5,5(40)| = |330 − 220| = 110°!",
+        mistakeAnalysis: "Mengira jarum pendek sudah berada tepat di angka 12 sehingga menghitung (12 − 8) × 30° = 120° (Opsi A).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>• Jarum panjang di angka 8 → 8 × 30° = <b>240°</b></div>
+          <div>• Jarum pendek di 11 lewat 40m → 11×30° + (40/60)×30° = 330° + 20° = <b>350°</b></div>
+          <div>• Sudut terkecil = 350° − 240° = <b class="text-[var(--success,#16a34a)]">110° ✓</b></div>
+        </div>`
+      },
+      {
+        num: 34,
+        qn_id: "Q6ZTs0fjfZJ",
+        topic: "Pengukuran Sudut",
+        difficulty: "Sedang",
+        q_id: "Sudut terbesar yang dapat dibentuk jam di bawah ini adalah ....",
+        q_svg: CLOCK_SVG_34,
+        options: [
+          { label: "A", text: "105°" },
+          { label: "B", text: "150°" },
+          { label: "C", text: "240°" },
+          { label: "D", text: "255°" }
+        ],
+        correct: "C",
+        concept: "Dua jarum jam membentuk dua sudut yang jumlahnya 360°: Sudut Terkecil (≤ 180°) dan Sudut Terbesar / Refleks (≥ 180°). Sudut Terbesar = 360° − Sudut Terkecil.",
+        steps: [
+          "Perhatikan kata kunci soal: yang ditanyakan adalah 'Sudut TERBESAR' (sudut refleks > 180°), sehingga Opsi A (105°) dan B (150°) otomatis salah.",
+          "Pada gambar jam, jarum pendek menunjuk ke titik angka 8 dan jarum panjang di angka 12 (pukul 08.00).",
+          "Sudut terkecil dari angka 8 ke 12 adalah 4 langkah × 30° = 120°.",
+          "Maka sudut terbesarnya (dari angka 12 memutar ke angka 8 searah jarum jam) adalah 360° − 120° = 8 × 30° = 240° (Opsi C).",
+          "Catatan tambahan: jika gambar jam dianggap menunjukkan selisih 3,5 langkah (sudut terkecil 3,5 × 30° = 105°), maka sudut terbesarnya adalah 360° − 105° = 255° (Opsi D)."
+        ],
+        fastTrick: "Sudut terbesar pada jam pasti lebih dari 180°! Untuk pukul 08.00, lintasan panjang dari 12 ke 8 adalah 8 langkah × 30° = 240°!",
+        mistakeAnalysis: "Memilih sudut terkecil (105° atau 120°) karena tidak membaca kata 'Sudut terbesar'.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>• <b>Pembacaan Pukul 08.00 (8 langkah):</b> 8 × 30° = <b class="text-[var(--success,#16a34a)]">240° (Opsi C) ✓</b></div>
+          <div>• <b>Jika sudut kecil = 105° (3,5 langkah):</b> 360° − 105° = <b>255° (Opsi D)</b></div>
+        </div>`
+      },
+      {
+        num: 35,
+        qn_id: "vvi6jsWK8yf",
+        topic: "Pengukuran Sudut",
+        difficulty: "Sedang",
+        q_id: "Perhatikan gambar belah ketupat di bawah ini!\nBesar sudut yang dibentuk oleh ADC adalah ....",
+        q_svg: RHOMBUS_SVG_35,
+        options: [
+          { label: "A", text: "104°" },
+          { label: "B", text: "112°" },
+          { label: "C", text: "152°" },
+          { label: "D", text: "208°" }
+        ],
+        correct: "A",
+        concept: "Pada belah ketupat, sudut-sudut yang berhadapan sama besar (∠A = ∠C dan ∠B = ∠D), sedangkan dua sudut yang berdekatan berjumlah 180° (∠ADC + ∠BCD = 180°).",
+        steps: [
+          "Dari gambar belah ketupat ABCD, diketahui besar sudut di titik C adalah ∠BCD = 76°.",
+          "Sudut ∠ADC (di titik D) berdekatan dengan sudut ∠BCD (di titik C), sehingga jumlah kedua sudut tersebut adalah 180°.",
+          "Hitung ∠ADC = 180° − 76° = 104°."
+        ],
+        fastTrick: "Dua sudut berdekatan pada belah ketupat selalu berjumlah 180°. Langsung kurangi: 180° − 76° = 104°!",
+        mistakeAnalysis: "Menjawab 152° (Opsi C, hasil 76° × 2 yaitu jumlah ∠A + ∠C) atau 208° (Opsi D, hasil 360° − 152° yaitu jumlah ∠B + ∠D sebelum dibagi 2).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>∠ADC + ∠BCD = 180°  ⇒  ∠ADC = 180° − 76° = <b class="text-[var(--success,#16a34a)]">104° ✓</b></div>
+        </div>`
+      },
+      {
+        num: 36,
+        qn_id: "ESiw77vLvWK",
+        topic: "Jarak, Waktu & Kecepatan",
+        difficulty: "Mudah",
+        q_id: "Sebuah mobil menempuh perjalanan selama 3 jam. Pak sopir memacu mobilnya dengan kecepatan 50 km/jam. Maka rumus jarak tempuh mobil tersebut adalah ....",
+        options: [
+          { label: "A", text: "jarak = kecepatan / waktu" },
+          { label: "B", text: "jarak = waktu / kecepatan" },
+          { label: "C", text: "jarak = kecepatan × waktu" },
+          { label: "D", text: "jarak = kecepatan × waktu²" }
+        ],
+        correct: "C",
+        concept: "Segitiga Rumus J-K-W (Jarak, Kecepatan, Waktu): Jarak berada di puncak atas, sehingga Jarak = Kecepatan × Waktu.",
+        steps: [
+          "Kecepatan menyatakan jarak yang ditempuh tiap 1 satuan waktu (km/jam).",
+          "Untuk mencari total jarak tempuh, kalikan kecepatan dengan waktu tempuh: jarak = kecepatan × waktu."
+        ],
+        fastTrick: "Ingat segitiga J-K-W (Jokowi): tutup huruf J (Jarak), maka tersisa K × W (Kecepatan × Waktu)!",
+        mistakeAnalysis: "Tertukar dengan rumus kecepatan (jarak / waktu) atau rumus waktu (jarak / kecepatan).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>🔺 <b>Segitiga J-K-W:</b></div>
+          <div>• <b>Jarak = <span class="text-[var(--success,#16a34a)]">Kecepatan × Waktu ✓</span></b> (50 × 3 = 150 km)</div>
+          <div>• Kecepatan = Jarak / Waktu  |  Waktu = Jarak / Kecepatan</div>
+        </div>`
+      },
+      {
+        num: 37,
+        qn_id: "Dz3dr6MmOM3",
+        topic: "Jarak, Waktu & Kecepatan",
+        difficulty: "Mudah",
+        q_id: "Ayah mengantar kakak ke sekolah menggunakan sepeda motor dengan kecepatan 30 km/jam selama 15 menit. Jarak rumah ke sekolah adalah ....",
+        options: [
+          { label: "A", text: "4,5 km" },
+          { label: "B", text: "5,0 km" },
+          { label: "C", text: "7,5 km" },
+          { label: "D", text: "9,5 km" }
+        ],
+        correct: "C",
+        concept: "Pastikan satuan waktu selaras sebelum memakai rumus Jarak = Kecepatan × Waktu. Karena kecepatan dalam km/jam, ubah waktu dari menit ke jam dengan dibagi 60.",
+        steps: [
+          "Ubah waktu 15 menit menjadi satuan jam: 15/60 jam = 1/4 jam.",
+          "Gunakan rumus Jarak = Kecepatan × Waktu.",
+          "Jarak = 30 km/jam × (1/4) jam = 30 / 4 = 7,5 km."
+        ],
+        fastTrick: "15 menit = 1/4 jam. Kalau 1 jam menempuh 30 km, maka 1/2 jam = 15 km, dan 1/4 jam = setengahnya dari 15 km yaitu 7,5 km!",
+        mistakeAnalysis: "Membagi 30 : 6 = 5,0 km (Opsi B) karena salah mengonversi 15 menit.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>t = 15 menit = 15/60 jam = <b>1/4 jam</b></div>
+          <div>Jarak = 30 km/jam × 1/4 jam = <b class="text-[var(--success,#16a34a)]">7,5 km ✓</b></div>
+        </div>`
+      },
+      {
+        num: 38,
+        qn_id: "xEaAyFbAw2g",
+        topic: "Jarak, Waktu & Kecepatan",
+        difficulty: "Sedang",
+        q_id: "Nanda mengendarai sepeda motor dari Solo ke Bawen yang berjarak 90 km. Kecepatan rata-rata Nanda 50 km/jam. Ia berangkat pukul 06.45 maka tiba di Bawen pada pukul ....",
+        options: [
+          { label: "A", text: "08.18" },
+          { label: "B", text: "08.33" },
+          { label: "C", text: "08.45" },
+          { label: "D", text: "08.50" }
+        ],
+        correct: "B",
+        concept: "Waktu Tempuh = Jarak / Kecepatan. Pecahan jam diubah menjadi menit dengan dikalikan 60 menit, lalu ditambahkan ke waktu berangkat.",
+        steps: [
+          "Hitung waktu tempuh: t = Jarak / Kecepatan = 90 / 50 jam = 9/5 jam = 1 4/5 jam.",
+          "Ubah pecahan 4/5 jam ke menit: (4/5) × 60 menit = 4 × 12 menit = 48 menit. Jadi lama perjalanan = 1 jam 48 menit.",
+          "Tambahkan ke waktu berangkat: pukul 06.45 + 1 jam 48 menit = pukul 07.93.",
+          "Karena 93 menit = 1 jam 33 menit, maka pukul 07.93 = pukul 08.33."
+        ],
+        fastTrick: "90 : 50 = 1,8 jam. Ingat: 0,8 jam = 0,8 × 60 = 48 menit! Pukul 06.45 + 1 jam 48 menit: 45 + 48 = 93 menit → lewat 33 menit (.33) → pukul 08.33!",
+        mistakeAnalysis: "Jebakan klasik: mengira 1,8 jam = 1 jam 80 menit atau 1 jam 40 menit sehingga salah menentukan menit tiba.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>Waktu = 90 / 50 = 1 4/5 jam = <b>1 jam 48 menit</b></div>
+          <div>Tiba = 06.45 + 01.48 = 07.93 = <b class="text-[var(--success,#16a34a)]">08.33 ✓</b></div>
+        </div>`
+      },
+      {
+        num: 39,
+        qn_id: "1QQLFC9FyUY",
+        topic: "Jarak, Waktu & Kecepatan",
+        difficulty: "Mudah",
+        q_id: "Sasa hendak pergi ke toko aksesoris. Ia berangkat dari rumah pukul 08.45 dan sampai di toko pukul 09.15. Sasa mengendarai motor dengan kecepatan 40 km/jam. Jarak yang ditempuh Sasa adalah ....",
+        options: [
+          { label: "A", text: "50 km" },
+          { label: "B", text: "40 km" },
+          { label: "C", text: "30 km" },
+          { label: "D", text: "20 km" }
+        ],
+        correct: "D",
+        concept: "Hitung selisih waktu tiba dan waktu berangkat untuk mendapatkan lama perjalanan, ubah ke jam, lalu kalikan dengan kecepatan.",
+        steps: [
+          "Lama perjalanan = pukul 09.15 − pukul 08.45 = 30 menit.",
+          "Ubah 30 menit ke satuan jam: 30/60 jam = 1/2 jam.",
+          "Hitung jarak yang ditempuh: Jarak = Kecepatan × Waktu = 40 km/jam × (1/2) jam = 20 km."
+        ],
+        fastTrick: "Dari 08.45 ke 09.15 adalah 30 menit (setengah jam). Kalau 1 jam menempuh 40 km, maka setengah jam menempuh setengahnya: 20 km!",
+        mistakeAnalysis: "Menjawab 40 km (Opsi B, jarak untuk 1 jam penuh) atau 30 km (Opsi C, tertukar dengan angka 30 menit).",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono">
+          <div>Durasi = 09.15 − 08.45 = 30 menit = <b>1/2 jam</b></div>
+          <div>Jarak = 40 km/jam × 1/2 jam = <b class="text-[var(--success,#16a34a)]">20 km ✓</b></div>
+        </div>`
+      },
+      {
+        num: 40,
+        qn_id: "IvAVfToA5r2",
+        topic: "Jarak, Waktu & Kecepatan",
+        difficulty: "Sedang",
+        q_id: "Jarak Kota Malang ke Kota Ponorogo adalah 180 km. Rudi berangkat dari Kota Malang pukul 06.00 dengan kecepatan 55 km/jam. Tama berangkat dari Kota Ponorogo pada waktu yang sama dengan kecepatan 65 km/jam. Rudi dan Tama akan berpapasan pada pukul ....",
+        options: [
+          { label: "A", text: "07.30" },
+          { label: "B", text: "07.45" },
+          { label: "C", text: "08.00" },
+          { label: "D", text: "08.30" }
+        ],
+        correct: "A",
+        concept: "Rumus Waktu Berpapasan (berangkat pada waktu yang sama dari arah berlawanan): Waktu Papasan = Jarak Total / (Kecepatan 1 + Kecepatan 2).",
+        steps: [
+          "Jumlahkan kecepatan Rudi dan Tama karena keduanya saling mendekat: v₁ + v₂ = 55 + 65 = 120 km/jam.",
+          "Bagi jarak total dengan jumlah kecepatan: t = 180 km / (120 km/jam) = 180/120 jam = 3/2 jam = 1,5 jam.",
+          "Ubah 1,5 jam menjadi jam dan menit: 1 jam 30 menit.",
+          "Tambahkan ke waktu berangkat: pukul 06.00 + 1 jam 30 menit = pukul 07.30."
+        ],
+        fastTrick: "Dalam 1 jam mereka mendekat 55 + 65 = 120 km. Sisa 60 km (setengah dari 120 km) ditempuh dalam setengah jam (30 menit). Total 1 jam 30 menit → 06.00 + 01.30 = 07.30!",
+        mistakeAnalysis: "Mengurangi kecepatan (65 − 55 = 10 km/jam) yang merupakan rumus menyusul, bukan rumus berpapasan.",
+        visualHtml: `<div class="p-2.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-mono space-y-1">
+          <div>t_papasan = Jarak / (v₁ + v₂) = 180 / (55 + 65) = 180 / 120 = <b>1,5 jam (1 jam 30 menit)</b></div>
+          <div>Waktu Berpapasan = 06.00 + 01.30 = <b class="text-[var(--success,#16a34a)]">07.30 ✓</b></div>
+        </div>`
+      }
+    ];
+
+    const state = {
+      currentIdx: 0,
+      mode: 'review',
+      showSolutions: true,
+      solTab: 'all',
+      stepMode: 'all',
+      visibleStepsCount: {},
+      filter: 'all',
+      topicFilter: 'all',
+      mobileView: 'split',
+      userAnswers: {},
+      timerSeconds: 5400,
+      timerInterval: null,
+      dark: false
+    };
+
+    function isCorrect(q) {
+      const ans = (state.userAnswers[q.num] || "").toString().trim().toUpperCase();
+      if (!ans) return false;
+      return ans === q.correct.toUpperCase();
+    }
+
+    function getFilteredQuestions() {
+      return QUESTIONS.filter(q => {
+        if (state.topicFilter !== 'all' && q.topic !== state.topicFilter) return false;
+        const ans = (state.userAnswers[q.num] || "").toString().trim();
+        if (state.filter === 'empty') return ans === "";
+        if (state.filter === 'correct') return ans !== "" && isCorrect(q);
+        if (state.filter === 'wrong') return ans !== "" && !isCorrect(q);
+        return true;
+      });
+    }
+
+    function setFilter(f) {
+      state.filter = f;
+      const list = getFilteredQuestions();
+      if (list.length > 0 && !list.some(q => q.num === QUESTIONS[state.currentIdx].num)) {
+        state.currentIdx = QUESTIONS.findIndex(q => q.num === list[0].num);
+      }
+      render();
+    }
+
+    function setTopicFilter(topic) {
+      state.topicFilter = topic;
+      const list = getFilteredQuestions();
+      if (list.length > 0 && !list.some(q => q.num === QUESTIONS[state.currentIdx].num)) {
+        state.currentIdx = QUESTIONS.findIndex(q => q.num === list[0].num);
+      }
+      render();
+    }
+
+    function setMobileView(v) {
+      state.mobileView = v;
+      render();
+    }
+
+    function setSolTab(tab) {
+      state.solTab = tab;
+      render();
+    }
+
+    function setStepMode(mode) {
+      state.stepMode = mode;
+      const q = QUESTIONS[state.currentIdx];
+      if (mode === 'progressive' && !state.visibleStepsCount[q.num]) {
+        state.visibleStepsCount[q.num] = 1;
+      }
+      render();
+    }
+
+    function revealNextStep(num, total) {
+      const cur = state.visibleStepsCount[num] || 1;
+      if (cur < total) state.visibleStepsCount[num] = cur + 1;
+      render();
+    }
+
+    function revealAllStepsFor(num, total) {
+      state.visibleStepsCount[num] = total;
+      render();
+    }
+
+    function resetStepsFor(num) {
+      state.visibleStepsCount[num] = 1;
+      render();
+    }
+
+    function toggleDark() {
+      state.dark = !state.dark;
+      if (state.dark) {
+        document.documentElement.style.setProperty('--background', '#0f172a');
+        document.documentElement.style.setProperty('--foreground', '#f8fafc');
+        document.documentElement.style.setProperty('--card', '#1e293b');
+        document.documentElement.style.setProperty('--content', '#334155');
+        document.documentElement.style.setProperty('--border', '#334155');
+        document.documentElement.style.setProperty('--muted-foreground', '#94a3b8');
+      } else {
+        document.documentElement.style.removeProperty('--background');
+        document.documentElement.style.removeProperty('--foreground');
+        document.documentElement.style.removeProperty('--card');
+        document.documentElement.style.removeProperty('--content');
+        document.documentElement.style.removeProperty('--border');
+        document.documentElement.style.removeProperty('--muted-foreground');
+      }
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      document.getElementById('timer-box').classList.add('hidden');
+    }
+
+    function formatTime(sec) {
+      const h = Math.floor(sec / 3600).toString().padStart(2, '0');
+      const m = Math.floor((sec % 3600) / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerSeconds = 5400; // 90 minutes (1 jam 30 menit)
+      const box = document.getElementById('timer-box');
+      const disp = document.getElementById('timer-display');
+      box.classList.remove('hidden');
+      disp.textContent = formatTime(state.timerSeconds);
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds--;
+        disp.textContent = formatTime(Math.max(0, state.timerSeconds));
+        if (state.timerSeconds <= 0) {
+          stopTimer();
+          state.showSolutions = true;
+          render();
+        }
+      }, 1000);
+    }
+
+    function activateReviewMode() {
+      stopTimer();
+      state.mode = 'review';
+      state.showSolutions = true;
+      state.filter = 'all';
+      QUESTIONS.forEach(q => { state.userAnswers[q.num] = q.correct; });
+      render();
+    }
+
+    function activatePracticeMode(withTimer) {
+      stopTimer();
+      state.mode = withTimer ? 'timer' : 'practice';
+      state.showSolutions = false;
+      state.filter = 'all';
+      state.userAnswers = {};
+      if (withTimer) startTimer();
+      render();
+    }
+
+    function selectQuestion(idx) {
+      state.currentIdx = idx;
+      const q = QUESTIONS[idx];
+      if (!state.visibleStepsCount[q.num]) state.visibleStepsCount[q.num] = 1;
+      render();
+    }
+
+    function chooseOption(num, label) {
+      state.userAnswers[num] = label;
+      render();
+    }
+
+    function toggleGlobalSolutions() {
+      state.showSolutions = !state.showSolutions;
+      render();
+    }
+
+    function toggleSummaryModal() {
+      const modal = document.getElementById('summary-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        renderSummaryModalBody();
+      }
+    }
+
+    function jumpFromModal(idx) {
+      document.getElementById('summary-modal').classList.add('hidden');
+      selectQuestion(idx);
+    }
+
+    function renderSummaryModalBody() {
+      const body = document.getElementById('summary-modal-body');
+      const rows = QUESTIONS.map((q, idx) => {
+        const ans = (state.userAnswers[q.num] || "").toString().trim();
+        const corr = isCorrect(q);
+        const optObj = q.options.find(o => o.label === q.correct);
+        const keyText = state.showSolutions ? `${q.correct}. ${optObj ? optObj.text : ''}` : '🔒 Tersembunyi';
+        return `
+          <tr onclick="jumpFromModal(${idx})" class="border-b border-[var(--border,#cbd5e1)] hover:bg-[var(--content,#e2e8f0)] cursor-pointer transition">
+            <td class="py-2 px-2 font-bold text-center">${q.num}</td>
+            <td class="py-2 px-2 font-mono text-[11px] text-[var(--muted-foreground,#475569)]">${q.qn_id}</td>
+            <td class="py-2 px-2"><span class="px-2 py-0.5 rounded bg-[var(--background,#f1f5f9)] border border-[var(--border,#cbd5e1)] font-medium">${q.topic}</span></td>
+            <td class="py-2 px-2 max-w-xs truncate">${q.q_id.replace(/\n/g, ' ')}</td>
+            <td class="py-2 px-2 font-bold text-[var(--success,#16a34a)]">${keyText}</td>
+            <td class="py-2 px-2 text-center font-mono">${ans ? (state.showSolutions ? (corr ? '✅ ' + ans : '❌ ' + ans) : ans) : '⚪'}</td>
+          </tr>
+        `;
+      }).join('');
+
+      body.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b-2 border-[var(--border,#cbd5e1)] text-[var(--muted-foreground,#475569)]">
+                <th class="py-2 px-2 text-center">No</th>
+                <th class="py-2 px-2">QN-ID</th>
+                <th class="py-2 px-2">Subbab</th>
+                <th class="py-2 px-2">Ringkasan Soal</th>
+                <th class="py-2 px-2">Kunci Jawaban</th>
+                <th class="py-2 px-2 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function updateTopBar() {
+      let answered = 0, correct = 0, wrong = 0, empty = 0;
+      QUESTIONS.forEach(q => {
+        const ans = (state.userAnswers[q.num] || "").toString().trim();
+        if (ans === "") {
+          empty++;
+        } else {
+          answered++;
+          if (isCorrect(q)) correct++;
+          else wrong++;
+        }
+      });
+      const pct = Math.round((correct / QUESTIONS.length) * 100);
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-answered').textContent = QUESTIONS.length;
+      document.getElementById('stat-score').textContent = pct;
+
+      document.getElementById('filter-all').textContent = `Semua (${QUESTIONS.length})`;
+      document.getElementById('filter-wrong').textContent = `❌ Salah (${wrong})`;
+      document.getElementById('filter-empty').textContent = `⚪ Kosong (${empty})`;
+      document.getElementById('filter-correct').textContent = `✅ Benar (${correct})`;
+
+      const filtered = getFilteredQuestions();
+      const filteredNums = new Set(filtered.map(q => q.num));
+
+      const strip = document.getElementById('palette-strip');
+      strip.innerHTML = QUESTIONS.map((q, idx) => {
+        const ans = (state.userAnswers[q.num] || "").toString().trim();
+        const isCurrent = idx === state.currentIdx;
+        const inFilter = filteredNums.has(q.num);
+
+        let cls = "w-7 h-7 rounded-md text-xs font-mono font-bold flex items-center justify-center transition shrink-0 border ";
+        if (!inFilter) cls += "opacity-25 ";
+
+        if (ans === "") {
+          cls += "bg-[var(--background,#f1f5f9)] text-[var(--foreground,#0f172a)] border-[var(--border,#cbd5e1)]";
+        } else if (!state.showSolutions) {
+          cls += "bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] border-[var(--primary,#2563eb)]";
+        } else if (isCorrect(q)) {
+          cls += "bg-[var(--success,#16a34a)] text-white border-[var(--success,#16a34a)]";
+        } else {
+          cls += "bg-[var(--error,#dc2626)] text-white border-[var(--error,#dc2626)]";
+        }
+
+        if (isCurrent) cls += " ring-2 ring-[var(--primary,#2563eb)] scale-105";
+
+        return `<button onclick="selectQuestion(${idx})" class="${cls}" title="Soal ${q.num} (${q.topic})">${q.num}</button>`;
+      }).join('');
+
+      const pos = filtered.findIndex(item => item.num === QUESTIONS[state.currentIdx].num);
+      const prevIdx = pos > 0 ? QUESTIONS.findIndex(item => item.num === filtered[pos - 1].num) : -1;
+      const nextIdx = (pos >= 0 && pos < filtered.length - 1) ? QUESTIONS.findIndex(item => item.num === filtered[pos + 1].num) : -1;
+
+      const mobNav = document.getElementById('mobile-bottom-nav');
+      if (mobNav) {
+        mobNav.innerHTML = `
+          <button onclick="selectQuestion(${prevIdx})" ${prevIdx === -1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-bold disabled:opacity-40">← Prev</button>
+          <span class="text-xs font-bold font-mono">Soal ${QUESTIONS[state.currentIdx].num}/40</span>
+          <button onclick="selectQuestion(${nextIdx})" ${nextIdx === -1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] text-xs font-bold disabled:opacity-40">Next →</button>
+        `;
+      }
+    }
+
+    function renderLeftPanel(q) {
+      const userAns = (state.userAnswers[q.num] || "").toString().trim();
+      const corr = isCorrect(q);
+
+      const qLines = q.q_id.split('\n').map((line, i) =>
+        `<p class="${i === 0 && q.q_id.includes('\n') ? 'font-mono font-semibold text-sm md:text-base bg-[var(--background,#f1f5f9)] p-2.5 rounded-lg border border-[var(--border,#cbd5e1)]' : 'text-sm md:text-base font-medium leading-relaxed'}">${line}</p>`
+      ).join('');
+
+      const optionsHtml = `
+        <div class="grid grid-cols-1 gap-1.5">
+          ${q.options.map(opt => {
+            const isSelected = userAns.toUpperCase() === opt.label;
+            const isRightOption = q.correct === opt.label;
+
+            let btnCls = "w-full text-left px-3 py-2 rounded-lg border text-xs md:text-sm transition flex items-center justify-between gap-2 ";
+            let badgeCls = "w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ";
+
+            if (state.showSolutions) {
+              if (isRightOption) {
+                btnCls += "border-[var(--success,#16a34a)] bg-[var(--background,#f1f5f9)] font-bold";
+                badgeCls += "bg-[var(--success,#16a34a)] text-white";
+              } else if (isSelected && !isRightOption) {
+                btnCls += "border-[var(--error,#dc2626)] bg-[var(--background,#f1f5f9)]";
+                badgeCls += "bg-[var(--error,#dc2626)] text-white";
+              } else {
+                btnCls += "border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] opacity-75";
+                badgeCls += "bg-[var(--content,#e2e8f0)] text-[var(--foreground,#0f172a)]";
+              }
+            } else {
+              if (isSelected) {
+                btnCls += "border-[var(--primary,#2563eb)] bg-[var(--content,#e2e8f0)] font-semibold";
+                badgeCls += "bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]";
+              } else {
+                btnCls += "border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] hover:bg-[var(--content,#e2e8f0)]";
+                badgeCls += "bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)]";
+              }
+            }
+
+            return `
+              <button onclick="chooseOption(${q.num}, '${opt.label}')" class="${btnCls}">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="${badgeCls}">${opt.label}</span>
+                  <span class="break-words">${opt.text}</span>
+                </div>
+                ${state.showSolutions && isRightOption ? '<span class="text-xs font-bold text-[var(--success,#16a34a)] shrink-0">✓ Kunci</span>' : ''}
+                ${state.showSolutions && isSelected && !isRightOption ? '<span class="text-xs font-bold text-[var(--error,#dc2626)] shrink-0">✗ Anda</span>' : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      const filtered = getFilteredQuestions();
+      const pos = filtered.findIndex(item => item.num === q.num);
+      const prevIdx = pos > 0 ? QUESTIONS.findIndex(item => item.num === filtered[pos - 1].num) : -1;
+      const nextIdx = (pos >= 0 && pos < filtered.length - 1) ? QUESTIONS.findIndex(item => item.num === filtered[pos + 1].num) : -1;
+
+      return `
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2 border-b border-[var(--border,#cbd5e1)]">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-md bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] text-xs font-bold">Soal ${q.num}/40</span>
+              <span class="text-xs px-2 py-0.5 rounded border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] font-medium text-[var(--primary,#2563eb)]">${q.topic}</span>
+              <span class="text-[11px] font-mono text-[var(--muted-foreground,#475569)]">QN-ID: ${q.qn_id}</span>
+            </div>
+            <div class="text-xs">
+              ${userAns !== "" ? (state.showSolutions ? (corr ? '<span class="px-2 py-0.5 rounded bg-[var(--success,#16a34a)] text-white font-bold">✓ Benar</span>' : '<span class="px-2 py-0.5 rounded bg-[var(--error,#dc2626)] text-white font-bold">✗ Salah</span>') : '<span class="px-2 py-0.5 rounded bg-[var(--content,#e2e8f0)] border border-[var(--border,#cbd5e1)]">Terisi</span>') : '<span class="px-2 py-0.5 rounded border border-[var(--border,#cbd5e1)] text-[var(--muted-foreground,#475569)]">⚪ Kosong</span>'}
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            ${qLines}
+            ${q.q_svg || ''}
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-2 border-t border-[var(--border,#cbd5e1)]">
+          ${optionsHtml}
+          <div class="hidden lg:flex items-center justify-between gap-2 pt-1">
+            <button onclick="selectQuestion(${prevIdx})" ${prevIdx === -1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-semibold hover:bg-[var(--content,#e2e8f0)] disabled:opacity-40 transition">← Sebelumnya</button>
+            <span class="text-xs font-mono text-[var(--muted-foreground,#475569)]">Level: <b>${q.difficulty}</b> • Kunci: <b>${state.showSolutions ? q.correct : '?'}</b></span>
+            <button onclick="selectQuestion(${nextIdx})" ${nextIdx === -1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] text-xs font-semibold disabled:opacity-40 transition">Selanjutnya →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRightPanel(q) {
+      if (!state.showSolutions) {
+        return `
+          <div class="h-full flex flex-col items-center justify-center text-center p-6 space-y-3">
+            <div class="text-3xl">🔒</div>
+            <div class="text-sm font-bold">Pembahasan Disembunyikan (${state.mode === 'timer' ? 'Mode Ujian PAS' : 'Mode Latihan'})</div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)] max-w-sm">Pilih jawaban A, B, C, atau D terlebih dahulu, lalu klik tombol di bawah apabila ingin langsung memeriksa kunci dan pembahasan lengkap.</p>
+            <button onclick="toggleGlobalSolutions()" class="px-4 py-2 rounded-lg bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] text-xs font-bold transition">👁️ Tampilkan Pembahasan Detail</button>
+          </div>
+        `;
+      }
+
+      const totalSteps = q.steps.length;
+      const shownSteps = state.stepMode === 'progressive' ? (state.visibleStepsCount[q.num] || 1) : totalSteps;
+
+      const stepsHtml = q.steps.slice(0, shownSteps).map((st, sIdx) => `
+        <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[var(--background,#f1f5f9)] border border-[var(--border,#cbd5e1)]">
+          <span class="w-5 h-5 rounded-full bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${sIdx + 1}</span>
+          <p class="text-xs md:text-sm leading-relaxed">${st}</p>
+        </div>
+      `).join('');
+
+      let stepControls = '';
+      if (state.stepMode === 'progressive') {
+        stepControls = `
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <span class="text-xs font-mono text-[var(--muted-foreground,#475569)]">Langkah ${shownSteps}/${totalSteps}</span>
+            <div class="flex items-center gap-1.5">
+              ${shownSteps > 1 ? `<button onclick="resetStepsFor(${q.num})" class="px-2.5 py-1 rounded border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-medium">↺ Ulang</button>` : ''}
+              ${shownSteps < totalSteps ? `<button onclick="revealNextStep(${q.num}, ${totalSteps})" class="px-3 py-1 rounded bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] text-xs font-bold">▶ Langkah ${shownSteps + 1}</button>` : ''}
+              ${shownSteps < totalSteps ? `<button onclick="revealAllStepsFor(${q.num}, ${totalSteps})" class="px-2.5 py-1 rounded border border-[var(--border,#cbd5e1)] bg-[var(--background,#f1f5f9)] text-xs font-medium">Buka Semua</button>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      const rightOpt = q.options.find(o => o.label === q.correct);
+      const rightAnswerDisplay = `${q.correct}. ${rightOpt ? rightOpt.text : ''}`;
+
+      let tabBodyHtml = '';
+      if (state.solTab === 'all') {
+        tabBodyHtml = `
+          <div class="space-y-2.5 pr-1">
+            <div class="p-2.5 rounded-lg bg-[var(--background,#f1f5f9)] border border-[var(--success,#16a34a)] flex items-center justify-between">
+              <span class="text-xs font-bold text-[var(--success,#16a34a)]">✅ Kunci Jawaban Benar:</span>
+              <span class="text-xs md:text-sm font-bold text-[var(--success,#16a34a)]">${rightAnswerDisplay}</span>
+            </div>
+            ${q.visualHtml || ''}
+            <div class="p-2.5 rounded-lg bg-[var(--background,#f1f5f9)] border border-[var(--border,#cbd5e1)] space-y-1">
+              <div class="text-xs font-bold text-[var(--primary,#2563eb)]">📘 Konsep Dasar &amp; Rumus:</div>
+              <p class="text-xs leading-relaxed">${q.concept}</p>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-[var(--primary,#2563eb)]">🪜 Langkah Demi Langkah Penyelesaian:</div>
+              ${stepsHtml}
+              ${stepControls}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-lg bg-[var(--background,#f1f5f9)] border border-[var(--primary,#2563eb)] space-y-1">
+                <div class="text-xs font-bold text-[var(--primary,#2563eb)]">⚡ Trik Cepat:</div>
+                <p class="text-xs leading-relaxed">${q.fastTrick}</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--background,#f1f5f9)] border border-[var(--border,#cbd5e1)] space-y-1">
+                <div class="text-xs font-bold">⚠️ Jebakan &amp; Kesalahan Umum:</div>
+                <p class="text-xs leading-relaxed text-[var(--muted-foreground,#475569)]">${q.mistakeAnalysis}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.solTab === 'steps') {
+        tabBodyHtml = `
+          <div class="space-y-2.5 pr-1">
+            ${q.visualHtml || ''}
+            <div class="space-y-1.5">${stepsHtml}${stepControls}</div>
+          </div>
+        `;
+      } else if (state.solTab === 'concept') {
+        tabBodyHtml = `
+          <div class="space-y-2.5 pr-1">
+            <div class="p-3 rounded-lg bg-[var(--background,#f1f5f9)] border border-[var(--border,#cbd5e1)] space-y-1">
+              <div class="text-xs font-bold text-[var(--primary,#2563eb)]">💡 Konsep Dasar &amp; Teori:</div>
+              <p class="text-xs md:text-sm leading-relaxed">${q.concept}</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background,#f1f5f9)] border border-[var(--primary,#2563eb)] space-y-1">
+              <div class="text-xs font-bold text-[var(--primary,#2563eb)]">⚡ Trik Cepat Pengerjaan:</div>
+              <p class="text-xs md:text-sm leading-relaxed">${q.fastTrick}</p>
+            </div>
+            ${q.visualHtml || ''}
+          </div>
+        `;
+      } else if (state.solTab === 'eval') {
+        const curAns = (state.userAnswers[q.num] || "").toString().trim();
+        tabBodyHtml = `
+          <div class="space-y-2.5 pr-1">
+            <div class="grid grid-cols-2 gap-2 font-mono text-xs text-center">
+              <div class="p-2.5 rounded-lg bg-[var(--background,#f1f5f9)] border border-[var(--border,#cbd5e1)]">
+                <div class="text-[var(--muted-foreground,#475569)]">Jawaban Anda</div>
+                <div class="text-sm font-bold mt-0.5">${curAns || '⚪ Kosong'}</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--background,#f1f5f9)] border border-[var(--success,#16a34a)]">
+                <div class="text-[var(--success,#16a34a)]">Kunci Jawaban</div>
+                <div class="text-sm font-bold text-[var(--success,#16a34a)] mt-0.5">${rightAnswerDisplay} ✓</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background,#f1f5f9)] border border-[var(--border,#cbd5e1)] space-y-1">
+              <div class="text-xs font-bold">⚠️ Analisis Jebakan Soal &amp; Kesalahan Umum:</div>
+              <p class="text-xs md:text-sm leading-relaxed">${q.mistakeAnalysis}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2 border-b border-[var(--border,#cbd5e1)]">
+            <div class="inline-flex rounded-lg border border-[var(--border,#cbd5e1)] p-0.5 bg-[var(--background,#f1f5f9)] text-xs overflow-x-auto no-scrollbar">
+              <button onclick="setSolTab('all')" class="px-2 py-1 rounded font-medium transition ${state.solTab === 'all' ? 'bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]' : 'text-[var(--muted-foreground,#475569)]'}">📑 Lengkap</button>
+              <button onclick="setSolTab('steps')" class="px-2 py-1 rounded font-medium transition ${state.solTab === 'steps' ? 'bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]' : 'text-[var(--muted-foreground,#475569)]'}">🪜 Langkah (${totalSteps})</button>
+              <button onclick="setSolTab('concept')" class="px-2 py-1 rounded font-medium transition ${state.solTab === 'concept' ? 'bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]' : 'text-[var(--muted-foreground,#475569)]'}">💡 Konsep &amp; Trik</button>
+              <button onclick="setSolTab('eval')" class="px-2 py-1 rounded font-medium transition ${state.solTab === 'eval' ? 'bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]' : 'text-[var(--muted-foreground,#475569)]'}">⚠️ Jebakan</button>
+            </div>
+
+            <div class="inline-flex rounded-lg border border-[var(--border,#cbd5e1)] p-0.5 bg-[var(--background,#f1f5f9)] text-xs">
+              <button onclick="setStepMode('all')" class="px-2 py-1 rounded font-medium transition ${state.stepMode === 'all' ? 'bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]' : 'text-[var(--muted-foreground,#475569)]'}">Semua</button>
+              <button onclick="setStepMode('progressive')" class="px-2 py-1 rounded font-medium transition ${state.stepMode === 'progressive' ? 'bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]' : 'text-[var(--muted-foreground,#475569)]'}">▶️ Bertahap</button>
+            </div>
+          </div>
+          ${tabBodyHtml}
+        </div>
+
+        <div class="pt-2 border-t border-[var(--border,#cbd5e1)] flex items-center justify-between text-xs text-[var(--muted-foreground,#475569)]">
+          <span>💡 Gunakan tombol panah kiri/kanan pada keyboard untuk berpindah soal</span>
+          <span class="font-mono font-bold text-[var(--success,#16a34a)]">Kunci: ${q.correct}</span>
+        </div>
+      `;
+    }
+
+    function render() {
+      ['review', 'practice', 'timer'].forEach(md => {
+        const b = document.getElementById('mode-' + md);
+        if (b) b.className = "px-2.5 py-1 rounded font-medium transition " + (state.mode === md ? "bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]" : "text-[var(--muted-foreground,#475569)]");
+      });
+      ['all', 'wrong', 'empty', 'correct'].forEach(f => {
+        const b = document.getElementById('filter-' + f);
+        if (b) b.className = "px-2 py-1 rounded font-medium transition " + (state.filter === f ? "bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]" : "text-[var(--muted-foreground,#475569)]");
+      });
+      ['split', 'question', 'solution'].forEach(mv => {
+        const b = document.getElementById('mobview-' + mv);
+        if (b) b.className = "flex-1 py-1.5 rounded-lg font-semibold text-center transition " + (state.mobileView === mv ? "bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]" : "bg-[var(--background,#f1f5f9)] text-[var(--muted-foreground,#475569)] border border-[var(--border,#cbd5e1)]");
+      });
+
+      updateTopBar();
+
+      const q = QUESTIONS[state.currentIdx];
+      const leftEl = document.getElementById('left-question-panel');
+      const rightEl = document.getElementById('right-solution-panel');
+
+      leftEl.innerHTML = renderLeftPanel(q);
+      rightEl.innerHTML = renderRightPanel(q);
+
+      leftEl.className = `lg:col-span-5 bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] rounded-xl p-3.5 flex-col justify-between gap-3 shadow-sm ${state.mobileView === 'solution' ? 'hidden lg:flex' : 'flex'}`;
+      rightEl.className = `lg:col-span-7 bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] rounded-xl p-3.5 flex-col justify-between gap-3 shadow-sm ${state.mobileView === 'question' ? 'hidden lg:flex' : 'flex'}`;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      const filtered = getFilteredQuestions();
+      const pos = filtered.findIndex(item => item.num === QUESTIONS[state.currentIdx].num);
+      if (e.key === 'ArrowRight' && pos >= 0 && pos < filtered.length - 1) {
+        selectQuestion(QUESTIONS.findIndex(item => item.num === filtered[pos + 1].num));
+      } else if (e.key === 'ArrowLeft' && pos > 0) {
+        selectQuestion(QUESTIONS.findIndex(item => item.num === filtered[pos - 1].num));
+      }
+    });
+
+    activateReviewMode();
+  </script>
+</body>
+</html>
