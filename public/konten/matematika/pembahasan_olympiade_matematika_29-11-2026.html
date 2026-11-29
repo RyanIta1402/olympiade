@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembahasan Olimpiade Matematika — PIJAR SD (29 Nov 2026)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #b91c1c;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Fraction helper */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-size: 0.88em;
+      line-height: 1.1;
+    }
+    .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+    .frac .den { padding: 1px 3px 0; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #991b1b 0%, #b91c1c 42%, #1e3a8a 100%);
+      color: #fff;
+      padding: 28px 20px 38px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.16);
+    }
+    .hero-inner { max-width: 1180px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero p { margin: 0; opacity: 0.92; font-size: 0.96rem; max-width: 780px; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.13);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; }
+    .stat-value { font-size: 1.65rem; font-weight: 800; margin-top: 2px; }
+    .stat-sub { font-size: 0.8rem; opacity: 0.88; }
+
+    /* Container */
+    .container { max-width: 1180px; margin: -18px auto 64px; padding: 0 18px; }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+    }
+
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--primary); color: var(--primary); }
+    .pill.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+
+    .search-box {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.88rem;
+      min-width: 210px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+
+    .btn-action {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-action:hover { background: var(--surface-soft); border-color: #cbd5e1; }
+
+    /* Overview Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 880px) { .overview-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Nav Grid */
+    .nav-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+    @media (max-width: 520px) { .nav-grid { grid-template-columns: repeat(6, 1fr); } }
+    .nav-num {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      color: var(--text);
+    }
+    .nav-num:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .nav-num.correct { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+    .nav-num.wrong { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .nav-num.note { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .nav-num.quiz-correct { background: #16a34a; border-color: #15803d; color: #fff; }
+    .nav-num.quiz-wrong { background: #dc2626; border-color: #b91c1c; color: #fff; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 0.78rem; color: var(--text-muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Topic Bars */
+    .topic-list { display: flex; flex-direction: column; gap: 9px; }
+    .topic-row { cursor: pointer; padding: 5px 8px; border-radius: 8px; transition: background 0.15s; border: 1px solid transparent; }
+    .topic-row:hover { background: var(--surface-soft); }
+    .topic-row.active-topic { background: var(--primary-soft); border-color: var(--primary); }
+    .topic-meta { display: flex; justify-content: space-between; font-size: 0.83rem; font-weight: 600; margin-bottom: 4px; }
+    .bar-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #16a34a); transition: width 0.4s ease; }
+
+    /* Quiz Banner */
+    .quiz-banner {
+      display: none;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-banner.show { display: flex; }
+
+    /* Question Cards */
+    .q-list { display: flex; flex-direction: column; gap: 18px; }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 18px;
+    }
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .q-num-badge {
+      background: #0f172a;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .topic-tag {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .status-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .status-badge.correct { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+    .status-badge.wrong { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .status-badge.note { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+
+    .q-stem {
+      font-size: 1.02rem;
+      font-weight: 500;
+      margin: 0 0 14px;
+      color: #1e293b;
+    }
+    .q-diagram {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 0 0 14px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    /* Options 2-column grid matching Puspresindo */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-family: inherit;
+      cursor: default;
+      transition: all 0.15s ease;
+    }
+    .quiz-mode .opt-btn { cursor: pointer; }
+    .quiz-mode .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-left { display: flex; align-items: center; gap: 10px; }
+    .opt-key {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .opt-tag { font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
+
+    .opt-btn.is-correct { background: var(--success-bg); border-color: var(--success-border); color: #14532d; }
+    .opt-btn.is-correct .opt-key { background: #16a34a; color: #fff; }
+    .opt-btn.is-wrong { background: var(--danger-bg); border-color: var(--danger-border); color: #7f1d1d; }
+    .opt-btn.is-wrong .opt-key { background: #dc2626; color: #fff; }
+    .opt-btn.is-note { background: var(--warn-bg); border-color: var(--warn-border); color: #78350f; }
+
+    /* Explanation Box */
+    .exp-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .exp-toggle:hover { background: #dbeafe; }
+
+    .exp-box {
+      margin-top: 12px;
+      padding: 15px 17px;
+      border-radius: 11px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      font-size: 0.93rem;
+    }
+    .exp-box.hidden { display: none; }
+    .exp-box ol { margin: 6px 0 10px 18px; padding: 0; }
+    .exp-box li { margin-bottom: 6px; }
+    .math-block {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin: 6px 0;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.02rem;
+      overflow-x: auto;
+    }
+    .tip-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 0.88rem;
+    }
+    .warn-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: #78350f;
+      font-size: 0.88rem;
+    }
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      text-align: center;
+    }
+    .mini-table th { background: #f1f5f9; font-weight: 700; }
+    .mini-table tr.hl { background: var(--success-bg); font-weight: 700; color: var(--success); }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-top: 34px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      .toolbar, .quiz-banner, .exp-toggle { display: none !important; }
+      .exp-box.hidden { display: block !important; }
+      body { background: #fff; }
+      .q-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">📐 PIJAR SD • PUSPRESINDO • 29 November 2026</div>
+      <h1>Pembahasan Interaktif Olimpiade Matematika</h1>
+      <p>Analisis lengkap 30 soal pilihan ganda berdasarkan rekaman ujian <code>2026-11-29 09-57-25.mkv</code>, dilengkapi diagram visual, pembahasan langkah demi langkah, trik cepat olimpiade, dan mode latihan ulang interaktif.</p>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Skor di Layar</div>
+          <div class="stat-value">150</div>
+          <div class="stat-sub">Hasil akhir PUSPRESINDO</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Benar di Video</div>
+          <div class="stat-value">8 / 30</div>
+          <div class="stat-sub">No. 4, 5, 7, 9, 10, 19, 20, 30</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Perlu Review</div>
+          <div class="stat-value">21 Soal</div>
+          <div class="stat-sub">+ 1 soal catatan naskah (No. 2)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Topik Terkuat</div>
+          <div class="stat-value">75%</div>
+          <div class="stat-sub">Geometri Ruang &amp; Pengukuran</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Toolbar -->
+    <section class="toolbar">
+      <div class="mode-switch" role="tablist">
+        <button class="mode-btn active" id="btnModeReview" onclick="setMode('review')">📖 Mode Pembahasan</button>
+        <button class="mode-btn" id="btnModeQuiz" onclick="setMode('quiz')">🎯 Mode Latihan Ulang</button>
+      </div>
+
+      <div class="filter-group" id="statusFilters">
+        <button class="pill active" data-filter="all" onclick="setStatusFilter('all', this)">Semua (30)</button>
+        <button class="pill" data-filter="wrong" onclick="setStatusFilter('wrong', this)">❌ Salah di Video (21)</button>
+        <button class="pill" data-filter="correct" onclick="setStatusFilter('correct', this)">✅ Benar di Video (8)</button>
+        <button class="pill" data-filter="note" onclick="setStatusFilter('note', this)">⚠️ Catatan Soal (1)</button>
+      </div>
+
+      <div class="filter-group">
+        <input type="text" class="search-box" id="searchInput" placeholder="Cari soal, angka, topik..." oninput="renderQuestions()" />
+        <button class="btn-action" id="btnToggleAll" onclick="toggleAllExp()">Tutup Semua Pembahasan</button>
+        <button class="btn-action" onclick="window.print()">🖨️ Cetak</button>
+      </div>
+    </section>
+
+    <!-- Quiz Banner -->
+    <section class="quiz-banner" id="quizBanner">
+      <div>
+        <strong style="font-size:1.05rem;">🎯 Mode Latihan Ulang Aktif</strong>
+        <div style="font-size:0.86rem;opacity:0.92;">Pilih jawaban yang menurutmu paling tepat pada setiap soal. Pembahasan otomatis terbuka setelah menjawab!</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="text-align:right;">
+          <div style="font-size:0.75rem;opacity:0.85;text-transform:uppercase;">Skor Latihan</div>
+          <div id="quizScoreText" style="font-size:1.35rem;font-weight:800;">0 / 30 Benar</div>
+        </div>
+        <button class="btn-action" onclick="resetQuiz()" style="background:#fff;color:#1d4ed8;border:none;">🔄 Ulangi Kuis</button>
+      </div>
+    </section>
+
+    <!-- Overview Grid -->
+    <section class="overview-grid">
+      <div class="panel">
+        <h2>
+          <span>🗺️ Peta Nomor Soal (1–30)</span>
+          <span style="font-size:0.78rem;color:var(--text-muted);font-weight:500;">Klik nomor untuk lompat</span>
+        </h2>
+        <div class="nav-grid" id="navGrid"></div>
+        <div class="legend" id="navLegend">
+          <span><i class="dot" style="background:#86efac;border:1px solid #15803d;"></i> Benar di video</span>
+          <span><i class="dot" style="background:#fca5a5;border:1px solid #b91c1c;"></i> Salah di video</span>
+          <span><i class="dot" style="background:#fcd34d;border:1px solid #b45309;"></i> Catatan naskah soal</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>
+          <span>📊 Analisis Per Topik</span>
+          <button class="pill" id="btnResetTopic" style="display:none;padding:3px 10px;font-size:0.75rem;" onclick="clearTopicFilter()">Reset Topik</button>
+        </h2>
+        <div class="topic-list" id="topicList"></div>
+      </div>
+    </section>
+
+    <!-- Questions Container -->
+    <section class="q-list" id="qList"></section>
+
+    <footer>
+      Disusun dari rekaman ujian <strong>Olimpiade Matematika PIJAR SD (PUSPRESINDO) — 29 November 2026</strong>.
+      Versi ringkas Markdown tersedia di <code>pembahasan_olympiade_matematika.md</code>.
+    </footer>
+  </main>
+
+  <script>
+    const F = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+
+    const QUESTIONS = [
+      {
+        no: 1,
+        topic: "Operasi Bilangan, Pecahan & Aritmetika Sosial",
+        stem: `Nilai dari <strong>6 + 3 &minus; 5 &times; 4 &divide; 2 + 7 &minus; 8 &times; 12 &divide; 14</strong> adalah &hellip;.`,
+        options: { A: `-${F(6,7)}`, B: `-${F(3,7)}`, C: `-${F(2,7)}`, D: `-${F(1,5)}`, E: `-${F(1,3)}` },
+        key: "A",
+        video: "C",
+        steps: `
+          <ol>
+            <li>Kerjakan <strong>perkalian dan pembagian</strong> terlebih dahulu dari kiri ke kanan (aturan KABATAKU):
+              <div class="math-block">5 &times; 4 &divide; 2 = 20 &divide; 2 = <strong>10</strong></div>
+              <div class="math-block">8 &times; 12 &divide; 14 = ${F(96,14)} = <strong>${F(48,7)}</strong></div>
+            </li>
+            <li>Substitusikan kembali ke operasi penjumlahan dan pengurangan:
+              <div class="math-block">6 + 3 &minus; 10 + 7 &minus; ${F(48,7)} = 6 &minus; ${F(48,7)}</div>
+            </li>
+            <li>Samakan penyebut menjadi 7:
+              <div class="math-block">${F(42,7)} &minus; ${F(48,7)} = <strong>&minus;${F(6,7)}</strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Tips Olimpiade:</strong> Selalu kelompokkan blok perkalian/pembagian dengan tanda kurung bayangan sebelum menjumlahkan atau mengurangkan agar urutan operasi tidak tertukar.</div>`
+      },
+      {
+        no: 2,
+        topic: "Operasi Bilangan, Pecahan & Aritmetika Sosial",
+        stem: `Andi dan Susi pergi berbelanja ke pasar. Andi membeli ${F(1,2)} kg kopi seharga Rp10.000,00 dan 1${F(1,4)} kg gula pasir seharga Rp15.000,00. Susi membeli 1${F(1,2)} kg kopi dan 2${F(1,2)} kg gula pasir di toko yang sama. Berapakah uang kembalian Susi jika ia membayar dengan selembar uang Rp100.000,00?`,
+        options: { A: "Rp15.000,00", B: "Rp20.000,00", C: "Rp25.000,00", D: "Rp30.000,00", E: "Rp35.000,00" },
+        key: "NOTE",
+        video: "C",
+        steps: `
+          <ol>
+            <li><strong>Biaya kopi Susi:</strong> Andi membeli ${F(1,2)} kg kopi = Rp10.000,00. Karena Susi membeli 1${F(1,2)} kg = 3 &times; ${F(1,2)} kg, maka:
+              <div class="math-block">Harga kopi Susi = 3 &times; Rp10.000,00 = <strong>Rp30.000,00</strong></div>
+            </li>
+            <li><strong>Biaya gula pasir Susi:</strong> Andi membeli 1${F(1,4)} kg = ${F(5,4)} kg gula seharga Rp15.000,00. Karena Susi membeli 2${F(1,2)} kg = ${F(10,4)} kg = 2 &times; 1${F(1,4)} kg, maka:
+              <div class="math-block">Harga gula Susi = 2 &times; Rp15.000,00 = <strong>Rp30.000,00</strong></div>
+            </li>
+            <li><strong>Total belanja &amp; uang kembalian:</strong>
+              <div class="math-block">Total = Rp30.000 + Rp30.000 = Rp60.000 &nbsp;&rArr;&nbsp; Kembalian = Rp100.000 &minus; Rp60.000 = <strong>Rp40.000,00</strong></div>
+            </li>
+          </ol>
+          <div class="warn-box"><strong>⚠️ Catatan Naskah Soal:</strong> Hasil perhitungan matematis yang benar adalah <strong>Rp40.000,00</strong>, tetapi tidak tercantum pada pilihan A&ndash;E. Kemungkinan besar terdapat salah ketik di bank soal (misalnya harga ${F(1,2)} kg kopi seharusnya Rp15.000,00 sehingga total belanja Rp75.000,00 dan kembalian <strong>Rp25.000,00</strong>).</div>`
+      },
+      {
+        no: 3,
+        topic: "Geometri Datar & Kesebangunan",
+        stem: `Perhatikan gambar jajargenjang <em>ABCD</em>! Luas jajargenjang <em>ABCD</em> = 300 cm<sup>2</sup>, luas &Delta;<em>CDE</em> = 96 cm<sup>2</sup>, <em>CE</em> = 12 cm, <em>FC</em> = 8 cm. Keliling jajargenjang <em>ABCD</em> adalah &hellip;.`,
+        diagram: `
+          <svg width="290" height="175" viewBox="0 0 290 175" aria-label="Jajargenjang ABCD">
+            <polygon points="45,145 190,145 235,30 90,30" fill="#eff6ff" stroke="#1e293b" stroke-width="2"/>
+            <!-- BF perpendicular to DC -->
+            <line x1="190" y1="145" x2="190" y2="30" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+            <rect x="190" y="30" width="10" height="10" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+            <!-- DE perpendicular to BC -->
+            <line x1="90" y1="30" x2="215" y2="81" stroke="#dc2626" stroke-width="1.8"/>
+            <path d="M 206,77 L 202,86 L 211,90" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+            <!-- Labels -->
+            <text x="33" y="155" font-size="13" font-weight="700" fill="#0f172a">A</text>
+            <text x="192" y="160" font-size="13" font-weight="700" fill="#0f172a">B</text>
+            <text x="240" y="30" font-size="13" font-weight="700" fill="#0f172a">C</text>
+            <text x="76" y="26" font-size="13" font-weight="700" fill="#0f172a">D</text>
+            <text x="184" y="22" font-size="12" font-weight="700" fill="#2563eb">F</text>
+            <text x="223" y="88" font-size="12" font-weight="700" fill="#dc2626">E</text>
+            <text x="206" y="22" font-size="11" fill="#2563eb">8 cm</text>
+            <text x="232" y="60" font-size="11" fill="#dc2626">12 cm</text>
+          </svg>`,
+        options: { A: "82", B: "80", C: "79", D: "78", E: "77,5" },
+        key: "E",
+        video: "C",
+        steps: `
+          <ol>
+            <li><strong>Cari panjang tinggi <em>DE</em></strong> dari luas &Delta;<em>CDE</em> (siku-siku di <em>E</em>):
+              <div class="math-block">L<sub>&Delta;CDE</sub> = ${F(1,2)} &times; CE &times; DE &nbsp;&rArr;&nbsp; 96 = ${F(1,2)} &times; 12 &times; DE &nbsp;&rArr;&nbsp; <strong>DE = 16 cm</strong></div>
+            </li>
+            <li><strong>Cari panjang sisi <em>DC</em></strong> dengan Teorema Pythagoras pada &Delta;<em>CDE</em>:
+              <div class="math-block">DC = &radic;(CE<sup>2</sup> + DE<sup>2</sup>) = &radic;(12<sup>2</sup> + 16<sup>2</sup>) = &radic;400 = <strong>20 cm</strong></div>
+            </li>
+            <li><strong>Cari panjang sisi <em>BC</em></strong> dari luas jajargenjang <em>ABCD</em>:
+              <div class="math-block">L<sub>ABCD</sub> = BC &times; DE &nbsp;&rArr;&nbsp; 300 = BC &times; 16 &nbsp;&rArr;&nbsp; BC = ${F(300,16)} = <strong>18,75 cm</strong></div>
+            </li>
+            <li><strong>Hitung keliling jajargenjang <em>ABCD</em>:</strong>
+              <div class="math-block">K = 2 &times; (DC + BC) = 2 &times; (20 + 18,75) = 2 &times; 38,75 = <strong>77,5 cm</strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Catatan Geometri:</strong> Tripel Pythagoras (12, 16, 20) adalah kelipatan 4 dari (3, 4, 5). Data tambahan <em>FC</em> = 8 cm tidak perlu dipakai karena <em>BC</em> langsung didapat dari <em>L / DE</em> = 18,75 cm.</div>`
+      },
+      {
+        no: 4,
+        topic: "Geometri Datar & Kesebangunan",
+        stem: `Diketahui trapesium <em>KLMN</em> dengan sisi sejajar <em>KL</em> = 12 cm, <em>NM</em> = 18 cm, serta garis <em>OP</em> sejajar <em>KL</em> dan <em>NM</em>. Jika <em>KO</em> : <em>ON</em> = 3 : 5, maka panjang <em>OP</em> adalah &hellip;.`,
+        diagram: `
+          <svg width="300" height="150" viewBox="0 0 300 150" aria-label="Trapesium KLMN">
+            <polygon points="85,25 205,25 255,125 45,125" fill="#f0fdf4" stroke="#1e293b" stroke-width="2"/>
+            <line x1="70" y1="62" x2="224" y2="62" stroke="#16a34a" stroke-width="2.2"/>
+            <!-- Labels -->
+            <text x="72" y="22" font-size="13" font-weight="700">K</text>
+            <text x="208" y="22" font-size="13" font-weight="700">L</text>
+            <text x="258" y="135" font-size="13" font-weight="700">M</text>
+            <text x="30" y="135" font-size="13" font-weight="700">N</text>
+            <text x="53" y="66" font-size="13" font-weight="700" fill="#15803d">O</text>
+            <text x="230" y="66" font-size="13" font-weight="700" fill="#15803d">P</text>
+            <text x="130" y="18" font-size="12" font-weight="700" fill="#0f172a">12 cm</text>
+            <text x="132" y="143" font-size="12" font-weight="700" fill="#0f172a">18 cm</text>
+            <text x="64" y="47" font-size="11" font-weight="700" fill="#dc2626">3</text>
+            <text x="45" y="99" font-size="11" font-weight="700" fill="#dc2626">5</text>
+          </svg>`,
+        options: { A: "21", B: "12,80 cm", C: "19 cm", D: "14,25 cm", E: "17 cm" },
+        key: "D",
+        video: "D",
+        steps: `
+          <ol>
+            <li>Gunakan <strong>rumus kesebangunan trapesium</strong> (kali silang bagian sisi dengan alas seberangnya):
+              <div class="math-block">OP = ${F("(KO &times; NM) + (ON &times; KL)", "KO + ON")}</div>
+            </li>
+            <li>Substitusikan <em>KO</em> = 3, <em>ON</em> = 5, <em>KL</em> = 12, dan <em>NM</em> = 18:
+              <div class="math-block">OP = ${F("(3 &times; 18) + (5 &times; 12)", "3 + 5")} = ${F("54 + 60", "8")} = ${F(114,8)} = <strong>14,25 cm</strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Tips Olimpiade:</strong> Bagus sekali, jawaban di video sudah tepat! Ingat selalu: panjang <em>OP</em> pasti berada di antara 12 cm dan 18 cm (jadi opsi 19 dan 21 bisa langsung dicoret).</div>`
+      },
+      {
+        no: 5,
+        topic: "Geometri Ruang & Pengukuran",
+        stem: `Paman memiliki kebun jeruk dengan luas 1 hektar. Setiap 6 bulan, paman dapat memanen jeruk sebanyak 45 kuintal dan 1 pohon jeruk mampu menghasilkan sekitar 30 kg jeruk. Agar hasil panen selalu maksimal, paman memberi pupuk untuk setiap pohon sebanyak 200 gram setiap bulan. Banyak pupuk yang dibutuhkan paman selama 6 bulan adalah &hellip;.`,
+        options: { A: "30 kg", B: "90 kg", C: "120 kg", D: "180 kg", E: "200 kg" },
+        key: "D",
+        video: "D",
+        steps: `
+          <ol>
+            <li><strong>Konversi hasil panen ke kg</strong> (1 kuintal = 100 kg):
+              <div class="math-block">45 kuintal = 45 &times; 100 kg = <strong>4.500 kg</strong></div>
+            </li>
+            <li><strong>Hitung banyak pohon jeruk:</strong>
+              <div class="math-block">Banyak pohon = 4.500 &divide; 30 = <strong>150 pohon</strong></div>
+            </li>
+            <li><strong>Hitung total pupuk selama 6 bulan:</strong>
+              <div class="math-block">Pupuk = 150 pohon &times; 200 gram/bulan &times; 6 bulan = 180.000 gram = <strong>180 kg</strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Tips Olimpiade:</strong> Luas "1 hektar" hanyalah informasi pengecoh. Mantap, jawaban di video sudah benar!</div>`
+      },
+      {
+        no: 6,
+        topic: "Barisan & Deret (Pola Bilangan)",
+        stem: `Diketahui barisan geometri: <strong>2 + 4 + 8 + &hellip; + <em>p</em> = 510</strong>. Bilangan <em>p</em> seharusnya &hellip;.`,
+        options: { A: "160", B: "278", C: "349", D: "134", E: "256" },
+        key: "E",
+        video: "A",
+        steps: `
+          <ol>
+            <li>Perhatikan bahwa suku-sukunya adalah perpangkatan 2: 2, 4, 8, 16, 32, 64, 128, 256, &hellip;</li>
+            <li>Jumlahkan satu per satu:
+              <div class="math-block">2 + 4 + 8 + 16 + 32 + 64 + 128 + <strong>256</strong> = <strong>510</strong></div>
+            </li>
+            <li>Atau gunakan rumus cepat deret 2 + 4 + 8 + &hellip; + <em>p</em> = 2<em>p</em> &minus; 2:
+              <div class="math-block">2<em>p</em> &minus; 2 = 510 &nbsp;&rArr;&nbsp; 2<em>p</em> = 512 &nbsp;&rArr;&nbsp; <strong><em>p</em> = 256</strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Trik Super Cepat:</strong> Semua suku barisan ini adalah pangkat dua (2<sup><em>n</em></sup>). Dari kelima pilihan, hanya <strong>256</strong> (= 2<sup>8</sup>) yang merupakan pangkat dua!</div>`
+      },
+      {
+        no: 7,
+        topic: "Geometri Ruang & Pengukuran",
+        stem: `Sepotong kawat yang panjangnya 120 cm akan dibentuk menjadi sebuah kerangka balok. Ukuran panjang, lebar, dan tinggi balok tersebut berturut-turut adalah (3<em>x</em> + 1) cm, (2<em>x</em> + 2) cm, dan (<em>x</em> + 3) cm. Jika seluruh permukaan balok tersebut akan dilapisi oleh kertas kado, maka luas minimum kertas kado yang dibutuhkan adalah &hellip;.`,
+        options: { A: "450 cm²", B: "544 cm²", C: "592 cm²", D: "582 cm²", E: "600 cm²" },
+        key: "D",
+        video: "D",
+        steps: `
+          <ol>
+            <li><strong>Cari nilai <em>x</em></strong> dari panjang kerangka balok (4 rusuk panjang, 4 lebar, 4 tinggi):
+              <div class="math-block">4(<em>p</em> + <em>l</em> + <em>t</em>) = 120 &nbsp;&rArr;&nbsp; <em>p</em> + <em>l</em> + <em>t</em> = 30</div>
+              <div class="math-block">(3<em>x</em> + 1) + (2<em>x</em> + 2) + (<em>x</em> + 3) = 30 &nbsp;&rArr;&nbsp; 6<em>x</em> + 6 = 30 &nbsp;&rArr;&nbsp; <strong><em>x</em> = 4</strong></div>
+            </li>
+            <li><strong>Tentukan dimensi balok:</strong> <em>p</em> = 3(4)+1 = <strong>13 cm</strong>, <em>l</em> = 2(4)+2 = <strong>10 cm</strong>, <em>t</em> = 4+3 = <strong>7 cm</strong>.</li>
+            <li><strong>Hitung luas permukaan balok:</strong>
+              <div class="math-block">LP = 2(<em>pl</em> + <em>pt</em> + <em>lt</em>) = 2(130 + 91 + 70) = 2(291) = <strong>582 cm<sup>2</sup></strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Hebat!</strong> Langkah aljabar hingga luas permukaan balok pada video sudah sangat akurat.</div>`
+      },
+      {
+        no: 8,
+        topic: "Geometri Datar & Kesebangunan",
+        stem: `Pada gambar berikut diketahui &Delta;<em>ABC</em> &cong; &Delta;<em>PQR</em>. Pernyataan yang benar adalah &hellip;.`,
+        diagram: `
+          <svg width="310" height="145" viewBox="0 0 310 145" aria-label="Dua segitiga kongruen">
+            <!-- Triangle ABC -->
+            <polygon points="30,120 135,120 80,35" fill="#eff6ff" stroke="#1e293b" stroke-width="2"/>
+            <text x="18" y="130" font-size="13" font-weight="700">A</text>
+            <text x="139" y="130" font-size="13" font-weight="700">B</text>
+            <text x="76" y="26" font-size="13" font-weight="700">C</text>
+            <text x="45" y="114" font-size="11" font-weight="700" fill="#2563eb">60°</text>
+            <text x="106" y="114" font-size="11" font-weight="700" fill="#dc2626">50°</text>
+            <!-- Triangle PQR -->
+            <polygon points="180,75 265,20 265,130" fill="#fef2f2" stroke="#1e293b" stroke-width="2"/>
+            <text x="166" y="79" font-size="13" font-weight="700">P</text>
+            <text x="270" y="24" font-size="13" font-weight="700">R</text>
+            <text x="268" y="138" font-size="13" font-weight="700">Q</text>
+            <text x="194" y="79" font-size="11" font-weight="700" fill="#dc2626">50°</text>
+            <text x="242" y="114" font-size="11" font-weight="700" fill="#15803d">70°</text>
+          </svg>`,
+        options: {
+          A: "AB = PQ dan ∠ACB = ∠PRQ",
+          B: "AB = PR dan ∠ACB = ∠PRQ",
+          C: "AB = PQ dan ∠ACB = ∠PQR",
+          D: "AB = PR dan ∠ACB = ∠PQR",
+          E: "Tidak ada jawaban yang benar"
+        },
+        key: "D",
+        video: "C",
+        steps: `
+          <ol>
+            <li><strong>Cari sudut ketiga</strong> pada masing-masing segitiga (total = 180&deg;):
+              <div class="math-block">&ang;C = 180&deg; &minus; (60&deg; + 50&deg;) = <strong>70&deg;</strong> &nbsp;|&nbsp; &ang;R = 180&deg; &minus; (50&deg; + 70&deg;) = <strong>60&deg;</strong></div>
+            </li>
+            <li><strong>Cocokkan titik sudut berdasarkan besar sudutnya:</strong>
+              <div class="math-block">A (60&deg;) &harr; R (60&deg;) &nbsp;|&nbsp; B (50&deg;) &harr; P (50&deg;) &nbsp;|&nbsp; C (70&deg;) &harr; Q (70&deg;)</div>
+            </li>
+            <li><strong>Tarik kesimpulan sisi &amp; sudut yang sama:</strong>
+              <ul>
+                <li>Sisi <strong><em>AB</em></strong> (apit 60&deg;&ndash;50&deg;) sama panjang dengan sisi <strong><em>RP</em> = <em>PR</em></strong>.</li>
+                <li><strong>&ang;<em>ACB</em></strong> (70&deg;) sama besar dengan <strong>&ang;<em>PQR</em></strong> (70&deg;).</li>
+              </ul>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Hati-hati Jebakan:</strong> Jangan cocokkan huruf secara berurutan (A dengan P), melainkan cocokkan <strong>besar sudutnya</strong>! Karena &ang;A = 60&deg; = &ang;R dan &ang;B = 50&deg; = &ang;P, maka <em>AB</em> = <em>PR</em>, bukan <em>PQ</em>.</div>`
+      },
+      {
+        no: 9,
+        topic: "FPB, KPK & Teori Bilangan",
+        stem: `Di sebuah toko buah, Ibu mendapat kiriman <strong>120 buah apel</strong> dan <strong>150 buah jeruk</strong> untuk dikemas ke dalam keranjang parcel dengan jumlah apel dan jeruk sama banyak di tiap keranjang tanpa sisa. Berapa jumlah keranjang parcel <strong>paling banyak</strong> yang bisa dibuat oleh Ibu?`,
+        options: { A: "50", B: "40", C: "30", D: "70", E: "80" },
+        key: "C",
+        video: "C",
+        steps: `
+          <ol>
+            <li>Kata kunci <em>"sama banyak"</em> dan <em>"paling banyak"</em> berarti mencari <strong>FPB(120, 150)</strong>.</li>
+            <li>Faktorisasi prima:
+              <div class="math-block">120 = 2<sup>3</sup> &times; 3 &times; 5 &nbsp;|&nbsp; 150 = 2 &times; 3 &times; 5<sup>2</sup></div>
+            </li>
+            <li>Ambil faktor prima sekutu dengan pangkat terkecil:
+              <div class="math-block">FPB(120, 150) = 2 &times; 3 &times; 5 = <strong>30 keranjang</strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Mantap!</strong> Setiap keranjang berisi 4 apel dan 5 jeruk.</div>`
+      },
+      {
+        no: 10,
+        topic: "FPB, KPK & Teori Bilangan",
+        stem: `Lampu merah menyala setiap 8 detik, sedangkan lampu hijau menyala setiap 12 detik. Jika kedua lampu menyala bersamaan pada detik ke-0, pada detik ke berapakah kedua lampu akan menyala bersamaan untuk yang kedua kalinya?`,
+        options: { A: "60", B: "54", C: "47", D: "33", E: "24" },
+        key: "E",
+        video: "E",
+        steps: `
+          <ol>
+            <li>Kata kunci <em>"menyala bersamaan lagi"</em> berarti mencari <strong>KPK(8, 12)</strong>.</li>
+            <li>Faktorisasi prima: 8 = 2<sup>3</sup> dan 12 = 2<sup>2</sup> &times; 3.</li>
+            <li>Ambil semua faktor prima dengan pangkat terbesar:
+              <div class="math-block">KPK(8, 12) = 2<sup>3</sup> &times; 3 = 8 &times; 3 = <strong>24 detik</strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Bagus!</strong> Jawaban di video sudah benar.</div>`
+      },
+      {
+        no: 11,
+        topic: "FPB, KPK & Teori Bilangan",
+        stem: `Andi pergi les matematika setiap 3 hari sekali, sedangkan Budi pergi les setiap 4 hari sekali. Jika mereka pergi les bersama-sama pada hari Selasa, hari apa mereka akan les bersama-sama lagi berikutnya?`,
+        options: { A: "Selasa", B: "Senin", C: "Minggu", D: "Rabu", E: "Sabtu" },
+        key: "C",
+        video: "D",
+        steps: `
+          <ol>
+            <li>Cari kelipatan persekutuan terkecil: <strong>KPK(3, 4) = 12 hari</strong>.</li>
+            <li>Karena 1 minggu = 7 hari, bagi 12 dengan 7 untuk mencari sisa harinya:
+              <div class="math-block">12 = 7 + <strong>5</strong> &nbsp;(1 minggu lebih 5 hari)</div>
+            </li>
+            <li>Hitung maju 5 hari dari <strong>Selasa</strong>: Rabu (+1), Kamis (+2), Jumat (+3), Sabtu (+4), <strong>Minggu (+5)</strong>.</li>
+          </ol>
+          <div class="tip-box"><strong>💡 Trik Cepat Hari:</strong> Maju 5 hari = mundur 2 hari (7 &minus; 5 = 2). Dua hari sebelum Selasa adalah <strong>Minggu</strong>!</div>`
+      },
+      {
+        no: 12,
+        topic: "Geometri Ruang & Pengukuran",
+        stem: `Pada jaring-jaring kubus di bawah, persegi yang diarsir adalah sisi atas (tutup). Persegi yang menjadi alasnya adalah nomor &hellip;.`,
+        diagram: `
+          <svg width="240" height="150" viewBox="0 0 240 150" aria-label="Jaring-jaring kubus">
+            <defs>
+              <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#334155" stroke-width="2"/>
+              </pattern>
+            </defs>
+            <!-- Top shaded box (row 0, col 3) -->
+            <rect x="160" y="10" width="44" height="44" fill="url(#hatch)" stroke="#0f172a" stroke-width="2"/>
+            <!-- Middle row (row 1, cols 0..3) -->
+            <rect x="28" y="54" width="44" height="44" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <rect x="72" y="54" width="44" height="44" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <rect x="116" y="54" width="44" height="44" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <rect x="160" y="54" width="44" height="44" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+            <!-- Bottom box (row 2, col 1) -->
+            <rect x="72" y="98" width="44" height="44" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2"/>
+            <!-- Numbers -->
+            <text x="50" y="81" text-anchor="middle" font-size="16" font-weight="700">1</text>
+            <text x="94" y="81" text-anchor="middle" font-size="16" font-weight="700">2</text>
+            <text x="138" y="81" text-anchor="middle" font-size="16" font-weight="700">3</text>
+            <text x="94" y="125" text-anchor="middle" font-size="16" font-weight="800" fill="#15803d">4</text>
+          </svg>`,
+        options: { A: "1", B: "2", C: "3", D: "4", E: "Kosong" },
+        key: "D",
+        video: "B",
+        steps: `
+          <ol>
+            <li>Empat kotak di baris tengah (<strong>1, 2, 3, Kosong</strong>) akan melipat melingkar membentuk 4 dinding samping kubus (1 berhadapan dengan 3; 2 berhadapan dengan Kosong).</li>
+            <li>Kotak <strong>diarsir</strong> di bagian atas melipat ke atas menjadi <strong>tutup</strong>, sedangkan kotak <strong>4</strong> di bagian bawah melipat ke bawah menjadi <strong>alas</strong>.</li>
+            <li>Maka sisi yang berhadapan dengan kotak diarsir (alasnya) adalah nomor <strong>4</strong>.</li>
+          </ol>
+          <div class="tip-box"><strong>💡 Aturan Emas Jaring-Jaring 1-4-1:</strong> Jika ada 4 persegi sejajar di tengah, 1 di sisi atas, dan 1 di sisi bawah, maka kotak di atas dan kotak di bawah <strong>SELALU saling berhadapan</strong>!</div>`
+      },
+      {
+        no: 13,
+        topic: "Operasi Bilangan, Pecahan & Aritmetika Sosial",
+        stem: `Tentukan nilai <em>B</em> yang memenuhi alur logika matematika berikut:`,
+        diagram: `
+          <svg width="410" height="72" viewBox="0 0 410 72" aria-label="Alur logika matematika">
+            <text x="20" y="46" font-size="18" font-weight="800" fill="#1d4ed8">B</text>
+            <line x1="40" y1="40" x2="88" y2="40" stroke="#334155" stroke-width="2"/>
+            <polygon points="88,40 81,36 81,44" fill="#334155"/>
+            <text x="64" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">+15</text>
+            <rect x="94" y="24" width="32" height="30" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+
+            <line x1="130" y1="40" x2="178" y2="40" stroke="#334155" stroke-width="2"/>
+            <polygon points="178,40 171,36 171,44" fill="#334155"/>
+            <text x="154" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">&times;3</text>
+            <rect x="184" y="24" width="32" height="30" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+
+            <line x1="220" y1="40" x2="268" y2="40" stroke="#334155" stroke-width="2"/>
+            <polygon points="268,40 261,36 261,44" fill="#334155"/>
+            <text x="244" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">&minus;20</text>
+            <rect x="274" y="24" width="32" height="30" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+
+            <line x1="310" y1="40" x2="358" y2="40" stroke="#334155" stroke-width="2"/>
+            <polygon points="358,40 351,36 351,44" fill="#334155"/>
+            <text x="334" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">&divide;4</text>
+            <text x="378" y="46" font-size="18" font-weight="800" fill="#15803d">25</text>
+          </svg>`,
+        options: { A: "25", B: "28", C: "34", D: "54", E: "19" },
+        key: "A",
+        video: "C",
+        steps: `
+          <ol>
+            <li>Gunakan metode <strong>bekerja mundur</strong> dari 25 dengan membalik setiap operasi:
+              <div class="math-block">25 &rarr; (&times;4) = 100 &rarr; (+20) = 120 &rarr; (&divide;3) = 40 &rarr; (&minus;15) = <strong>25</strong></div>
+            </li>
+            <li><strong>Cek kembali (arah maju):</strong> 25 + 15 = 40 &rarr; 40 &times; 3 = 120 &rarr; 120 &minus; 20 = 100 &rarr; 100 &divide; 4 = 25 (Cocok!).</li>
+          </ol>
+          <div class="tip-box"><strong>💡 Tips Olimpiade:</strong> Setelah menemukan nilai <em>B</em>, selalu uji balik dari kiri ke kanan (hanya butuh 5 detik) untuk memastikan tidak ada salah hitung.</div>`
+      },
+      {
+        no: 14,
+        topic: "Operasi Bilangan, Pecahan & Aritmetika Sosial",
+        stem: `Berapa hasil operasi bilangan di bawah: &nbsp; ${F(2,3)} + ${F(2,15)} + ${F(2,35)} + ${F(2,63)} + ${F(2,99)} = &hellip;`,
+        options: { A: F(12,11), B: "1", C: F(10,11), D: F(9,11), E: F(8,11) },
+        key: "C",
+        video: "D",
+        steps: `
+          <ol>
+            <li>Faktorkan setiap penyebut menjadi perkalian dua bilangan ganjil berurutan (selisihnya = 2, sama dengan pembilangnya!):
+              <div class="math-block">${F(2,"1&times;3")} + ${F(2,"3&times;5")} + ${F(2,"5&times;7")} + ${F(2,"7&times;9")} + ${F(2,"9&times;11")}</div>
+            </li>
+            <li>Pecah menggunakan identitas <strong>teleskopik</strong> ${F("b &minus; a","a &times; b")} = ${F(1,"a")} &minus; ${F(1,"b")}:
+              <div class="math-block">(1 &minus; ${F(1,3)}) + (${F(1,3)} &minus; ${F(1,5)}) + (${F(1,5)} &minus; ${F(1,7)}) + (${F(1,7)} &minus; ${F(1,9)}) + (${F(1,9)} &minus; ${F(1,11)})</div>
+            </li>
+            <li>Semua suku tengah saling mencoret, tersisa ujung awal dan ujung akhir:
+              <div class="math-block">1 &minus; ${F(1,11)} = <strong>${F(10,11)}</strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Trik Wajib Olimpiade:</strong> Setiap kali melihat penjumlahan pecahan dengan penyebut 3, 15, 35, 63, 99 (&hellip;), langsung kenali pola <strong>deret teleskopik</strong>!</div>`
+      },
+      {
+        no: 15,
+        topic: "Barisan & Deret (Pola Bilangan)",
+        stem: `Pak guru akan memeriksa 105 lembar jawaban siswa yang harus diselesaikan dalam 5 hari. Setiap hari Pak guru akan menyelesaikan 8 lembar jawaban lebih banyak dari hari sebelumnya. Berapa lembar jawaban yang diperiksa Pak guru pada hari ketiga?`,
+        options: { A: "28", B: "42", C: "37", D: "45", E: "21" },
+        key: "E",
+        video: "B",
+        steps: `
+          <ol>
+            <li>Banyak lembar tiap hari membentuk <strong>barisan aritmetika</strong> dengan 5 suku (ganjil).</li>
+            <li>Pada barisan aritmetika berjumlah ganjil, <strong>suku tengah (hari ke-3) = rata-rata seluruh suku</strong>:
+              <div class="math-block">Hari ke-3 = ${F("Total lembar","Banyak hari")} = ${F(105,5)} = <strong>21 lembar</strong></div>
+            </li>
+            <li><strong>Verifikasi 5 hari (beda +8):</strong> 5, 13, <strong>21</strong>, 29, 37 &rarr; jumlah = 105 lembar (Tepat!).</li>
+          </ol>
+          <div class="tip-box"><strong>💡 Super Cepat:</strong> Suku tengah deret aritmetika 5 hari langsung = Total &divide; 5. Angka "8 lembar" bahkan tidak memengaruhi nilai suku tengah!</div>`
+      },
+      {
+        no: 16,
+        topic: "Operasi Bilangan, Pecahan & Aritmetika Sosial",
+        stem: `Hasil kali dua bilangan bulat adalah &minus;24. Jika selisih kedua bilangan tersebut adalah 11, maka pasangan bilangan yang dimaksud adalah &hellip;.`,
+        options: { A: "-8 dan 3", B: "8 dan -3", C: "12 dan -2", D: "-12 dan 2", E: "-6 dan 4" },
+        key: "B",
+        video: "C",
+        steps: `
+          <ol>
+            <li>Uji selisih tiap pasangan yang hasil kalinya &minus;24:
+              <ul>
+                <li><strong>B (8 dan &minus;3):</strong> 8 &times; (&minus;3) = &minus;24 dan 8 &minus; (&minus;3) = <strong>11</strong> ✅</li>
+                <li>A (&minus;8 dan 3): (&minus;8) &times; 3 = &minus;24, selisih mutlak |3 &minus; (&minus;8)| = 11 (namun &minus;8 &minus; 3 = &minus;11).</li>
+                <li>C (12 dan &minus;2): selisih = 12 &minus; (&minus;2) = 14 &ne; 11.</li>
+                <li>D (&minus;12 dan 2): selisih = 2 &minus; (&minus;12) = 14 &ne; 11.</li>
+                <li>E (&minus;6 dan 4): selisih = 4 &minus; (&minus;6) = 10 &ne; 11.</li>
+              </ul>
+            </li>
+          </ol>
+          <div class="warn-box"><strong>ℹ️ Catatan:</strong> Secara berurutan (<em>a</em> &minus; <em>b</em> = 11), jawaban paling tepat adalah <strong>B (8 dan &minus;3)</strong>. Jika "selisih" diartikan jarak |<em>a</em> &minus; <em>b</em>|, opsi A juga memenuhi.</div>`
+      },
+      {
+        no: 17,
+        topic: "Operasi Bilangan, Pecahan & Aritmetika Sosial",
+        stem: `Dalam sebuah ujian matematika, aturan penilaiannya adalah: skor 4 untuk jawaban benar, skor &minus;2 untuk jawaban salah, dan skor &minus;1 untuk soal yang tidak dijawab. Dari 50 soal, Rina menjawab 40 soal benar dan 6 soal salah. Berapakah total skor yang diperoleh Rina?`,
+        options: { A: "140", B: "144", C: "148", D: "152", E: "160" },
+        key: "B",
+        video: "E",
+        steps: `
+          <ol>
+            <li><strong>Cari banyak soal yang tidak dijawab:</strong> 50 &minus; 40 &minus; 6 = <strong>4 soal</strong>.</li>
+            <li><strong>Hitung skor tiap kategori:</strong>
+              <ul>
+                <li>Benar: 40 &times; 4 = +160</li>
+                <li>Salah: 6 &times; (&minus;2) = &minus;12</li>
+                <li>Tidak dijawab: 4 &times; (&minus;1) = &minus;4</li>
+              </ul>
+            </li>
+            <li><strong>Total skor:</strong>
+              <div class="math-block">160 &minus; 12 &minus; 4 = <strong>144</strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Jangan Terjebak:</strong> Di video terpilih 160 karena baru menghitung 40 &times; 4 saja tanpa mengurangi nilai salah (&minus;12) dan soal kosong (&minus;4).</div>`
+      },
+      {
+        no: 18,
+        topic: "FPB, KPK & Teori Bilangan",
+        stem: `Andi ingin menutupi lantai ruang tamu berbentuk persegi panjang yang berukuran 12 m &times; 8 m menggunakan ubin persegi. Jika Andi ingin menggunakan ubin dengan ukuran terbesar yang mungkin tanpa memotong ubin sama sekali, berapa banyak ubin yang dibutuhkan Andi?`,
+        options: { A: "6 buah", B: "12 buah", C: "24 buah", D: "48 buah", E: "96 buah" },
+        key: "A",
+        video: "C",
+        steps: `
+          <ol>
+            <li><strong>Cari sisi ubin persegi terbesar</strong> dengan FPB:
+              <div class="math-block"><em>s</em> = FPB(12, 8) = <strong>4 m</strong></div>
+            </li>
+            <li><strong>Hitung banyak ubin:</strong>
+              <div class="math-block">Banyak ubin = ${F("Luas lantai","Luas 1 ubin")} = ${F("12 &times; 8","4 &times; 4")} = ${F(96,16)} = <strong>6 buah</strong></div>
+              <em>(Arah panjang butuh 12 &divide; 4 = 3 ubin; arah lebar butuh 8 &divide; 4 = 2 ubin &rarr; 3 &times; 2 = 6 buah.)</em>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Hati-hati:</strong> Luas 1 ubin adalah <em>s</em> &times; <em>s</em> = 16 m<sup>2</sup>, bukan 4 m<sup>2</sup>! Membagi 96 dengan 4 menghasilkan pengecoh 24.</div>`
+      },
+      {
+        no: 19,
+        topic: "Geometri Datar & Kesebangunan",
+        stem: `Sepuluh buah persegi identik disusun secara mendatar sehingga membentuk satu persegi panjang besar. Jika panjang sisi satu persegi kecil adalah 4 cm, berapakah keliling bangun gabungan tersebut?`,
+        diagram: `
+          <svg width="350" height="72" viewBox="0 0 350 72" aria-label="10 persegi identik berjejer">
+            <rect x="25" y="16" width="300" height="30" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <g stroke="#86efac" stroke-width="1.2">
+              <line x1="55" y1="16" x2="55" y2="46"/><line x1="85" y1="16" x2="85" y2="46"/>
+              <line x1="115" y1="16" x2="115" y2="46"/><line x1="145" y1="16" x2="145" y2="46"/>
+              <line x1="175" y1="16" x2="175" y2="46"/><line x1="205" y1="16" x2="205" y2="46"/>
+              <line x1="235" y1="16" x2="235" y2="46"/><line x1="265" y1="16" x2="265" y2="46"/>
+              <line x1="295" y1="16" x2="295" y2="46"/>
+            </g>
+            <text x="175" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">p = 10 &times; 4 cm = 40 cm</text>
+            <text x="11" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">4</text>
+          </svg>`,
+        options: { A: "40 cm", B: "80 cm", C: "88 cm", D: "160 cm", E: "176 cm" },
+        key: "C",
+        video: "C",
+        steps: `
+          <ol>
+            <li>Panjang gabungan = 10 &times; 4 cm = <strong>40 cm</strong>; lebar = <strong>4 cm</strong>.</li>
+            <li>Hitung keliling persegi panjang:
+              <div class="math-block">K = 2 &times; (<em>p</em> + <em>l</em>) = 2 &times; (40 + 4) = 2 &times; 44 = <strong>88 cm</strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Keren!</strong> Jawaban di video sudah tepat.</div>`
+      },
+      {
+        no: 20,
+        topic: "Geometri Ruang & Pengukuran",
+        stem: `Sebuah balok memiliki panjang, lebar, dan tinggi yang merupakan tiga bilangan prima pertama yang berbeda dalam satuan cm. Jika volume balok tersebut adalah <em>V</em> cm<sup>3</sup>, berapakah luas permukaan balok tersebut?`,
+        options: { A: "30 cm²", B: "31 cm²", C: "62 cm²", D: "124 cm²", E: "150 cm²" },
+        key: "C",
+        video: "C",
+        steps: `
+          <ol>
+            <li>Tiga bilangan prima pertama yang berbeda adalah <strong>2, 3, dan 5</strong> (ingat: 1 bukan bilangan prima).</li>
+            <li>Hitung luas permukaan balok dengan <em>p</em> = 5, <em>l</em> = 3, <em>t</em> = 2:
+              <div class="math-block">LP = 2(<em>pl</em> + <em>pt</em> + <em>lt</em>) = 2(5&times;3 + 5&times;2 + 3&times;2) = 2(15 + 10 + 6) = 2(31) = <strong>62 cm<sup>2</sup></strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Tepat Sekali!</strong> Jawaban di video sudah benar.</div>`
+      },
+      {
+        no: 21,
+        topic: "Geometri Datar & Kesebangunan",
+        stem: `Terdapat sebuah persegi <em>A</em> dengan sisi <em>s</em>. Jika sisi persegi tersebut ditambah 2 cm, luasnya bertambah sebesar 40 cm<sup>2</sup>. Berapakah luas awal persegi <em>A</em> tersebut?`,
+        options: { A: "36 cm²", B: "49 cm²", C: "64 cm²", D: "81 cm²", E: "100 cm²" },
+        key: "D",
+        video: "B",
+        steps: `
+          <ol>
+            <li>Susun persamaan pertambahan luas:
+              <div class="math-block">(<em>s</em> + 2)<sup>2</sup> &minus; <em>s</em><sup>2</sup> = 40</div>
+            </li>
+            <li>Jabarkan (<em>s</em> + 2)<sup>2</sup> = <em>s</em><sup>2</sup> + 4<em>s</em> + 4:
+              <div class="math-block">4<em>s</em> + 4 = 40 &nbsp;&rArr;&nbsp; 4<em>s</em> = 36 &nbsp;&rArr;&nbsp; <strong><em>s</em> = 9 cm</strong></div>
+            </li>
+            <li>Hitung luas awal persegi <em>A</em>:
+              <div class="math-block">L<sub>awal</sub> = <em>s</em><sup>2</sup> = 9<sup>2</sup> = <strong>81 cm<sup>2</sup></strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Uji Cepat Opsi:</strong> Coba 81 (<em>s</em> = 9) &rarr; jika sisi +2 menjadi 11 &rarr; 11<sup>2</sup> = 121 &rarr; selisih 121 &minus; 81 = 40 cm<sup>2</sup> (Cocok!).</div>`
+      },
+      {
+        no: 22,
+        topic: "Operasi Bilangan, Pecahan & Aritmetika Sosial",
+        stem: `Di puncak Gunung Jayawijaya, suhu udara pada pukul 05.00 adalah &minus;8&deg;C. Seiring terbitnya matahari, suhu naik 3&deg;C setiap jam hingga pukul 12.00. Namun, badai salju datang pada pukul 13.00 dan menurunkan suhu sebesar 5&deg;C setiap jam selama 3 jam berikutnya. Berapakah suhu udara di puncak gunung tersebut pada pukul 16.00?`,
+        options: { A: "3", B: "-5", C: "4", D: "3", E: "-2" },
+        key: "E",
+        video: "B",
+        steps: `
+          <ol>
+            <li><strong>Pukul 05.00 &rarr; 12.00 (7 jam):</strong> suhu naik 7 &times; 3&deg;C = +21&deg;C.
+              <div class="math-block">Suhu pukul 12.00 = &minus;8&deg;C + 21&deg;C = <strong>+13&deg;C</strong></div>
+            </li>
+            <li><strong>Pukul 13.00 &rarr; 16.00 (3 jam):</strong> suhu turun 3 &times; 5&deg;C = &minus;15&deg;C.
+              <div class="math-block">Suhu pukul 16.00 = 13&deg;C &minus; 15&deg;C = <strong>&minus;2&deg;C</strong></div>
+            </li>
+          </ol>`
+      },
+      {
+        no: 23,
+        topic: "FPB, KPK & Teori Bilangan",
+        stem: `Tiga buah kereta api meninggalkan stasiun pada waktu yang sama yaitu pukul 06.00 pagi. Kereta api A berangkat setiap 45 menit, kereta api B setiap 60 menit, dan kereta api C setiap 90 menit. Pada jam berapakah ketiga kereta tersebut akan berangkat bersamaan untuk kedua kalinya?`,
+        options: { A: "08.00", B: "09.30", C: "09.00", D: "09.03", E: "08.20" },
+        key: "C",
+        video: "D",
+        steps: `
+          <ol>
+            <li>Cari <strong>KPK(45, 60, 90)</strong>:
+              <div class="math-block">45 = 3<sup>2</sup>&times;5 &nbsp;|&nbsp; 60 = 2<sup>2</sup>&times;3&times;5 &nbsp;|&nbsp; 90 = 2&times;3<sup>2</sup>&times;5 &nbsp;&rArr;&nbsp; KPK = 2<sup>2</sup>&times;3<sup>2</sup>&times;5 = <strong>180 menit</strong></div>
+            </li>
+            <li>Ubah ke jam: 180 menit = <strong>3 jam</strong>.</li>
+            <li>Tambahkan ke pukul 06.00:
+              <div class="math-block">06.00 + 3 jam = <strong>09.00</strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Hati-hati Membaca Opsi:</strong> Di video sempat memilih <code>09.03</code> padahal hasil 06.00 + 3 jam adalah <code>09.00</code>!</div>`
+      },
+      {
+        no: 24,
+        topic: "Operasi Bilangan, Pecahan & Aritmetika Sosial",
+        stem: `Seorang penjahit memiliki kain sepanjang 12${F(1,2)} meter. Ia menggunakan 3${F(3,4)} meter untuk membuat satu gamis dan 1,5 meter untuk membuat sebuah kerudung. Jika penjahit tersebut ingin membuat 2 gamis dan 3 kerudung, berapakah sisa kain yang dimiliki penjahit tersebut?`,
+        options: { A: "24 cm", B: "40 cm", C: "12 cm", D: "32 cm", E: "50 cm" },
+        key: "E",
+        video: "D",
+        steps: `
+          <ol>
+            <li>Ubah semua ke desimal (meter): kain awal = <strong>12,5 m</strong>; 1 gamis = <strong>3,75 m</strong>; 1 kerudung = <strong>1,5 m</strong>.</li>
+            <li>Hitung total kain yang dipakai:
+              <div class="math-block">(2 &times; 3,75) + (3 &times; 1,5) = 7,5 + 4,5 = <strong>12,0 m</strong></div>
+            </li>
+            <li>Hitung sisa kain dan ubah ke cm:
+              <div class="math-block">Sisa = 12,5 m &minus; 12,0 m = 0,5 m = 0,5 &times; 100 cm = <strong>50 cm</strong></div>
+            </li>
+          </ol>`
+      },
+      {
+        no: 25,
+        topic: "Barisan & Deret (Pola Bilangan)",
+        stem: `Andi melangkah pada ubin yang diberi nomor. Langkah pertama di ubin nomor 2, langkah kedua di nomor 5, langkah ketiga di nomor 8, dan seterusnya membentuk pola aritmetika. Di ubin nomor berapakah Andi berpijak pada langkahnya yang ke-50?`,
+        options: { A: "120", B: "149", C: "75", D: "83", E: "170" },
+        key: "B",
+        video: "C",
+        steps: `
+          <ol>
+            <li>Barisan aritmetika: 2, 5, 8, &hellip; &rarr; suku pertama <strong><em>a</em> = 2</strong> dan beda <strong><em>b</em> = 3</strong>.</li>
+            <li>Gunakan rumus <em>U<sub>n</sub></em> = <em>a</em> + (<em>n</em> &minus; 1)<em>b</em>:
+              <div class="math-block"><em>U</em><sub>50</sub> = 2 + (50 &minus; 1) &times; 3 = 2 + 49 &times; 3 = 2 + 147 = <strong>149</strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Trik Cepat:</strong> Pola 2, 5, 8, &hellip; adalah <strong>3<em>n</em> &minus; 1</strong>. Jadi untuk <em>n</em> = 50 langsung 3(50) &minus; 1 = 150 &minus; 1 = <strong>149</strong>!</div>`
+      },
+      {
+        no: 26,
+        topic: "FPB, KPK & Teori Bilangan",
+        stem: `Tentukan angka satuan dari hasil penjumlahan: <strong>2025<sup>1</sup> + 2026<sup>2</sup> + 2027<sup>3</sup></strong>.`,
+        options: { A: "6", B: "7", C: "8", D: "9", E: "4" },
+        key: "E",
+        video: "B",
+        steps: `
+          <ol>
+            <li>Cukup ambil <strong>angka satuan</strong> dari masing-masing suku:
+              <ul>
+                <li>2025<sup>1</sup> &rarr; satuan 5<sup>1</sup> = <strong>5</strong></li>
+                <li>2026<sup>2</sup> &rarr; satuan 6<sup>2</sup> = 36 &rarr; <strong>6</strong></li>
+                <li>2027<sup>3</sup> &rarr; satuan 7<sup>3</sup> = 343 &rarr; <strong>3</strong></li>
+              </ul>
+            </li>
+            <li>Jumlahkan angka-angka satuannya:
+              <div class="math-block">5 + 6 + 3 = 14 &nbsp;&rArr;&nbsp; angka satuannya adalah <strong>4</strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Tips Olimpiade:</strong> Bilangan berakhiran 5 atau 6 dipangkatkan berapa pun (bilangan asli), angka satuannya selalu tetap 5 dan 6!</div>`
+      },
+      {
+        no: 27,
+        topic: "FPB, KPK & Teori Bilangan",
+        stem: `Sebuah bilangan bulat positif <em>n</em> jika dibagi 3 sisa 2, dibagi 5 sisa 4, dan dibagi 7 sisa 6. Berapakah nilai <em>n</em> terkecil yang mungkin?`,
+        options: { A: "104", B: "105", C: "106", D: "114", E: "209" },
+        key: "A",
+        video: "D",
+        steps: `
+          <ol>
+            <li>Perhatikan bahwa setiap sisa selalu <strong>kurang 1</strong> dari pembaginya (3&minus;2=1, 5&minus;4=1, 7&minus;6=1).</li>
+            <li>Artinya <strong><em>n</em> + 1</strong> habis dibagi 3, 5, dan 7 sekaligus!</li>
+            <li>Ambil KPK(3, 5, 7) untuk nilai terkecil:
+              <div class="math-block"><em>n</em> + 1 = KPK(3, 5, 7) = 3 &times; 5 &times; 7 = 105 &nbsp;&rArr;&nbsp; <strong><em>n</em> = 104</strong></div>
+            </li>
+          </ol>
+          <div class="tip-box"><strong>💡 Cek Cepat:</strong> 104 &divide; 5 sisa 4, 104 &divide; 3 sisa 2, 104 &divide; 7 = 14 sisa 6. Sempurna!</div>`
+      },
+      {
+        no: 28,
+        topic: "FPB, KPK & Teori Bilangan",
+        stem: `Jika <em>x</em> dan <em>y</em> adalah bilangan bulat positif sehingga ${F(1,"x")} + ${F(1,"y")} = ${F(1,4)}, berapa banyak pasangan (<em>x</em>, <em>y</em>) yang memenuhi persamaan tersebut?`,
+        options: { A: "3", B: "5", C: "7", D: "8", E: "9" },
+        key: "B",
+        video: "C",
+        steps: `
+          <ol>
+            <li>Kalikan kedua ruas dengan 4<em>xy</em> lalu faktorkan (<em>Simon's Favorite Factoring Trick</em>):
+              <div class="math-block">4<em>y</em> + 4<em>x</em> = <em>xy</em> &nbsp;&rArr;&nbsp; <em>xy</em> &minus; 4<em>x</em> &minus; 4<em>y</em> + 16 = 16 &nbsp;&rArr;&nbsp; <strong>(<em>x</em> &minus; 4)(<em>y</em> &minus; 4) = 16</strong></div>
+            </li>
+            <li>Daftar semua pasangan faktor positif dari 16:
+              <ul>
+                <li>(1, 16) &rarr; (<em>x</em>, <em>y</em>) = (5, 20)</li>
+                <li>(2, 8) &rarr; (<em>x</em>, <em>y</em>) = (6, 12)</li>
+                <li>(4, 4) &rarr; (<em>x</em>, <em>y</em>) = (8, 8)</li>
+                <li>(8, 2) &rarr; (<em>x</em>, <em>y</em>) = (12, 6)</li>
+                <li>(16, 1) &rarr; (<em>x</em>, <em>y</em>) = (20, 5)</li>
+              </ul>
+            </li>
+            <li>Total ada <strong>5 pasangan</strong> (<em>x</em>, <em>y</em>).</li>
+          </ol>
+          <div class="tip-box"><strong>💡 Rumus Kilat Olimpiade:</strong> Banyak pasangan bulat positif (<em>x</em>, <em>y</em>) untuk ${F(1,"x")} + ${F(1,"y")} = ${F(1,"k")} adalah <strong>banyak faktor positif dari <em>k</em><sup>2</sup></strong>. Di sini <em>k</em><sup>2</sup> = 16 = 2<sup>4</sup> &rarr; banyak faktor = 4 + 1 = <strong>5</strong>!</div>`
+      },
+      {
+        no: 29,
+        topic: "Geometri Datar & Kesebangunan",
+        stem: `Sebuah persegi panjang memiliki luas 72 cm<sup>2</sup>. Jika panjang dan lebarnya adalah bilangan cacah dalam cm, berapakah selisih terbesar yang mungkin antara keliling dan luasnya?`,
+        options: { A: "74", B: "72", C: "70", D: "68", E: "60" },
+        key: "A",
+        video: "C",
+        steps: `
+          <table class="mini-table">
+            <thead><tr><th>Panjang (<em>p</em>)</th><th>Lebar (<em>l</em>)</th><th>Keliling 2(<em>p</em>+<em>l</em>)</th><th>Selisih |<em>K</em> &minus; 72|</th></tr></thead>
+            <tbody>
+              <tr class="hl"><td>72</td><td>1</td><td>146</td><td>|146 &minus; 72| = 74 ✅</td></tr>
+              <tr><td>36</td><td>2</td><td>76</td><td>4</td></tr>
+              <tr><td>24</td><td>3</td><td>54</td><td>18</td></tr>
+              <tr><td>18</td><td>4</td><td>44</td><td>28</td></tr>
+              <tr><td>12</td><td>6</td><td>36</td><td>36</td></tr>
+              <tr><td>9</td><td>8</td><td>34</td><td>38</td></tr>
+            </tbody>
+          </table>
+          <div class="tip-box"><strong>💡 Tips Olimpiade:</strong> Untuk luas tetap, keliling paling besar selalu terjadi saat persegi panjang paling pipih (<em>l</em> = 1, <em>p</em> = Luas).</div>`
+      },
+      {
+        no: 30,
+        topic: "FPB, KPK & Teori Bilangan",
+        stem: `Diketahui <em>p</em> dan <em>q</em> adalah bilangan prima berbeda yang jika dijumlahkan hasilnya adalah 40. Berapakah hasil kali terbesar dari <em>p</em> dan <em>q</em>?`,
+        options: { A: "391", B: "399", C: "319", D: "111", E: "400" },
+        key: "A",
+        video: "A",
+        steps: `
+          <ol>
+            <li>Cari semua pasangan bilangan prima berbeda yang jumlahnya 40:
+              <ul>
+                <li>3 + 37 = 40 &rarr; 3 &times; 37 = 111</li>
+                <li>11 + 29 = 40 &rarr; 11 &times; 29 = 319</li>
+                <li><strong>17 + 23 = 40 &rarr; 17 &times; 23 = 391</strong> ✅</li>
+              </ul>
+            </li>
+            <li><em>(Catatan: 19 &times; 21 = 399 salah karena 21 bukan prima; 20 &times; 20 = 400 bukan prima dan tidak berbeda.)</em></li>
+          </ol>
+          <div class="tip-box"><strong>💡 Keren Sekali!</strong> Jawaban di video sudah tepat 391. Ingat prinsip: untuk jumlah tetap, hasil kali maksimum saat kedua bilangan paling berdekatan.</div>`
+      }
+    ];
+
+    let mode = "review";
+    let statusFilter = "all";
+    let topicFilter = null;
+    let allExpanded = true;
+    const quizAnswers = {};
+
+    function getStatus(q) {
+      if (q.key === "NOTE") return "note";
+      return q.video === q.key ? "correct" : "wrong";
+    }
+
+    function setMode(newMode) {
+      mode = newMode;
+      document.getElementById("btnModeReview").classList.toggle("active", mode === "review");
+      document.getElementById("btnModeQuiz").classList.toggle("active", mode === "quiz");
+      document.getElementById("quizBanner").classList.toggle("show", mode === "quiz");
+      document.getElementById("statusFilters").style.display = mode === "review" ? "flex" : "none";
+      document.getElementById("btnToggleAll").style.display = mode === "review" ? "inline-block" : "none";
+      document.body.classList.toggle("quiz-mode", mode === "quiz");
+      updateNavLegend();
+      renderNav();
+      renderQuestions();
+    }
+
+    function updateNavLegend() {
+      const el = document.getElementById("navLegend");
+      if (mode === "review") {
+        el.innerHTML = `
+          <span><i class="dot" style="background:#86efac;border:1px solid #15803d;"></i> Benar di video</span>
+          <span><i class="dot" style="background:#fca5a5;border:1px solid #b91c1c;"></i> Salah di video</span>
+          <span><i class="dot" style="background:#fcd34d;border:1px solid #b45309;"></i> Catatan naskah soal</span>`;
+      } else {
+        el.innerHTML = `
+          <span><i class="dot" style="background:#16a34a;"></i> Jawabanmu benar</span>
+          <span><i class="dot" style="background:#dc2626;"></i> Jawabanmu salah</span>
+          <span><i class="dot" style="background:#f8fafc;border:1px solid #cbd5e1;"></i> Belum dijawab</span>`;
+      }
+    }
+
+    function setStatusFilter(f, btn) {
+      statusFilter = f;
+      document.querySelectorAll("#statusFilters .pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderQuestions();
+    }
+
+    function toggleTopic(topic) {
+      topicFilter = topicFilter === topic ? null : topic;
+      document.getElementById("btnResetTopic").style.display = topicFilter ? "inline-block" : "none";
+      renderTopics();
+      renderQuestions();
+    }
+
+    function clearTopicFilter() {
+      topicFilter = null;
+      document.getElementById("btnResetTopic").style.display = "none";
+      renderTopics();
+      renderQuestions();
+    }
+
+    function toggleAllExp() {
+      allExpanded = !allExpanded;
+      document.getElementById("btnToggleAll").textContent = allExpanded ? "Tutup Semua Pembahasan" : "Buka Semua Pembahasan";
+      document.querySelectorAll(".exp-box").forEach(box => box.classList.toggle("hidden", !allExpanded));
+    }
+
+    function toggleOneExp(no) {
+      const box = document.getElementById(`exp-${no}`);
+      if (box) box.classList.toggle("hidden");
+    }
+
+    function selectQuizOption(no, opt) {
+      if (mode !== "quiz" || quizAnswers[no]) return;
+      quizAnswers[no] = opt;
+      updateQuizScore();
+      renderNav();
+      renderQuestions();
+    }
+
+    function updateQuizScore() {
+      let correct = 0;
+      let answered = 0;
+      QUESTIONS.forEach(q => {
+        if (quizAnswers[q.no]) {
+          answered++;
+          if (q.key === "NOTE" || quizAnswers[q.no] === q.key) correct++;
+        }
+      });
+      document.getElementById("quizScoreText").textContent = `${correct} / ${answered} Benar (${answered}/30)`;
+    }
+
+    function resetQuiz() {
+      Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]);
+      updateQuizScore();
+      renderNav();
+      renderQuestions();
+    }
+
+    function jumpTo(no) {
+      // Ensure card is visible
+      const card = document.getElementById(`q-${no}`);
+      if (!card) {
+        statusFilter = "all";
+        topicFilter = null;
+        document.getElementById("searchInput").value = "";
+        document.getElementById("btnResetTopic").style.display = "none";
+        document.querySelectorAll("#statusFilters .pill").forEach((p, idx) => p.classList.toggle("active", idx === 0));
+        renderTopics();
+        renderQuestions();
+      }
+      setTimeout(() => {
+        const target = document.getElementById(`q-${no}`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 30);
+    }
+
+    function renderNav() {
+      const grid = document.getElementById("navGrid");
+      grid.innerHTML = QUESTIONS.map(q => {
+        let cls = "";
+        if (mode === "review") {
+          cls = getStatus(q);
+        } else if (quizAnswers[q.no]) {
+          cls = (q.key === "NOTE" || quizAnswers[q.no] === q.key) ? "quiz-correct" : "quiz-wrong";
+        }
+        return `<button class="nav-num ${cls}" onclick="jumpTo(${q.no})" title="Soal No. ${q.no}">${q.no}</button>`;
+      }).join("");
+    }
+
+    function renderTopics() {
+      const map = {};
+      QUESTIONS.forEach(q => {
+        if (!map[q.topic]) map[q.topic] = { total: 0, ok: 0 };
+        map[q.topic].total++;
+        if (getStatus(q) === "correct") map[q.topic].ok++;
+      });
+      const container = document.getElementById("topicList");
+      container.innerHTML = Object.entries(map).map(([name, info]) => {
+        const pct = Math.round((info.ok / info.total) * 100);
+        const activeCls = topicFilter === name ? "active-topic" : "";
+        return `
+          <div class="topic-row ${activeCls}" onclick="toggleTopic('${name.replace(/'/g, "\\'")}')">
+            <div class="topic-meta">
+              <span>${name}</span>
+              <span>${info.ok}/${info.total} benar (${pct}%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderQuestions() {
+      const qStr = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = QUESTIONS.filter(q => {
+        if (topicFilter && q.topic !== topicFilter) return false;
+        if (mode === "review" && statusFilter !== "all" && getStatus(q) !== statusFilter) return false;
+        if (qStr) {
+          const hay = `${q.no} ${q.topic} ${q.stem} ${Object.values(q.options).join(" ")}`.toLowerCase();
+          if (!hay.includes(qStr)) return false;
+        }
+        return true;
+      });
+
+      const list = document.getElementById("qList");
+      if (!filtered.length) {
+        list.innerHTML = `<div class="panel" style="text-align:center;color:var(--text-muted);padding:34px;">Tidak ada soal yang cocok dengan filter saat ini.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(q => {
+        const st = getStatus(q);
+        const userAns = quizAnswers[q.no];
+        const showExp = mode === "review" ? allExpanded : Boolean(userAns);
+
+        let badgeHtml = "";
+        if (mode === "review") {
+          if (st === "correct") badgeHtml = `<span class="status-badge correct">✅ Benar di Video (${q.video})</span>`;
+          else if (st === "note") badgeHtml = `<span class="status-badge note">⚠️ Catatan Soal • Pilihan Video: ${q.video}</span>`;
+          else badgeHtml = `<span class="status-badge wrong">❌ Video: ${q.video} • Kunci: ${q.key}</span>`;
+        } else if (userAns) {
+          if (q.key === "NOTE") badgeHtml = `<span class="status-badge note">⚠️ Soal Bonus / Catatan Naskah</span>`;
+          else if (userAns === q.key) badgeHtml = `<span class="status-badge correct">✅ Jawabanmu Benar!</span>`;
+          else badgeHtml = `<span class="status-badge wrong">❌ Kurang Tepat • Kunci: ${q.key}</span>`;
+        }
+
+        const optsHtml = ["A","B","C","D","E"].map(k => {
+          let cls = "";
+          let tag = "";
+          if (mode === "review") {
+            if (q.key === k && q.video === k) { cls = "is-correct"; tag = "✅ Kunci & Video"; }
+            else if (q.key === k) { cls = "is-correct"; tag = "✅ Kunci"; }
+            else if (q.video === k && q.key === "NOTE") { cls = "is-note"; tag = "Pilihan Video"; }
+            else if (q.video === k) { cls = "is-wrong"; tag = "Pilihan Video"; }
+          } else if (userAns) {
+            if (q.key === k) { cls = "is-correct"; tag = "✅ Kunci"; }
+            else if (userAns === k && q.key !== "NOTE") { cls = "is-wrong"; tag = "Pilihanmu"; }
+            else if (userAns === k && q.key === "NOTE") { cls = "is-note"; tag = "Pilihanmu"; }
+          }
+          const disabled = (mode === "quiz" && userAns) ? "disabled" : "";
+          return `
+            <button class="opt-btn ${cls}" ${disabled} onclick="selectQuizOption(${q.no}, '${k}')">
+              <span class="opt-left">
+                <span class="opt-key">${k}</span>
+                <span>${q.options[k]}</span>
+              </span>
+              ${tag ? `<span class="opt-tag">${tag}</span>` : ""}
+            </button>`;
+        }).join("");
+
+        return `
+          <article class="q-card" id="q-${q.no}">
+            <div class="q-header">
+              <div class="q-title-wrap">
+                <span class="q-num-badge">Soal No. ${q.no}</span>
+                <span class="topic-tag">${q.topic}</span>
+              </div>
+              ${badgeHtml}
+            </div>
+            <p class="q-stem">${q.stem}</p>
+            ${q.diagram ? `<div class="q-diagram">${q.diagram}</div>` : ""}
+            <div class="options-grid">${optsHtml}</div>
+            ${mode === "review" ? `<button class="exp-toggle" onclick="toggleOneExp(${q.no})">📘 Tampilkan / Sembunyikan Pembahasan</button>` : ""}
+            <div class="exp-box ${showExp ? "" : "hidden"}" id="exp-${q.no}">
+              <strong>Pembahasan Detail:</strong>
+              ${q.steps}
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    // Init
+    renderNav();
+    renderTopics();
+    renderQuestions();
+  </script>
+</body>
+</html>
