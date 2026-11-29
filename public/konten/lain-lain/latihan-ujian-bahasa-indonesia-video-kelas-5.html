@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persiapan Ujian Semester Ganjil — Bahasa Indonesia Kelas 5 (Pelajaran 3 & 4)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(29, 78, 216, 0.2);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    /* Chapter Divider */
+    .chapter-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin: 18px 0 12px;
+    }
+
+    /* Materi Accordion */
+    .materi-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .materi-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      width: 100%;
+      background: var(--surface);
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .materi-header:hover { background: var(--primary-soft); }
+    .materi-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+    .materi-title-wrap {
+      display: flex;
+      align-items: center;
+    }
+    .materi-chevron {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .materi-item.open .materi-chevron { transform: rotate(180deg); }
+    .materi-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .materi-item.open .materi-body { display: block; }
+    .materi-body h4 {
+      margin: 14px 0 6px;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+    .materi-body ul, .materi-body ol {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    .materi-body li { margin-bottom: 4px; }
+
+    .tip-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Idiom Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .flashcard {
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flashcard:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12);
+    }
+    .flashcard.flipped {
+      background: linear-gradient(135deg, #dcfce7, #ecfdf5);
+      border-color: #86efac;
+    }
+    .flashcard .fc-front {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+    .flashcard .fc-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .flashcard .fc-back {
+      display: none;
+      font-size: 0.9rem;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .flashcard.flipped .fc-front,
+    .flashcard.flipped .fc-hint { display: none; }
+    .flashcard.flipped .fc-back { display: block; }
+
+    /* Surat visual */
+    .surat-box {
+      background: #fffdf7;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.94rem;
+    }
+    .surat-part {
+      padding: 5px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+    }
+    .surat-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Quiz Controls */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      max-width: 100%;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .stat-pill .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stat-pill .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+
+    .topic-chip {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .q-passage {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+      font-size: 0.96rem;
+      white-space: pre-line;
+    }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.94rem;
+    }
+    .explanation-box.show { display: block; }
+    .explanation-box.ok {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+    .explanation-box.err {
+      background: var(--danger-bg);
+      border: 1.5px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .q-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Number Navigator */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .num-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 7px 0;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s;
+    }
+    .num-btn:hover { border-color: var(--primary); }
+    .num-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+    .num-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .num-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .num-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Result Summary */
+    .result-banner {
+      background: linear-gradient(135deg, #eff6ff, #ecfeff);
+      border: 2px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .result-banner.show { display: block; }
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+    .topic-recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .recap-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      gap: 8px;
+    }
+
+    /* All Questions Review Tab */
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .review-ans {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--success-bg);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #14532d;
+    }
+
+    @media print {
+      .tabs, .quiz-controls, .no-print { display: none !important; }
+      body { background: #fff; }
+      .section { display: block !important; }
+      #tab-kuis { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">Persiapan Ujian Semester Ganjil • SD Kelas 5 • Materi Video Buku</div>
+    <h1>Bahasa Indonesia: Pelajaran 3 & 4 + 40 Soal Interaktif</h1>
+    <p>Prestasi Melalui Hobi & Menumbuhkan Sikap Wirausaha — Lengkap Pembahasan & Latihan</p>
+  </header>
+
+  <main class="container">
+    <nav class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('materi', this)">📚 Pembahasan Materi (10 Topik)</button>
+      <button class="tab-btn" onclick="switchTab('kuis', this)">✏️ Latihan 40 Soal Interaktif</button>
+      <button class="tab-btn" onclick="switchTab('pembahasan', this)">📋 Semua Soal & Pembahasan</button>
+    </nav>
+
+    <!-- TAB 1: MATERI -->
+    <section id="tab-materi" class="section active">
+      <div class="materi-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">Ringkasan Materi Buku (Pelajaran 3 & 4)</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Disusun dari materi video buku kelas 5. Klik tiap topik untuk membuka penjelasan lengkap.</p>
+        </div>
+        <div class="control-group">
+          <button class="btn btn-outline" onclick="toggleAllMateri(true)">Buka Semua</button>
+          <button class="btn btn-outline" onclick="toggleAllMateri(false)">Tutup Semua</button>
+        </div>
+      </div>
+
+      <div class="chapter-banner">🎨 Pelajaran 3 — Prestasi Melalui Hobi</div>
+
+      <!-- Materi 1 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">1</span>Memahami Kisah Prestasi Melalui Hobi & Judul Teks</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Hobi</strong> adalah kegiatan yang disukai pada waktu luang. Jika ditekuni dengan sungguh-sungguh, hobi dapat menghasilkan <strong>prestasi</strong> dan bahkan manfaat ekonomi.</p>
+          <h4>Contoh Bacaan dari Buku:</h4>
+          <ul>
+            <li><strong>Sukses Berawal dari Hobi Menggambar:</strong> Yuda rajin berlatih menggambar dengan dukungan orang tuanya hingga berhasil menjuarai lomba dan menjual karyanya.</li>
+            <li><strong>Hobi Menanam yang Menguntungkan:</strong> Hobi menanam sayuran di rumah menghasilkan panen segar untuk keluarga sekaligus dapat dijual.</li>
+          </ul>
+          <div class="tip-box">
+            <strong>Aturan Huruf Kapital pada Judul:</strong> Setiap awal kata ditulis huruf kapital, <strong>KECUALI</strong> kata tugas di tengah judul (<em>di, ke, dari, dan, yang, pada, untuk</em>).<br />
+            Contoh benar: <strong>Sukses Berawal dari Hobi Menggambar</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 2 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">2</span>Imbuhan Awalan <code>me-</code> (Makna, Perubahan & Kata Dasar)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <h4>A. Tabel Makna Awalan <code>me-</code> (Tabel 3.1)</h4>
+          <table>
+            <thead>
+              <tr><th>Makna Awalan <code>me-</code></th><th>Contoh Kata</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Melakukan suatu pekerjaan</td><td><em>menulis, membaca, memasak, menggambar</em></td></tr>
+              <tr><td>Menggunakan suatu alat</td><td><em>menyapu, menggunting, mencangkul, mengunci</em></td></tr>
+              <tr><td>Membentuk atau menjadi sesuatu</td><td><em>membeku, mencair, menguning, memerah</em></td></tr>
+              <tr><td>Menuju ke suatu tempat/arah</td><td><em>mendarat, menepi, melaut, mengudara</em></td></tr>
+              <tr><td>Membuat/menghasilkan sesuatu</td><td><em>melukis, menyanyi, menggulai</em></td></tr>
+            </tbody>
+          </table>
+
+          <h4>B. Tabel Perubahan Bentuk Awalan <code>me-</code> (Tabel 3.2)</h4>
+          <table>
+            <thead>
+              <tr><th>Bentuk</th><th>Huruf Awal Kata Dasar</th><th>Contoh</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>me-</strong></td><td>l, m, n, r, w, y, ng, ny</td><td>me + lihat = <strong>melihat</strong>, me + rawat = <strong>merawat</strong></td></tr>
+              <tr><td><strong>mem-</strong></td><td>b, f, p*, v</td><td>me + baca = <strong>membaca</strong>, me + potong = <strong>memotong</strong></td></tr>
+              <tr><td><strong>men-</strong></td><td>c, d, j, t*, z</td><td>me + cuci = <strong>mencuci</strong>, me + tulis = <strong>menulis</strong></td></tr>
+              <tr><td><strong>meng-</strong></td><td>a, i, u, e, o, g, h, k*</td><td>me + ambil = <strong>mengambil</strong>, me + kupas = <strong>mengupas</strong></td></tr>
+              <tr><td><strong>meny-</strong></td><td>s*</td><td>me + sapu = <strong>menyapu</strong>, me + siram = <strong>menyiram</strong></td></tr>
+              <tr><td><strong>menge-</strong></td><td>Kata dasar 1 suku kata</td><td>me + cat = <strong>mengecat</strong>, me + pel = <strong>mengepel</strong></td></tr>
+            </tbody>
+          </table>
+
+          <div class="warn-box">
+            <strong>Hukum Peluluhan K-T-S-P:</strong> Huruf awal <strong>K, T, S, P</strong> yang diikuti vokal akan <strong>luluh (hilang)</strong>!<br />
+            • me + <strong>k</strong>upas → <strong>mengupas</strong> (kata dasar: <em>kupas</em>)<br />
+            • me + <strong>t</strong>ulis → <strong>menulis</strong> (kata dasar: <em>tulis</em>)<br />
+            • me + <strong>s</strong>apu → <strong>menyapu</strong> (kata dasar: <em>sapu</em>)<br />
+            • me + <strong>p</strong>otong → <strong>memotong</strong> (kata dasar: <em>potong</em>)
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 3 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">3</span>Memahami Teks Prosedur</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Teks prosedur</strong> adalah teks yang berisi <strong>langkah-langkah berurutan</strong> untuk membuat atau melakukan sesuatu (contoh di buku: <em>Cara Memasak Telur Mata Sapi</em> & <em>Cara Membuat Bunga Mawar dalam Pot</em>).</p>
+          <h4>Struktur Teks Prosedur:</h4>
+          <ul>
+            <li><strong>Judul:</strong> Nama makanan, benda, atau kegiatan yang dibuat.</li>
+            <li><strong>Tujuan:</strong> Hasil yang ingin dicapai.</li>
+            <li><strong>Alat dan Bahan:</strong> Daftar perlengkapan serta bahan yang dibutuhkan.</li>
+            <li><strong>Langkah-langkah:</strong> Urutan cara kerja dari awal hingga selesai secara runtut.</li>
+          </ul>
+          <h4>Ciri Kebahasaan:</h4>
+          <ul>
+            <li>Kalimat perintah (imperatif): <em>Siapkan, pecahkan, panaskan, siramlah!</em></li>
+            <li>Kata urutan waktu: <em>pertama, lalu, kemudian, setelah itu, terakhir</em>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 4 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">4</span>Imbuhan Akhiran <code>-lah</code> dan <code>-kan</code></span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Akhiran <code>-lah</code> dan <code>-kan</code> banyak digunakan pada <strong>kalimat perintah</strong> dalam teks prosedur dan <strong>kalimat permintaan tolong</strong>.</p>
+          <ul>
+            <li><strong>Akhiran <code>-lah</code>:</strong> Memperhalus atau menegaskan kalimat perintah agar sopan. Contoh: <em>Siramlah, cucilah, aduklah, ambillah!</em></li>
+            <li><strong>Akhiran <code>-kan</code>:</strong> Membentuk kata kerja perintah/permintaan tanpa awalan <code>me-</code>:
+              <ul>
+                <li>Melakukan untuk orang lain: <em>Tolong <strong>ambilkan</strong> buku saya di meja!</em></li>
+                <li>Membuat menjadi: <em><strong>Panaskan</strong> minyak! <strong>Kecilkan</strong> api kompor!</em></li>
+                <li>Memindahkan: <em><strong>Masukkan</strong> bibit ke pot! <strong>Tuangkan</strong> air!</em></li>
+              </ul>
+            </li>
+            <li><strong>Gabungan <code>-kanlah</code>:</strong> <em>Masukkanlah, tuangkanlah, tambahkanlah</em>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 5 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">5</span>Menulis Surat Pribadi (8 Bagian Surat)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Surat pribadi</strong> adalah surat tidak resmi kepada teman/keluarga. <strong>Tidak</strong> memakai kop surat, nomor surat, atau stempel resmi, dan menggunakan bahasa yang akrab namun tetap sopan.</p>
+          <div class="surat-box">
+            <div class="surat-part"><span>Jakarta, 20 Agustus 2026</span><span class="surat-tag">1. Tempat & Tanggal Surat</span></div>
+            <div class="surat-part"><span>Kepada sahabatku, Nadia di Malang</span><span class="surat-tag">2. Alamat Tujuan</span></div>
+            <div class="surat-part"><span>Salam manis, Nadia,</span><span class="surat-tag">3. Salam Pembuka</span></div>
+            <div class="surat-part"><span>Apa kabarmu di sana? Semoga kamu dan keluargamu sehat selalu.</span><span class="surat-tag">4. Paragraf Pembuka</span></div>
+            <div class="surat-part"><span>Bulan depan aku akan ikut lomba menggambar di kotamu...</span><span class="surat-tag">5. Isi Surat</span></div>
+            <div class="surat-part"><span>Sekian dulu surat dariku. Aku tunggu balasanmu ya.</span><span class="surat-tag">6. Paragraf Penutup</span></div>
+            <div class="surat-part"><span>Sahabatmu,</span><span class="surat-tag">7. Salam Penutup</span></div>
+            <div class="surat-part"><span>Laila</span><span class="surat-tag">8. Tanda Tangan & Nama Pengirim</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter-banner">💼 Pelajaran 4 — Menumbuhkan Sikap Wirausaha</div>
+
+      <!-- Materi 6 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">6</span>Meneladani Kisah Tokoh & Sikap Wirausaha</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Wirausaha</strong> adalah kegiatan menciptakan usaha mandiri dengan kreativitas dan inovasi untuk menghasilkan produk atau jasa bernilai guna.</p>
+          <h4>Teladan dari Buku:</h4>
+          <ul>
+            <li><strong>Kisah Sukses Pengusaha Cokelat:</strong> Usaha besar dapat dimulai dari skala kecil jika tekun berinovasi pada rasa dan kemasan, menjaga kualitas, dan tidak menyerah saat sepi pembeli.</li>
+            <li><strong>Kreasi Produk dari Barang Bekas:</strong> Mengolah botol/kaleng bekas menjadi tempat alat tulis lucu untuk melatih kreativitas dan jiwa wirausaha.</li>
+          </ul>
+          <div class="tip-box">
+            <strong>Sikap Wirausaha Unggul:</strong> Kreatif & inovatif • Kerja keras & pantang menyerah • Jujur & bertanggung jawab • Mandiri & percaya diri.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 7 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">7</span>Menentukan Ide Pokok Paragraf</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Ide pokok</strong> (gagasan utama) adalah <strong>inti pembahasan</strong> dalam sebuah paragraf. Setiap paragraf hanya memiliki <strong>satu ide pokok</strong> yang berada pada <strong>kalimat utama</strong>.</p>
+          <h4>Letak Kalimat Utama:</h4>
+          <ul>
+            <li><strong>Deduktif:</strong> di awal paragraf.</li>
+            <li><strong>Induktif:</strong> di akhir paragraf (biasanya ditandai kata <em>jadi, oleh karena itu, dengan demikian</em>).</li>
+            <li><strong>Campuran:</strong> di awal dan ditegaskan kembali di akhir paragraf.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 8 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">8</span>Menentukan Ide Pendukung Paragraf</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Ide pendukung</strong> (gagasan penjelas) adalah informasi tambahan yang <strong>menjelaskan, merinci, atau memberi contoh</strong> dari ide pokok.</p>
+          <ul>
+            <li>Bersifat lebih <strong>khusus/rinci</strong> daripada ide pokok.</li>
+            <li>Dalam satu paragraf dapat terdapat <strong>lebih dari satu</strong> ide pendukung.</li>
+            <li>Kalimat yang tidak berkaitan dengan ide pokok disebut <strong>kalimat sumbang</strong> (bukan ide pendukung).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 9 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">9</span>Memahami Idiom (Ungkapan) — Klik Kartu untuk Lihat Arti!</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Idiom</strong> adalah gabungan kata yang membentuk <strong>makna baru (kiasan)</strong> yang berbeda dari makna harfiahnya. Klik kartu di bawah ini untuk menghafal idiom dari Tabel 4.1 buku:</p>
+          <div class="flashcard-grid">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Banting Tulang</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Bekerja sangat keras</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Naik Daun</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Sedang terkenal / populer / sukses</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Gulung Tikar</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Bangkrut / usaha tutup karena rugi</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Buah Bibir</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Bahan pembicaraan banyak orang</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Tulang Punggung</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Penopang utama ekonomi keluarga</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Buah Tangan</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Oleh-oleh</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Buah Hati</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Anak kesayangan / anak kandung</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Rendah Hati</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Tidak sombong</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Panjang Tangan</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Suka mencuri</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Jago Merah</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Api (kebakaran)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 10 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">10</span>Kegiatan Wawancara & Kata Tanya (Tabel 4.2)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Wawancara</strong> adalah kegiatan tanya jawab antara <strong>pewawancara</strong> (penanya) dan <strong>narasumber</strong> (pemberi informasi, contoh di buku: <em>Penjual Sate Pak Amin</em>).</p>
+          <h4>3 Tahapan Wawancara:</h4>
+          <ol>
+            <li><strong>Sebelum:</strong> Menentukan topik, memilih narasumber, membuat janji, menyusun daftar pertanyaan.</li>
+            <li><strong>Saat:</strong> Mengucapkan salam, bertanya dengan sopan, tidak memotong pembicaraan, mencatat jawaban.</li>
+            <li><strong>Setelah:</strong> Mengucapkan terima kasih, berpamitan, dan menyusun laporan hasil wawancara.</li>
+          </ol>
+          <h4>Tabel Kata Tanya (ADIKSIMBA + Berapa):</h4>
+          <table>
+            <thead>
+              <tr><th>Kata Tanya</th><th>Fungsi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Apa</strong></td><td>Menanyakan benda, hal, atau peristiwa</td></tr>
+              <tr><td><strong>Siapa</strong></td><td>Menanyakan orang atau pelaku</td></tr>
+              <tr><td><strong>Di mana</strong></td><td>Menanyakan tempat</td></tr>
+              <tr><td><strong>Kapan</strong></td><td>Menanyakan waktu</td></tr>
+              <tr><td><strong>Mengapa</strong></td><td>Menanyakan sebab atau alasan</td></tr>
+              <tr><td><strong>Bagaimana</strong></td><td>Menanyakan cara, proses, atau keadaan</td></tr>
+              <tr><td><strong>Berapa</strong></td><td>Menanyakan jumlah, ukuran, atau harga</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KUIS INTERAKTIF -->
+    <section id="tab-kuis" class="section">
+      <div class="card">
+        <div class="quiz-controls">
+          <div class="control-group">
+            <label for="topicFilter" style="font-weight:700;font-size:0.9rem;">Topik:</label>
+            <select id="topicFilter" onchange="applyFilter()">
+              <option value="all">Semua Topik (40 Soal)</option>
+              <option value="1">1. Kisah Prestasi Hobi & Judul (4 Soal)</option>
+              <option value="2">2. Imbuhan me- & Kata Dasar (4 Soal)</option>
+              <option value="3">3. Teks Prosedur (4 Soal)</option>
+              <option value="4">4. Akhiran -lah dan -kan (4 Soal)</option>
+              <option value="5">5. Menulis Surat Pribadi (4 Soal)</option>
+              <option value="6">6. Kisah Tokoh & Sikap Wirausaha (4 Soal)</option>
+              <option value="7">7. Menentukan Ide Pokok (4 Soal)</option>
+              <option value="8">8. Menentukan Ide Pendukung (4 Soal)</option>
+              <option value="9">9. Idiom dan Maknanya (4 Soal)</option>
+              <option value="10">10. Wawancara & Kata Tanya (4 Soal)</option>
+            </select>
+
+            <label for="modeSelect" style="font-weight:700;font-size:0.9rem;">Mode:</label>
+            <select id="modeSelect" onchange="changeMode()">
+              <option value="belajar">Mode Belajar (Langsung Cek)</option>
+              <option value="ujian">Mode Ujian (Nilai di Akhir)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <button class="btn btn-outline" onclick="shuffleQuestions()">🔀 Acak Soal</button>
+            <button class="btn btn-outline" onclick="resetQuiz()">🔄 Reset</button>
+            <button class="btn btn-success" id="finishBtn" onclick="finishExam()">✅ Selesai & Lihat Nilai</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill"><div class="label">Soal</div><div class="val" id="statPos">1 / 40</div></div>
+        <div class="stat-pill"><div class="label">Terjawab</div><div class="val" id="statAnswered">0 / 40</div></div>
+        <div class="stat-pill"><div class="label">Benar</div><div class="val" id="statCorrect" style="color:var(--success)">0</div></div>
+        <div class="stat-pill"><div class="label">Nilai Sementara</div><div class="val" id="statScore">0</div></div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="result-banner" id="resultBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-weight:700;color:var(--primary-dark);">Hasil Latihan Ujian Kamu</div>
+            <div class="score-big" id="finalScoreText">0 / 100</div>
+            <div id="finalGradeMsg" style="font-weight:600;margin-top:4px;"></div>
+          </div>
+          <button class="btn btn-primary" onclick="resetQuiz()">Coba Latihan Lagi</button>
+        </div>
+        <div class="topic-recap-grid" id="topicRecapGrid"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card" id="questionCard">
+          <div class="topic-chip" id="qTopic"></div>
+          <div id="qPassageWrap"></div>
+          <p class="q-text" id="qText"></p>
+          <div class="options-list" id="optionsList"></div>
+          <div class="explanation-box" id="explanationBox"></div>
+          <div class="q-nav-footer">
+            <button class="btn btn-outline" id="prevBtn" onclick="moveQuestion(-1)">← Sebelumnya</button>
+            <span id="qCounterFooter" style="font-weight:700;color:var(--muted);font-size:0.9rem;"></span>
+            <button class="btn btn-primary" id="nextBtn" onclick="moveQuestion(1)">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div style="font-weight:800;font-size:0.98rem;">Navigasi Nomor Soal</div>
+          <div class="num-grid" id="numGrid"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1;"></i> Belum</span>
+            <span><i class="dot" style="background:var(--primary-soft);border:1px solid var(--primary);"></i> Dijawab</span>
+            <span><i class="dot" style="background:var(--success-bg);border:1px solid var(--success);"></i> Benar</span>
+            <span><i class="dot" style="background:var(--danger-bg);border:1px solid var(--danger);"></i> Salah</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: SEMUA SOAL & PEMBAHASAN -->
+    <section id="tab-pembahasan" class="section">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;">Daftar Lengkap 40 Soal & Pembahasan</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Berdasarkan materi buku Pelajaran 3 & 4. Cocok dibaca ulang atau dicetak.</p>
+        </div>
+        <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      </div>
+      <div id="allReviewContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = {
+      1: "1. Kisah Prestasi Hobi & Judul",
+      2: "2. Imbuhan me- & Kata Dasar",
+      3: "3. Teks Prosedur",
+      4: "4. Akhiran -lah dan -kan",
+      5: "5. Menulis Surat Pribadi",
+      6: "6. Kisah Tokoh & Sikap Wirausaha",
+      7: "7. Menentukan Ide Pokok",
+      8: "8. Menentukan Ide Pendukung",
+      9: "9. Idiom dan Maknanya",
+      10: "10. Wawancara & Kata Tanya"
+    };
+
+    const QUESTIONS = [
+      // 1. Kisah Prestasi Hobi & Judul (1-4)
+      {
+        id: 1, topic: 1,
+        passage: "Sejak kecil, Yuda sangat gemar menggambar. Setiap pulang sekolah, ia selalu meluangkan waktu untuk berlatih membuat sketsa dan mewarnai. Orang tuanya mendukung penuh hobi Yuda dengan membelikan peralatan gambar. Berkat ketekunannya, Yuda berhasil menjuarai lomba menggambar tingkat kota dan beberapa karyanya dibeli oleh para pecinta seni.",
+        question: "Sikap Yuda yang patut diteladani dari cerita di atas adalah ...",
+        options: [
+          "Hanya menggambar saat disuruh guru",
+          "Tekun berlatih mengembangkan hobi hingga berprestasi",
+          "Membeli banyak peralatan gambar yang mahal",
+          "Berhenti belajar pelajaran sekolah demi menggambar"
+        ],
+        answer: 1,
+        explanation: "Yuda meluangkan waktu untuk terus berlatih menggambar dengan tekun hingga akhirnya meraih juara lomba dan karyanya diapresiasi."
+      },
+      {
+        id: 2, topic: 1,
+        passage: "Sejak kecil, Yuda sangat gemar menggambar. Setiap pulang sekolah, ia selalu meluangkan waktu untuk berlatih membuat sketsa dan mewarnai. Orang tuanya mendukung penuh hobi Yuda dengan membelikan peralatan gambar. Berkat ketekunannya, Yuda berhasil menjuarai lomba menggambar tingkat kota dan beberapa karyanya dibeli oleh para pecinta seni.",
+        question: "Salah satu faktor yang membantu Yuda meraih prestasi selain ketekunannya sendiri adalah ...",
+        options: [
+          "Dukungan penuh dari orang tuanya",
+          "Membeli lukisan milik teman-temannya",
+          "Tidak pernah mengikuti lomba menggambar",
+          "Menggambar hanya saat liburan sekolah"
+        ],
+        answer: 0,
+        explanation: "Dalam teks dijelaskan secara tersurat bahwa orang tuanya mendukung penuh hobi Yuda dengan membelikan peralatan gambar."
+      },
+      {
+        id: 3, topic: 1,
+        passage: "Raka memiliki hobi menanam sayuran di halaman rumahnya menggunakan pot dan polybag. Ia rajin menyiram dan memberi pupuk kompos pada tanaman bayam, kangkung, dan cabai. Saat panen tiba, keluarga Raka dapat menikmati sayuran segar tanpa harus membeli di pasar, bahkan kelebihannya dijual kepada tetangga.",
+        question: "Judul yang paling tepat untuk teks di atas adalah ...",
+        options: [
+          "Jenis-Jenis Pupuk Kompos di Pasar",
+          "Hobi Menanam yang Menguntungkan",
+          "Cara Memasak Sayur Bayam Segar",
+          "Harga Cabai di Halaman Rumah"
+        ],
+        answer: 1,
+        explanation: "Keseluruhan isi paragraf membahas hobi Raka menanam sayuran yang memberikan manfaat bagi keluarga sekaligus keuntungan ekonomi."
+      },
+      {
+        id: 4, topic: 1,
+        passage: "",
+        question: "Penulisan huruf kapital pada judul bacaan berikut yang PALING TEPAT adalah ...",
+        options: [
+          "sukses berawal dari hobi menggambar",
+          "Sukses Berawal Dari Hobi Menggambar",
+          "Sukses Berawal dari Hobi Menggambar",
+          "Sukses berawal dari Hobi menggambar"
+        ],
+        answer: 2,
+        explanation: "Aturan penulisan judul: setiap awal kata menggunakan huruf kapital, kecuali kata tugas/kata depan di tengah judul seperti 'dari' yang ditulis huruf kecil."
+      },
+
+      // 2. Imbuhan Awalan me- & Kata Dasar (5-8)
+      {
+        id: 5, topic: 2,
+        passage: "",
+        question: "Penulisan kata berimbuhan awalan me- yang BENAR sesuai hukum peluluhan K-T-S-P adalah ...",
+        options: [
+          "mensapu, mentulis, mengkupas, mempotong",
+          "menyapu, menulis, mengupas, memotong",
+          "mesapu, metulis, mekupas, mepotong",
+          "menyapu, mentulis, mengupas, mempotong"
+        ],
+        answer: 1,
+        explanation: "Huruf awal K, T, S, dan P yang diikuti huruf vokal luluh saat diberi awalan me-: me- + sapu = menyapu, me- + tulis = menulis, me- + kupas = mengupas, me- + potong = memotong."
+      },
+      {
+        id: 6, topic: 2,
+        passage: "\"Paman sedang ... dinding kamar menggunakan warna biru muda.\"",
+        question: "Kata berimbuhan me- yang tepat dari kata dasar 'cat' adalah ...",
+        options: ["mencat", "mengcat", "mengecat", "mecat"],
+        answer: 2,
+        explanation: "Kata dasar 'cat' hanya terdiri dari satu suku kata, sehingga awalan me- berubah menjadi menge- → mengecat."
+      },
+      {
+        id: 7, topic: 2,
+        passage: "\"Pesawat terbang itu akhirnya mendarat dengan selamat di bandara.\"",
+        question: "Makna awalan me- pada kata 'mendarat' adalah ...",
+        options: [
+          "Menggunakan alat",
+          "Menuju ke suatu tempat/arah",
+          "Membuat atau menghasilkan sesuatu",
+          "Melakukan pekerjaan untuk orang lain"
+        ],
+        answer: 1,
+        explanation: "Kata 'mendarat' bermakna menuju ke darat (menuju ke suatu tempat/arah), sama seperti 'melaut' dan 'menepi'."
+      },
+      {
+        id: 8, topic: 2,
+        passage: "",
+        question: "Pasangan kata berimbuhan me- dan kata dasarnya yang PALING TEPAT adalah ...",
+        options: [
+          "menyiram → nyiram",
+          "mengunci → unci",
+          "menari → tari",
+          "mengepel → epel"
+        ],
+        answer: 2,
+        explanation: "menari berasal dari me- + tari (huruf t luluh). Adapun menyiram → siram, mengunci → kunci, dan mengepel → pel."
+      },
+
+      // 3. Teks Prosedur (9-12)
+      {
+        id: 9, topic: 3,
+        passage: "Langkah acak Cara Memasak Telur Mata Sapi:\n1. Pecahkan telur ke dalam wajan, lalu beri sedikit garam.\n2. Panaskan sedikit minyak goreng di atas wajan dengan api sedang.\n3. Siapkan telur, garam, minyak goreng, wajan, dan spatula.\n4. Setelah bagian putih telur matang dan kuningnya sesuai selera, angkat lalu sajikan.",
+        question: "Urutan langkah yang tepat adalah ...",
+        options: [
+          "3 – 2 – 1 – 4",
+          "3 – 1 – 2 – 4",
+          "2 – 3 – 1 – 4",
+          "1 – 2 – 3 – 4"
+        ],
+        answer: 0,
+        explanation: "Urutan logis memasak telur mata sapi: siapkan bahan & alat (3) → panaskan minyak (2) → pecahkan telur & beri garam (1) → angkat dan sajikan (4)."
+      },
+      {
+        id: 10, topic: 3,
+        passage: "Cara Membuat Bunga Mawar dalam Pot:\n• 1 buah pot bunga\n• Tanah subur secukupnya\n• Bibit bunga mawar\n• Sekop kecil dan air",
+        question: "Bagian teks prosedur di atas disebut ...",
+        options: ["Judul", "Tujuan", "Alat dan bahan", "Langkah-langkah"],
+        answer: 2,
+        explanation: "Daftar perlengkapan (pot, sekop) dan bahan (tanah, bibit mawar, air) yang diperlukan sebelum memulai kegiatan termasuk bagian 'Alat dan bahan'."
+      },
+      {
+        id: 11, topic: 3,
+        passage: "",
+        question: "Berikut ini yang merupakan ciri utama teks prosedur adalah ...",
+        options: [
+          "Berisi percakapan tanya jawab antara dua orang",
+          "Memuat langkah-langkah berurutan dan kalimat perintah",
+          "Menggunakan alamat tujuan serta salam penutup",
+          "Menceritakan dongeng hewan yang tidak nyata"
+        ],
+        answer: 1,
+        explanation: "Ciri khas teks prosedur adalah adanya tujuan, alat/bahan, langkah-langkah yang urut (kronologis), serta penggunaan kalimat perintah (imperatif)."
+      },
+      {
+        id: 12, topic: 3,
+        passage: "(1) Masukkan tanah subur ke dalam pot hingga setengah bagian.\n(2) Letakkan bibit bunga mawar di tengah pot.\n(3) Tutup akar dengan sisa tanah dan padatkan perlahan.\n(4) ... tanaman dengan air secukupnya agar tetap segar.",
+        question: "Kata kerja perintah yang tepat untuk melengkapi langkah nomor (4) adalah ...",
+        options: ["Menyiram", "Disiram", "Siramlah", "Tersiram"],
+        answer: 2,
+        explanation: "Teks prosedur menggunakan kalimat perintah (imperatif) yang sering memakai akhiran -lah, yaitu 'Siramlah'."
+      },
+
+      // 4. Akhiran -lah dan -kan (13-16)
+      {
+        id: 13, topic: 4,
+        passage: "\"Siramlah tanaman mawar itu setiap pagi dan sore!\"",
+        question: "Fungsi akhiran -lah pada kata 'Siramlah' adalah ...",
+        options: [
+          "Mengubah kata kerja menjadi kata benda",
+          "Memperhalus dan menegaskan kalimat perintah",
+          "Menyatakan kegiatan yang sudah selesai dilakukan",
+          "Menunjukkan bahwa pekerjaan dilakukan sendiri"
+        ],
+        answer: 1,
+        explanation: "Akhiran -lah pada kalimat perintah berfungsi untuk memperhalus sekaligus menegaskan perintah agar terdengar lebih sopan."
+      },
+      {
+        id: 14, topic: 4,
+        passage: "\"Tolong ... buku paket Bahasa Indonesia saya di atas meja!\"",
+        question: "Kata berakhiran -kan yang paling tepat untuk melengkapi kalimat tersebut adalah ...",
+        options: ["mengambilkan", "ambilkan", "diambilkan", "ambillah"],
+        answer: 1,
+        explanation: "Kalimat permintaan tolong memakai bentuk kata dasar + -kan tanpa awalan me-, yaitu 'ambilkan' (bermakna mengambil untuk orang lain)."
+      },
+      {
+        id: 15, topic: 4,
+        passage: "\"Sebelum menggoreng telur, panaskan minyak di wajan terlebih dahulu!\"",
+        question: "Makna akhiran -kan pada kata 'panaskan' adalah ...",
+        options: [
+          "Membuat menjadi panas",
+          "Meminta orang lain membeli minyak",
+          "Memindahkan wajan ke dapur",
+          "Menggunakan alat pemanas"
+        ],
+        answer: 0,
+        explanation: "Kata dasar 'panas' adalah kata sifat; ketika diberi akhiran -kan menjadi 'panaskan', maknanya adalah membuat menjadi panas."
+      },
+      {
+        id: 16, topic: 4,
+        passage: "",
+        question: "Kalimat berikut yang menggunakan akhiran -kan secara TEPAT dalam kalimat perintah adalah ...",
+        options: [
+          "Tolong membukakan jendela kamar agar udara segar masuk!",
+          "Masukkanlah gula dan teh celup ke dalam gelas yang bersih!",
+          "Ibu sedang mengecilkan api kompor di dapur.",
+          "Kakak mengambilkan segelas air untuk kakek."
+        ],
+        answer: 1,
+        explanation: "Pilihan B adalah kalimat perintah yang tepat menggunakan gabungan akhiran -kan + -lah ('Masukkanlah'). Pilihan A salah karena masih memakai awalan me-, sedangkan C dan D adalah kalimat berita."
+      },
+
+      // 5. Menulis Surat Pribadi (17-20)
+      {
+        id: 17, topic: 5,
+        passage: "(1) Jakarta, 20 Agustus 2026\n(2) Kepada sahabatku, Nadia di Malang\n(3) Salam manis, Nadia,\n(4) Apa kabarmu di sana? Semoga kamu dan keluargamu sehat selalu.\n(5) Nadia, bulan depan aku akan ikut lomba menggambar tingkat nasional di kotamu. Aku berharap kita bisa bertemu ya!\n(6) Sekian dulu surat dariku. Aku tunggu balasanmu.\n(7) Sahabatmu,\n(8) Laila",
+        question: "Bagian surat pribadi nomor (1) dan (2) secara berurutan adalah ...",
+        options: [
+          "Salam pembuka dan paragraf pembuka",
+          "Tempat dan tanggal surat serta alamat tujuan surat",
+          "Alamat pengirim dan isi surat",
+          "Tempat dan tanggal surat serta salam penutup"
+        ],
+        answer: 1,
+        explanation: "Nomor (1) 'Jakarta, 20 Agustus 2026' adalah tempat dan tanggal surat, sedangkan nomor (2) 'Kepada sahabatku, Nadia di Malang' adalah alamat tujuan surat."
+      },
+      {
+        id: 18, topic: 5,
+        passage: "(1) Jakarta, 20 Agustus 2026\n(2) Kepada sahabatku, Nadia di Malang\n(3) Salam manis, Nadia,\n(4) Apa kabarmu di sana? Semoga kamu dan keluargamu sehat selalu.\n(5) Nadia, bulan depan aku akan ikut lomba menggambar tingkat nasional di kotamu. Aku berharap kita bisa bertemu ya!\n(6) Sekian dulu surat dariku. Aku tunggu balasanmu.\n(7) Sahabatmu,\n(8) Laila",
+        question: "Bagian isi surat dan salam penutup ditunjukkan oleh nomor ...",
+        options: ["(3) dan (6)", "(4) dan (7)", "(5) dan (7)", "(5) dan (8)"],
+        answer: 2,
+        explanation: "Nomor (5) menyampaikan maksud utama surat (isi surat), sedangkan nomor (7) 'Sahabatmu,' adalah salam penutup."
+      },
+      {
+        id: 19, topic: 5,
+        passage: "(1) Jakarta, 20 Agustus 2026\n(2) Kepada sahabatku, Nadia di Malang\n(3) Salam manis, Nadia,\n...\n(7) Sahabatmu,\n(8) Laila",
+        question: "Berdasarkan surat pribadi di atas, siapakah pengirim dan penerima surat tersebut?",
+        options: [
+          "Pengirim: Nadia, Penerima: Laila",
+          "Pengirim: Laila, Penerima: Nadia",
+          "Pengirim: Guru, Penerima: Laila",
+          "Pengirim: Laila, Penerima: Orang tua"
+        ],
+        answer: 1,
+        explanation: "Surat ditujukan 'Kepada sahabatku, Nadia' (penerima) dan diakhiri nama pengirim 'Laila' di bagian bawah."
+      },
+      {
+        id: 20, topic: 5,
+        passage: "",
+        question: "Berikut ini yang BUKAN merupakan bagian dari surat pribadi adalah ...",
+        options: [
+          "Tempat dan tanggal surat",
+          "Salam pembuka dan salam penutup",
+          "Kop surat dan nomor surat resmi",
+          "Paragraf pembuka, isi, dan penutup"
+        ],
+        answer: 2,
+        explanation: "Kop surat dan nomor surat hanya terdapat pada surat resmi (dinas), bukan pada surat pribadi."
+      },
+
+      // 6. Kisah Tokoh & Sikap Wirausaha (21-24)
+      {
+        id: 21, topic: 6,
+        passage: "Bu Ratna memulai usaha cokelat rumahan hanya dengan modal kecil di dapur rumahnya. Awalnya, dagangannya sempat sepi pembeli. Namun, ia tidak menyerah. Ia terus belajar memperbaiki rasa, menciptakan varian cokelat isi kacang dan buah kering, serta membuat kemasan yang menarik. Kini, usahanya berkembang pesat dan memiliki banyak pelanggan.",
+        question: "Sikap wirausaha yang ditunjukkan Bu Ratna dalam bacaan tersebut adalah ...",
+        options: [
+          "Mudah putus asa saat rugi",
+          "Pantang menyerah, kreatif, dan inovatif",
+          "Meniru produk orang lain tanpa perubahan",
+          "Menutup usaha ketika pembeli sedikit"
+        ],
+        answer: 1,
+        explanation: "Bu Ratna tidak menyerah saat sepi pembeli (pantang menyerah) serta menciptakan varian rasa baru dan kemasan menarik (kreatif dan inovatif)."
+      },
+      {
+        id: 22, topic: 6,
+        passage: "",
+        question: "Siswa kelas 5 membuat tempat alat tulis berbentuk karakter lucu dari botol dan kaleng bekas untuk dijual saat bazar sekolah. Kegiatan tersebut melatih sikap wirausaha, khususnya ...",
+        options: [
+          "Boros dalam membeli bahan baru",
+          "Kreativitas memanfaatkan barang bekas menjadi produk bernilai jual",
+          "Membuang sampah plastik ke sungai",
+          "Bergantung penuh pada orang lain"
+        ],
+        answer: 1,
+        explanation: "Mengolah barang bekas menjadi produk berguna dan menarik melatih kreativitas, inovasi, sekaligus kepedulian lingkungan."
+      },
+      {
+        id: 23, topic: 6,
+        passage: "",
+        question: "Seorang pedagang selalu menimbang barang dagangannya dengan tepat dan tidak pernah mengurangi takaran meskipun pembeli tidak melihat. Sikap wirausaha yang diterapkan pedagang tersebut adalah ...",
+        options: [
+          "Jujur dan bertanggung jawab",
+          "Tinggi hati",
+          "Serakah",
+          "Tidak disiplin"
+        ],
+        answer: 0,
+        explanation: "Menimbang dengan tepat tanpa mengurangi takaran merupakan wujud sikap jujur dan bertanggung jawab untuk menjaga kepercayaan pelanggan."
+      },
+      {
+        id: 24, topic: 6,
+        passage: "",
+        question: "Mengapa seorang wirausahawan perlu terus berinovasi terhadap produknya?",
+        options: [
+          "Agar produknya cepat rusak",
+          "Agar pembeli merasa bosan",
+          "Agar produknya tetap menarik dan mampu bersaing di pasaran",
+          "Agar usahanya segera ditutup"
+        ],
+        answer: 2,
+        explanation: "Inovasi (pembaruan rasa, bentuk, kemasan, atau layanan) membuat produk tetap diminati pelanggan dan unggul dalam persaingan usaha."
+      },
+
+      // 7. Menentukan Ide Pokok (25-28)
+      {
+        id: 25, topic: 7,
+        passage: "Menjadi wirausahawan sejak usia muda memberikan banyak pengalaman berharga. Seseorang dapat belajar mengatur keuangan secara mandiri. Selain itu, berwirausaha melatih keberanian mengambil keputusan dan berkomunikasi dengan banyak orang. Pengalaman ini sangat berguna untuk masa depan.",
+        question: "Ide pokok paragraf di atas adalah ...",
+        options: [
+          "Cara mengatur keuangan di bank",
+          "Pengalaman berharga menjadi wirausahawan sejak usia muda",
+          "Cara berkomunikasi dengan pelanggan di toko",
+          "Modal yang dibutuhkan untuk membuka usaha"
+        ],
+        answer: 1,
+        explanation: "Paragraf di atas berpola deduktif dengan kalimat utama di awal paragraf ('Menjadi wirausahawan sejak usia muda memberikan banyak pengalaman berharga')."
+      },
+      {
+        id: 26, topic: 7,
+        passage: "Setiap pagi, Pak Rudi memilih biji kakao berkualitas terbaik dari petani lokal. Proses pemanggangan dan pengolahan cokelat dilakukan dengan mesin yang bersih. Kemasannya pun dibuat rapat agar rasa cokelat tetap lezat dan higienis. Oleh karena itu, produk cokelat Pak Rudi sangat disukai oleh para pembeli.",
+        question: "Ide pokok paragraf tersebut adalah ...",
+        options: [
+          "Produk cokelat Pak Rudi sangat disukai para pembeli",
+          "Pak Rudi membeli biji kakao di pasar kota",
+          "Cara merawat mesin pengolahan cokelat",
+          "Harga kemasan cokelat yang sangat mahal"
+        ],
+        answer: 0,
+        explanation: "Paragraf tersebut berpola induktif; kalimat utamanya berada di akhir paragraf dan ditandai kata simpulan 'Oleh karena itu'."
+      },
+      {
+        id: 27, topic: 7,
+        passage: "(1) Memanfaatkan barang bekas untuk kerajinan tangan memiliki dua manfaat sekaligus. (2) Pertama, kita ikut membantu mengurangi jumlah sampah di lingkungan sekitar. (3) Kedua, barang bekas yang diolah secara kreatif dapat dijual untuk menambah uang saku. (4) Bahan yang biasa dipakai antara lain botol plastik, kardus, dan kaleng bekas.",
+        question: "Kalimat utama paragraf di atas terdapat pada nomor ...",
+        options: ["(1)", "(2)", "(3)", "(4)"],
+        answer: 0,
+        explanation: "Kalimat (1) berisi gagasan umum tentang dua manfaat kerajinan dari barang bekas, yang kemudian dirinci oleh kalimat (2), (3), dan (4)."
+      },
+      {
+        id: 28, topic: 7,
+        passage: "",
+        question: "Dalam satu paragraf yang baik, jumlah ide pokok yang dimiliki adalah ...",
+        options: [
+          "Satu ide pokok",
+          "Dua ide pokok",
+          "Tiga ide pokok",
+          "Sebanyak jumlah kalimatnya"
+        ],
+        answer: 0,
+        explanation: "Setiap paragraf yang padu hanya memiliki satu ide pokok (gagasan utama), sedangkan kalimat lainnya berperan sebagai ide pendukung."
+      },
+
+      // 8. Menentukan Ide Pendukung (29-32)
+      {
+        id: 29, topic: 8,
+        passage: "Bazar wirausaha di SD Harapan berlangsung sangat meriah. Setiap kelas membuka stan yang menjual aneka makanan sehat dan kerajinan tangan. Para siswa bergantian melayani pembeli dengan ramah dan sopan. Orang tua murid yang hadir juga antusias membeli hasil karya anak-anak.",
+        question: "Berikut ini yang merupakan ide pendukung dari paragraf tersebut adalah ...",
+        options: [
+          "Bazar wirausaha di SD Harapan berlangsung sangat meriah",
+          "Setiap kelas membuka stan makanan sehat dan kerajinan tangan",
+          "Siswa SD Harapan libur selama satu minggu",
+          "Cara mendaftar lomba menyanyi antar kelas"
+        ],
+        answer: 1,
+        explanation: "Pilihan A adalah ide pokok. Pilihan B merupakan kalimat penjelas (ide pendukung) yang menggambarkan kemeriahan bazar tersebut."
+      },
+      {
+        id: 30, topic: 8,
+        passage: "Ide Pokok: Kemasan produk makanan memiliki peran yang sangat penting.",
+        question: "Ide pendukung yang PALING SESUAI untuk mengembangkan ide pokok di atas adalah ...",
+        options: [
+          "Kemasan yang rapat dapat melindungi makanan dari debu dan menjaga kebersihannya.",
+          "Banyak anak sekolah suka bermain sepak bola di lapangan.",
+          "Harga beras di pasar tradisional mengalami perubahan setiap bulan.",
+          "Setiap hari Minggu, warga melakukan kerja bakti membersihkan selokan."
+        ],
+        answer: 0,
+        explanation: "Pilihan A secara langsung menjelaskan alasan mengapa kemasan produk makanan berperan penting."
+      },
+      {
+        id: 31, topic: 8,
+        passage: "(1) Pak Amin selalu menjaga kebersihan gerobak satenya. (2) Sebelum berjualan, ia mencuci semua peralatan memasak hingga bersih. (3) Meja dan tempat duduk pelanggan dilap secara rutin. (4) Kemarin sore hujan turun sangat deras di kota Bandung. (5) Tempat sampah tertutup juga selalu ia sediakan di dekat gerobak.",
+        question: "Kalimat yang BUKAN merupakan ide pendukung (kalimat sumbang) adalah nomor ...",
+        options: ["(2)", "(3)", "(4)", "(5)"],
+        answer: 2,
+        explanation: "Paragraf membahas cara Pak Amin menjaga kebersihan gerobak satenya. Kalimat (4) tentang hujan di kota Bandung tidak berkaitan dengan ide pokok."
+      },
+      {
+        id: 32, topic: 8,
+        passage: "",
+        question: "Perbedaan utama antara ide pokok dan ide pendukung adalah ...",
+        options: [
+          "Ide pokok bersifat khusus, sedangkan ide pendukung bersifat umum",
+          "Ide pokok menjadi inti paragraf, sedangkan ide pendukung menjelaskan atau merinci ide pokok",
+          "Ide pokok selalu berada di tengah, sedangkan ide pendukung selalu di awal",
+          "Ide pokok jumlahnya banyak, sedangkan ide pendukung hanya satu"
+        ],
+        answer: 1,
+        explanation: "Ide pokok adalah gagasan utama/inti yang bersifat umum (hanya satu per paragraf), sedangkan ide pendukung bersifat lebih rinci untuk menjelaskan ide pokok."
+      },
+
+      // 9. Idiom dan Maknanya (33-36)
+      {
+        id: 33, topic: 9,
+        passage: "\"Pak Amin rela banting tulang berjualan sate dari sore hingga malam demi menyekolahkan anak-anaknya.\"",
+        question: "Makna idiom 'banting tulang' pada kalimat tersebut adalah ...",
+        options: [
+          "Mengalami cedera saat berolahraga",
+          "Bekerja sangat keras",
+          "Menutup usahanya karena rugi",
+          "Menjadi bahan pembicaraan orang"
+        ],
+        answer: 1,
+        explanation: "Idiom 'banting tulang' bermakna bekerja keras dengan sungguh-sungguh untuk mencari nafkah."
+      },
+      {
+        id: 34, topic: 9,
+        passage: "\"Karena terus berinovasi, usaha cokelat milik Bu Rina kini sedang naik daun, berbeda dengan toko lama di seberang yang terpaksa gulung tikar.\"",
+        question: "Arti idiom 'naik daun' dan 'gulung tikar' secara berurutan adalah ...",
+        options: [
+          "Memanjat pohon dan merapikan karpet",
+          "Sedang terkenal/sukses dan bangkrut/tutup usaha",
+          "Sombong dan suka menolong",
+          "Oleh-oleh dan anak kesayangan"
+        ],
+        answer: 1,
+        explanation: "'Naik daun' berarti sedang populer, terkenal, atau meraih kesuksesan; sedangkan 'gulung tikar' berarti bangkrut (usahanya tutup karena merugi)."
+      },
+      {
+        id: 35, topic: 9,
+        passage: "\"Meskipun sudah menjadi pengusaha sukses dan menjadi buah bibir di kotanya, Kak Dimas tetap bersikap rendah hati.\"",
+        question: "Arti idiom 'buah bibir' dan 'rendah hati' secara berurutan adalah ...",
+        options: [
+          "Anak kesayangan dan suka mencuri",
+          "Bahan pembicaraan banyak orang dan tidak sombong",
+          "Penopang keluarga dan bekerja keras",
+          "Oleh-oleh dan sombong"
+        ],
+        answer: 1,
+        explanation: "'Buah bibir' artinya bahan pembicaraan banyak orang, sedangkan 'rendah hati' artinya tidak sombong."
+      },
+      {
+        id: 36, topic: 9,
+        passage: "\"Sejak ayahnya pensiun, Kak Budi menjadi tulang punggung keluarga. Setiap pulang dari luar kota, ia selalu membawa buah tangan untuk adik-adiknya.\"",
+        question: "Arti idiom 'tulang punggung' dan 'buah tangan' secara berurutan adalah ...",
+        options: [
+          "Penopang utama ekonomi keluarga dan oleh-oleh",
+          "Bagian tubuh yang kuat dan buah-buahan segar",
+          "Anak kesayangan dan suka menolong",
+          "Kebakaran dan suka mencuri"
+        ],
+        answer: 0,
+        explanation: "'Tulang punggung' bermakna orang yang menjadi sandaran/penopang utama ekonomi keluarga, sedangkan 'buah tangan' bermakna oleh-oleh."
+      },
+
+      // 10. Wawancara & Kata Tanya (37-40)
+      {
+        id: 37, topic: 10,
+        passage: "Bima: \"Selamat sore, Pak Amin. Sejak kapan Bapak mulai berjualan sate di sini?\"\nPak Amin: \"Selamat sore, Nak. Bapak mulai berjualan sate di sini sejak tahun 2018.\"\nBima: \"Bagaimana cara Bapak menjaga agar daging sate tetap empuk dan bumbunya lezat?\"\nPak Amin: \"Bapak selalu memilih daging segar dan meracik bumbu kacang dari bahan pilihan setiap hari.\"",
+        question: "Dalam wawancara tersebut, Bima dan Pak Amin secara berurutan berperan sebagai ...",
+        options: [
+          "Narasumber dan pewawancara",
+          "Pewawancara dan narasumber",
+          "Pembeli dan kasir",
+          "Penulis dan pembaca"
+        ],
+        answer: 1,
+        explanation: "Bima adalah orang yang mengajukan pertanyaan (pewawancara), sedangkan Pak Amin adalah orang yang memberikan informasi (narasumber)."
+      },
+      {
+        id: 38, topic: 10,
+        passage: "Rina: \"...\"\nPak Amin: \"Dalam sehari, Bapak biasanya bisa menjual sekitar 80 sampai 100 porsi sate, Nak.\"",
+        question: "Pertanyaan yang paling tepat untuk melengkapi bagian rumpang tersebut adalah ...",
+        options: [
+          "Di mana Bapak membeli daging untuk membuat sate?",
+          "Mengapa Bapak memilih berjualan sate ayam?",
+          "Berapa porsi sate yang biasanya terjual dalam sehari, Pak?",
+          "Siapa yang membantu Bapak membakar sate di warung?"
+        ],
+        answer: 2,
+        explanation: "Jawaban Pak Amin menyebutkan jumlah ('80 sampai 100 porsi'), sehingga kata tanya yang tepat adalah 'Berapa'."
+      },
+      {
+        id: 39, topic: 10,
+        passage: "",
+        question: "Kata tanya 'Mengapa' dalam kegiatan wawancara digunakan untuk menanyakan ...",
+        options: [
+          "Tempat terjadinya suatu peristiwa",
+          "Waktu berlangsungnya kegiatan",
+          "Sebab atau alasan terjadinya sesuatu",
+          "Jumlah atau harga suatu barang"
+        ],
+        answer: 2,
+        explanation: "Sesuai Tabel Kata Tanya (ADIKSIMBA + Berapa), kata tanya 'Mengapa' berfungsi menanyakan sebab atau alasan."
+      },
+      {
+        id: 40, topic: 10,
+        passage: "",
+        question: "Urutan tahapan pelaksanaan wawancara yang BENAR adalah ...",
+        options: [
+          "Membuat laporan → menyusun pertanyaan → bertemu narasumber",
+          "Menentukan topik & menyusun pertanyaan → melakukan tanya jawab dengan sopan → mengucapkan terima kasih & menyusun laporan",
+          "Langsung bertanya tanpa salam → memotong jawaban narasumber → pulang tanpa pamit",
+          "Mengucapkan terima kasih → menentukan topik → memilih narasumber"
+        ],
+        answer: 1,
+        explanation: "Wawancara terdiri dari 3 tahap: persiapan (menentukan topik, memilih narasumber, menyusun pertanyaan), pelaksanaan (salam & tanya jawab sopan), dan penutup (terima kasih & menyusun laporan)."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let mode = "belajar";
+    let examFinished = false;
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+      if (tabName === "kuis") renderQuiz();
+    }
+
+    function toggleMateri(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    function toggleAllMateri(open) {
+      document.querySelectorAll(".materi-item").forEach(item => {
+        item.classList.toggle("open", open);
+      });
+    }
+
+    function applyFilter() {
+      const val = document.getElementById("topicFilter").value;
+      if (val === "all") {
+        filteredQuestions = [...QUESTIONS];
+      } else {
+        const t = parseInt(val, 10);
+        filteredQuestions = QUESTIONS.filter(q => q.topic === t);
+      }
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function changeMode() {
+      mode = document.getElementById("modeSelect").value;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function shuffleQuestions() {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      filteredQuestions.forEach(q => delete userAnswers[q.id]);
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      saveState();
+      renderQuiz();
+    }
+
+    function selectOption(optIdx) {
+      const q = filteredQuestions[currentIndex];
+      if (mode === "belajar" && userAnswers[q.id] !== undefined) return;
+      if (mode === "ujian" && examFinished) return;
+
+      userAnswers[q.id] = optIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function moveQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < filteredQuestions.length) {
+        currentIndex = next;
+        renderQuiz();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      renderQuiz();
+    }
+
+    function finishExam() {
+      examFinished = true;
+      const total = filteredQuestions.length;
+      let correct = 0;
+      const byTopic = {};
+
+      filteredQuestions.forEach(q => {
+        if (!byTopic[q.topic]) byTopic[q.topic] = { total: 0, correct: 0 };
+        byTopic[q.topic].total++;
+        if (userAnswers[q.id] === q.answer) {
+          correct++;
+          byTopic[q.topic].correct++;
+        }
+      });
+
+      const score = Math.round((correct / total) * 100);
+      document.getElementById("finalScoreText").textContent = `${score} / 100 (${correct} dari ${total} benar)`;
+
+      let msg = "";
+      if (score >= 90) msg = "🌟 Luar biasa! Kamu sudah sangat siap menghadapi ujian!";
+      else if (score >= 75) msg = "👍 Bagus sekali! Tinggal mengulang sedikit topik yang masih salah.";
+      else if (score >= 60) msg = "💪 Cukup baik! Yuk pelajari lagi pembahasan materi di Tab 1.";
+      else msg = "📖 Tetap semangat! Baca lagi ringkasan materi lalu coba latihan ulang ya.";
+      document.getElementById("finalGradeMsg").textContent = msg;
+
+      const recapGrid = document.getElementById("topicRecapGrid");
+      recapGrid.innerHTML = "";
+      Object.keys(byTopic).forEach(tKey => {
+        const item = byTopic[tKey];
+        const ok = item.correct === item.total;
+        const div = document.createElement("div");
+        div.className = "recap-item";
+        div.innerHTML = `<span>${TOPICS[tKey]}</span><strong style="color:${ok ? 'var(--success)' : 'var(--warning)'}">${item.correct}/${item.total}</strong>`;
+        recapGrid.appendChild(div);
+      });
+
+      document.getElementById("resultBanner").classList.add("show");
+      renderQuiz();
+      document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderQuiz() {
+      const total = filteredQuestions.length;
+      const q = filteredQuestions[currentIndex];
+      const chosen = userAnswers[q.id];
+      const reveal = (mode === "belajar" && chosen !== undefined) || examFinished;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      filteredQuestions.forEach(item => {
+        if (userAnswers[item.id] !== undefined) {
+          answeredCount++;
+          if (userAnswers[item.id] === item.answer) correctCount++;
+        }
+      });
+
+      document.getElementById("statPos").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("statAnswered").textContent = `${answeredCount} / ${total}`;
+      document.getElementById("statCorrect").textContent = (mode === "belajar" || examFinished) ? correctCount : "-";
+      const scoreNow = Math.round((correctCount / total) * 100);
+      document.getElementById("statScore").textContent = (mode === "belajar" || examFinished) ? scoreNow : "-";
+      document.getElementById("progressFill").style.width = `${(answeredCount / total) * 100}%`;
+
+      document.getElementById("qTopic").textContent = `Soal #${q.id} • ${TOPICS[q.topic]}`;
+      const passageWrap = document.getElementById("qPassageWrap");
+      passageWrap.innerHTML = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+      document.getElementById("qText").textContent = `${currentIndex + 1}. ${q.question}`;
+
+      const optsEl = document.getElementById("optionsList");
+      optsEl.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (reveal) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add("correct");
+          else if (idx === chosen && chosen !== q.answer) btn.classList.add("wrong");
+        } else if (idx === chosen) {
+          btn.classList.add("selected");
+        }
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optsEl.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanationBox");
+      if (reveal) {
+        const isCorrect = chosen === q.answer;
+        expBox.className = `explanation-box show ${isCorrect ? "ok" : "err"}`;
+        const statusText = chosen === undefined
+          ? `Belum dijawab • Kunci Jawaban: ${LETTERS[q.answer]}`
+          : (isCorrect ? `✅ Benar! (Jawaban: ${LETTERS[q.answer]})` : `❌ Kurang tepat. Kunci Jawaban: ${LETTERS[q.answer]}`);
+        expBox.innerHTML = `<strong>${statusText}</strong><div style="margin-top:6px;"><strong>Pembahasan:</strong> ${q.explanation}</div>`;
+      } else {
+        expBox.className = "explanation-box";
+        expBox.innerHTML = "";
+      }
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === total - 1;
+      document.getElementById("qCounterFooter").textContent = `Soal ${currentIndex + 1} dari ${total}`;
+
+      const grid = document.getElementById("numGrid");
+      grid.innerHTML = "";
+      filteredQuestions.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.className = "num-btn";
+        b.textContent = i + 1;
+        if (i === currentIndex) b.classList.add("current");
+        const ans = userAnswers[item.id];
+        if (ans !== undefined) {
+          if (mode === "belajar" || examFinished) {
+            b.classList.add(ans === item.answer ? "correct" : "wrong");
+          } else {
+            b.classList.add("answered");
+          }
+        }
+        b.onclick = () => jumpTo(i);
+        grid.appendChild(b);
+      });
+    }
+
+    function renderAllReview() {
+      const container = document.getElementById("allReviewContainer");
+      container.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+        const passageHtml = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+        const optsHtml = q.options.map((o, i) => {
+          const bold = i === q.answer ? "font-weight:700;color:var(--success);" : "";
+          return `<div style="${bold}">${LETTERS[i]}. ${o}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div class="topic-chip">${TOPICS[q.topic]}</div>
+          ${passageHtml}
+          <div style="font-weight:700;margin-bottom:8px;">${idx + 1}. ${q.question}</div>
+          <div style="padding-left:6px;font-size:0.94rem;">${optsHtml}</div>
+          <div class="review-ans">
+            <strong>Kunci Jawaban: ${LETTERS[q.answer]}</strong><br />
+            <strong>Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("bi_kls5_video_answers", JSON.stringify(userAnswers));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("bi_kls5_video_answers");
+        if (saved) userAnswers = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    loadState();
+    renderAllReview();
+    renderQuiz();
+  </script>
+</body>
+</html>
