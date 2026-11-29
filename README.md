@@ -4,7 +4,7 @@ Portal Next.js untuk mengumpulkan materi HTML interaktif persiapan olimpiade dan
 sekolah dalam satu daftar yang rapi: pilih **mata pelajaran**, lalu saring lagi lewat tab
 bulan, pencarian, dan kategori.
 
-Produksi: https://olympiade-cyan.vercel.app
+Produksi: https://rafa-olimpiade.vercel.app
 
 ## Struktur
 
