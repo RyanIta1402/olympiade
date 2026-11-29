@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persiapan Ujian Semester Ganjil — SKI Kelas 5</title>
+  <style>
+    :root {
+      --bg: #f3f7f5;
+      --surface: #ffffff;
+      --surface-soft: #f8faf9;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-soft: #ecfdf5;
+      --accent: #0d9488;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #047857 0%, #0d9488 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(4, 120, 87, 0.22);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    /* Materi Accordion */
+    .materi-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .materi-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      width: 100%;
+      background: var(--surface);
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .materi-header:hover { background: var(--primary-soft); }
+    .materi-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+    .materi-title-wrap {
+      display: flex;
+      align-items: center;
+    }
+    .materi-chevron {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .materi-item.open .materi-chevron { transform: rotate(180deg); }
+    .materi-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .materi-item.open .materi-body { display: block; }
+    .materi-body h4 {
+      margin: 14px 0 6px;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+    .materi-body ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    .materi-body li { margin-bottom: 4px; }
+
+    .tip-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .flashcard {
+      background: linear-gradient(135deg, #ecfdf5, #ccfbf1);
+      border: 2px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flashcard:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.14);
+    }
+    .flashcard.flipped {
+      background: linear-gradient(135deg, #fef3c7, #fffbeb);
+      border-color: #fcd34d;
+    }
+    .flashcard .fc-front {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+    .flashcard .fc-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .flashcard .fc-back {
+      display: none;
+      font-size: 0.9rem;
+      color: #78350f;
+      font-weight: 600;
+    }
+    .flashcard.flipped .fc-front,
+    .flashcard.flipped .fc-hint { display: none; }
+    .flashcard.flipped .fc-back { display: block; }
+
+    /* Timeline visual */
+    .timeline-box {
+      background: #fffdf7;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.94rem;
+    }
+    .timeline-part {
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+    }
+    .timeline-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Quiz Controls */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .stat-pill .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stat-pill .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+
+    .topic-chip {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .q-passage {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+      font-size: 0.96rem;
+      white-space: pre-line;
+    }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.94rem;
+    }
+    .explanation-box.show { display: block; }
+    .explanation-box.ok {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+    .explanation-box.err {
+      background: var(--danger-bg);
+      border: 1.5px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .q-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Number Navigator */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .num-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 7px 0;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s;
+    }
+    .num-btn:hover { border-color: var(--primary); }
+    .num-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.25);
+    }
+    .num-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .num-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .num-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Result Summary */
+    .result-banner {
+      background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+      border: 2px solid #6ee7b7;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .result-banner.show { display: block; }
+    .score-big {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+    .topic-recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .recap-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+
+    /* All Questions Review Tab */
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .review-ans {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--success-bg);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #14532d;
+    }
+
+    @media print {
+      .tabs, .quiz-controls, .no-print { display: none !important; }
+      body { background: #fff; }
+      .section { display: block !important; }
+      #tab-kuis { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">Persiapan Ujian Semester Ganjil • MI/SD Kelas 5</div>
+    <h1>SKI: Pembahasan Materi & 40 Soal Interaktif</h1>
+    <p>Sejarah Kebudayaan Islam — Dakwah Nabi di Madinah hingga Akhir Hayat Rasulullah Saw.</p>
+  </header>
+
+  <main class="container">
+    <nav class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('materi', this)">📚 Pembahasan Materi (10 Kisi-Kisi)</button>
+      <button class="tab-btn" onclick="switchTab('kuis', this)">✏️ Latihan 40 Soal Interaktif</button>
+      <button class="tab-btn" onclick="switchTab('pembahasan', this)">📋 Semua Soal & Pembahasan</button>
+    </nav>
+
+    <!-- TAB 1: MATERI -->
+    <section id="tab-materi" class="section active">
+      <div class="materi-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">Ringkasan Materi 10 Topik SKI Kelas 5</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Klik setiap topik untuk membuka penjelasan, tabel ringkas, dan kartu hafalan.</p>
+        </div>
+        <div class="control-group">
+          <button class="btn btn-outline" onclick="toggleAllMateri(true)">Buka Semua</button>
+          <button class="btn btn-outline" onclick="toggleAllMateri(false)">Tutup Semua</button>
+        </div>
+      </div>
+
+      <!-- Materi 1 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">1</span>Strategi Dakwah Nabi Muhammad Saw. di Madinah</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Setibanya di Madinah (Yatsrib) setelah hijrah dari Makkah, Nabi Muhammad Saw. menerapkan <strong>4 strategi utama</strong> untuk membangun masyarakat Islam yang kokoh:</p>
+          <ul>
+            <li><strong>Membangun Masjid Nabawi:</strong> Tidak hanya sebagai tempat salat, tetapi juga pusat pendidikan, dakwah, musyawarah, dan pemerintahan.</li>
+            <li><strong>Mempersaudarakan Kaum Muhajirin dan Anshar:</strong> Membangun solidaritas (<em>ukhuwah Islamiyah</em>). Contohnya, <strong>Abdurrahman bin Auf</strong> (Muhajirin) dipersaudarakan dengan <strong>Sa'ad bin Rabi'</strong> (Anshar).</li>
+            <li><strong>Membina Perekonomian &amp; Membangun Pasar Islam:</strong> Pasar yang bersih dari riba, penipuan, dan kecurangan timbangan.</li>
+            <li><strong>Menyusun Perjanjian Damai (Piagam Madinah):</strong> Menjamin kerukunan dan keamanan seluruh penduduk Madinah.</li>
+          </ul>
+          <div class="tip-box">
+            <strong>Cara Cepat Hafal:</strong> 4 Pilar Strategi Nabi di Madinah = <strong>Masjid, Persaudaraan, Piagam, dan Pasar</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 2 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">2</span>Piagam Madinah (<em>Shahifah Madinah</em>)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Piagam Madinah</strong> adalah perjanjian atau konstitusi tertulis pertama di dunia yang dibuat Nabi Muhammad Saw. untuk mengatur kehidupan bersama antara kaum Muslimin dan non-Muslim (Yahudi) di Madinah.</p>
+          <h4>Isi Pokok Piagam Madinah:</h4>
+          <ul>
+            <li>Seluruh penduduk Madinah (Muslim dan Yahudi) adalah satu kesatuan masyarakat yang wajib hidup rukun.</li>
+            <li>Setiap golongan bebas menjalankan agama dan keyakinannya masing-masing (<strong>toleransi beragama</strong>).</li>
+            <li>Semua penduduk wajib bekerja sama mempertahankan Kota Madinah dari serangan musuh.</li>
+            <li>Jika terjadi perselisihan, penyelesaiannya dikembalikan kepada <strong>Allah Swt. dan Nabi Muhammad Saw.</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 3 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">3</span>Respons Suku Aus dan Khazraj terhadap Dakwah Nabi</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Sebelum Islam datang, <strong>Suku Aus dan Suku Khazraj</strong> adalah dua suku Arab besar di Madinah yang selalu bermusuhan dan berperang (puncaknya <strong>Perang Bu'ats</strong>).</p>
+          <ul>
+            <li><strong>Respons terhadap Dakwah:</strong> Menerima dakwah Nabi Muhammad Saw. dengan sangat terbuka, penuh keimanan, dan antusias.</li>
+            <li><strong>Hasil Persatuan:</strong> Permusuhan panjang berakhir. Keduanya bersatu dalam ikatan Islam dan mendapat gelar mulia <strong>Kaum Anshar</strong> (para penolong).</li>
+          </ul>
+          <div class="tip-box">
+            <strong>Teladan:</strong> Rela melupakan permusuhan masa lalu demi persatuan, perdamaian, dan tolong-menolong dalam kebaikan.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 4 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">4</span>Respons Kaum Yahudi terhadap Dakwah Nabi</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Di Madinah terdapat tiga suku Yahudi besar, yaitu <strong>Bani Qainuqa</strong>, <strong>Bani Nadhir</strong>, dan <strong>Bani Quraizhah</strong>.</p>
+          <ul>
+            <li>Sebagian kecil menerima Islam dengan tulus, salah satunya ulama Yahudi bernama <strong>Abdullah bin Salam</strong>.</li>
+            <li>Sebagian besar <strong>menolak dan memusuhi</strong> dakwah Nabi Muhammad Saw. karena rasa <strong>iri dan dengki</strong> sebab nabi terakhir berasal dari bangsa Arab, bukan Bani Israil.</li>
+            <li>Mereka menghasut, mengadu domba Suku Aus dan Khazraj, bersekongkol dengan kaum Quraisy, dan <strong>mengkhianati Piagam Madinah</strong> sehingga akhirnya ditindak tegas dan diusir dari Madinah.</li>
+          </ul>
+          <div class="warn-box">
+            <strong>Hikmah:</strong> Jauhi sifat iri, dengki, sombong, dan suka berkhianat. Teladani kesabaran sekaligus ketegasan Nabi Muhammad Saw. dalam menegakkan perjanjian.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 5 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">5</span>Keberhasilan Dakwah Nabi Muhammad Saw. di Madinah</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Dakwah Nabi Muhammad Saw. di Madinah berlangsung sekitar <strong>10 tahun</strong> (dari total 23 tahun masa kenabian: 13 tahun di Makkah + 10 tahun di Madinah) dan menghasilkan keberhasilan besar:</p>
+          <table>
+            <thead>
+              <tr><th>Bidang</th><th>Bentuk Keberhasilan di Madinah</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Sosial</strong></td><td>Mempersatukan Suku Aus &amp; Khazraj serta mempersaudarakan Muhajirin &amp; Anshar.</td></tr>
+              <tr><td><strong>Keagamaan</strong></td><td>Masjid Nabawi makmur dan toleransi beragama terjamin melalui Piagam Madinah.</td></tr>
+              <tr><td><strong>Ekonomi</strong></td><td>Terbentuknya pasar Islam yang jujur, adil, dan bebas dari praktik riba.</td></tr>
+              <tr><td><strong>Pemerintahan</strong></td><td>Madinah menjadi pusat peradaban Islam hingga berhasil mewujudkan <strong>Fathu Makkah</strong> (8 H) secara damai.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Materi 6 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">6</span>Faktor &amp; Hikmah Keberhasilan Dakwah di Madinah</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <h4>4 Faktor Utama Keberhasilan Dakwah Nabi:</h4>
+          <ul>
+            <li><strong>Kepribadian Mulia Nabi Muhammad Saw.:</strong> Memiliki sifat <em>siddiq</em> (jujur), <em>amanah</em> (dapat dipercaya), <em>tabligh</em> (menyampaikan), <em>fathanah</em> (cerdas), sabar, lemah lembut, dan adil (<em>uswatun hasanah</em>).</li>
+            <li><strong>Strategi Dakwah yang Bijaksana:</strong> Mengutamakan kedamaian, hikmah, dan musyawarah.</li>
+            <li><strong>Dukungan Kaum Anshar &amp; Kekompakan Muhajirin:</strong> Saling membantu membela Islam.</li>
+            <li><strong>Pertolongan Allah Swt.</strong> kepada Rasul-Nya dan kaum Muslimin.</li>
+          </ul>
+          <div class="tip-box">
+            <strong>Penerapan di Sekolah:</strong> Menjaga kerukunan, menasihati teman dengan sopan, tidak memilih-milih teman, dan menepati tata tertib bersama.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 7 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">7</span>Peristiwa Haji Wada' (Haji Perpisahan)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Haji Wada'</strong> berarti <strong>Haji Perpisahan</strong>, karena merupakan haji pertama sekaligus terakhir yang dilaksanakan Rasulullah Saw. sebelum wafat.</p>
+          <ul>
+            <li><strong>Berangkat dari Madinah:</strong> 25 Zulkaidah 10 Hijriah bersama sekitar <strong>100.000 kaum Muslimin</strong>.</li>
+            <li><strong>Wukuf &amp; Khutbah Wada':</strong> 9 Zulhijah 10 Hijriah di <strong>Padang Arafah</strong>.</li>
+          </ul>
+          <h4>Isi Pokok Khutbah Wada':</h4>
+          <ul>
+            <li>Larangan menumpahkan darah dan merampas harta sesama Muslim.</li>
+            <li>Penghapusan praktik <strong>riba</strong> dan tradisi balas dendam jahiliah.</li>
+            <li>Perintah memperlakukan <strong>kaum wanita/istri dengan baik</strong>.</li>
+            <li>Persamaan derajat manusia — yang membedakan hanyalah <strong>ketakwaannya</strong>.</li>
+            <li>Berpegang teguh pada dua pusaka: <strong>Al-Qur'an dan Sunnah (Hadis)</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 8 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">8</span>Turunnya Wahyu Terakhir (Q.S. Al-Ma'idah Ayat 3)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Saat wukuf di Padang Arafah pada peristiwa Haji Wada' (9 Zulhijah 10 H), Allah Swt. menurunkan <strong>Q.S. Al-Ma'idah ayat 3</strong>:</p>
+          <div class="tip-box">
+            <em>"Pada hari ini telah Aku sempurnakan agamamu untukmu, dan telah Aku cukupkan nikmat-Ku bagimu, dan telah Aku ridai Islam sebagai agamamu."</em> (Q.S. Al-Ma'idah: 3)
+          </div>
+          <ul>
+            <li>Para sahabat sangat gembira karena agama Islam telah sempurna.</li>
+            <li>Namun, <strong>Abu Bakar Ash-Shiddiq r.a. menangis</strong> karena beliau memahami bahwa sempurnanya tugas kenabian merupakan tanda semakin dekatnya waktu wafat Rasulullah Saw.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 9 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">9</span>Kronologi Sakit &amp; Wafatnya Rasulullah Saw.</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Perhatikan urutan peristiwa menjelang wafatnya Rasulullah Saw. berikut agar mudah diingat saat ujian:</p>
+          <div class="timeline-box">
+            <div class="timeline-part"><span>Berangkat dari Madinah untuk Haji Wada' bersama ±100.000 jamaah</span><span class="timeline-tag">25 Zulkaidah 10 H</span></div>
+            <div class="timeline-part"><span>Wukuf di Padang Arafah, Khutbah Wada' &amp; turun Q.S. Al-Ma'idah: 3</span><span class="timeline-tag">9 Zulhijah 10 H</span></div>
+            <div class="timeline-part"><span>Rasulullah Saw. mulai sakit demam tinggi, dirawat di rumah Aisyah r.a.</span><span class="timeline-tag">Akhir Safar 11 H</span></div>
+            <div class="timeline-part"><span>Menunjuk <strong>Abu Bakar Ash-Shiddiq r.a.</strong> menggantikan menjadi imam salat</span><span class="timeline-tag">Saat Sakit</span></div>
+            <div class="timeline-part"><span>Pesan terakhir: <em>"Jagalah salat dan berbuat baiklah kepada orang lemah"</em></span><span class="timeline-tag">Menjelang Wafat</span></div>
+            <div class="timeline-part"><span>Rasulullah Saw. wafat pada <strong>usia 63 tahun</strong> di pangkuan Aisyah r.a.</span><span class="timeline-tag">Senin, 12 Rabiulawal 11 H</span></div>
+            <div class="timeline-part"><span>Dimakamkan di <strong>kamar Aisyah r.a.</strong> (kawasan Masjid Nabawi, Madinah)</span><span class="timeline-tag">Pemakaman</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 10 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">10</span>Keteladanan &amp; Kartu Hafalan Penting — Klik untuk Melihat Jawaban!</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Saat Rasulullah Saw. wafat, <strong>Umar bin Khattab r.a.</strong> sempat sangat terpukul dan tidak percaya. <strong>Abu Bakar Ash-Shiddiq r.a.</strong> menenangkan kaum Muslimin dengan membacakan <strong>Q.S. Ali Imran ayat 144</strong>: <em>"Barang siapa menyembah Muhammad, sesungguhnya Muhammad telah wafat. Barang siapa menyembah Allah, sesungguhnya Allah Maha Hidup dan tidak pernah mati."</em></p>
+          <p style="margin-top:10px;"><strong>Klik setiap kartu di bawah ini</strong> untuk berlatih menghafal fakta penting SKI Semester Ganjil:</p>
+          <div class="flashcard-grid">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Piagam Madinah</div>
+              <div class="fc-hint">Klik untuk lihat penjelasan</div>
+              <div class="fc-back">Konstitusi tertulis pertama untuk kerukunan Muslim &amp; non-Muslim di Madinah</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">3 Suku Yahudi Madinah</div>
+              <div class="fc-hint">Klik untuk lihat penjelasan</div>
+              <div class="fc-back">Bani Qainuqa, Bani Nadhir, dan Bani Quraizhah</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Haji Wada'</div>
+              <div class="fc-hint">Klik untuk lihat penjelasan</div>
+              <div class="fc-back">Haji Perpisahan — berangkat 25 Zulkaidah 10 H, wukuf 9 Zulhijah 10 H di Arafah</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Q.S. Al-Ma'idah: 3</div>
+              <div class="fc-hint">Klik untuk lihat penjelasan</div>
+              <div class="fc-back">Wahyu saat Haji Wada' tentang kesempurnaan agama Islam</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Wafat Rasulullah Saw.</div>
+              <div class="fc-hint">Klik untuk lihat penjelasan</div>
+              <div class="fc-back">Senin, 12 Rabiulawal 11 H, usia 63 tahun, dimakamkan di kamar Aisyah r.a.</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Q.S. Ali Imran: 144</div>
+              <div class="fc-hint">Klik untuk lihat penjelasan</div>
+              <div class="fc-back">Ayat yang dibacakan Abu Bakar r.a. untuk menenangkan umat saat Nabi wafat</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KUIS INTERAKTIF -->
+    <section id="tab-kuis" class="section">
+      <div class="card">
+        <div class="quiz-controls">
+          <div class="control-group">
+            <label for="topicFilter" style="font-weight:700;font-size:0.9rem;">Topik:</label>
+            <select id="topicFilter" onchange="applyFilter()">
+              <option value="all">Semua Topik (40 Soal)</option>
+              <option value="1">1. Strategi Dakwah di Madinah (4 Soal)</option>
+              <option value="2">2. Piagam Madinah (4 Soal)</option>
+              <option value="3">3. Respons Suku Aus &amp; Khazraj (4 Soal)</option>
+              <option value="4">4. Respons Kaum Yahudi (4 Soal)</option>
+              <option value="5">5. Keberhasilan Dakwah di Madinah (4 Soal)</option>
+              <option value="6">6. Faktor &amp; Hikmah Keberhasilan (4 Soal)</option>
+              <option value="7">7. Peristiwa Haji Wada' (4 Soal)</option>
+              <option value="8">8. Wahyu Terakhir Q.S. Al-Ma'idah: 3 (4 Soal)</option>
+              <option value="9">9. Sakit &amp; Wafatnya Rasulullah Saw. (4 Soal)</option>
+              <option value="10">10. Keteladanan &amp; Hikmah Akhir Hayat (4 Soal)</option>
+            </select>
+
+            <label for="modeSelect" style="font-weight:700;font-size:0.9rem;">Mode:</label>
+            <select id="modeSelect" onchange="changeMode()">
+              <option value="belajar">Mode Belajar (Langsung Cek)</option>
+              <option value="ujian">Mode Ujian (Nilai di Akhir)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <button class="btn btn-outline" onclick="shuffleQuestions()">🔀 Acak Soal</button>
+            <button class="btn btn-outline" onclick="resetQuiz()">🔄 Reset</button>
+            <button class="btn btn-success" id="finishBtn" onclick="finishExam()">✅ Selesai &amp; Lihat Nilai</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill"><div class="label">Soal</div><div class="val" id="statPos">1 / 40</div></div>
+        <div class="stat-pill"><div class="label">Terjawab</div><div class="val" id="statAnswered">0 / 40</div></div>
+        <div class="stat-pill"><div class="label">Benar</div><div class="val" id="statCorrect" style="color:var(--success)">0</div></div>
+        <div class="stat-pill"><div class="label">Nilai Sementara</div><div class="val" id="statScore">0</div></div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="result-banner" id="resultBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-weight:700;color:var(--primary-dark);">Hasil Latihan Ujian SKI Kamu</div>
+            <div class="score-big" id="finalScoreText">0 / 100</div>
+            <div id="finalGradeMsg" style="font-weight:600;margin-top:4px;"></div>
+          </div>
+          <button class="btn btn-primary" onclick="resetQuiz()">Coba Latihan Lagi</button>
+        </div>
+        <div class="topic-recap-grid" id="topicRecapGrid"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card" id="questionCard">
+          <div class="topic-chip" id="qTopic"></div>
+          <div id="qPassageWrap"></div>
+          <p class="q-text" id="qText"></p>
+          <div class="options-list" id="optionsList"></div>
+          <div class="explanation-box" id="explanationBox"></div>
+          <div class="q-nav-footer">
+            <button class="btn btn-outline" id="prevBtn" onclick="moveQuestion(-1)">← Sebelumnya</button>
+            <span id="qCounterFooter" style="font-weight:700;color:var(--muted);font-size:0.9rem;"></span>
+            <button class="btn btn-primary" id="nextBtn" onclick="moveQuestion(1)">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div style="font-weight:800;font-size:0.98rem;">Navigasi Nomor Soal</div>
+          <div class="num-grid" id="numGrid"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1;"></i> Belum</span>
+            <span><i class="dot" style="background:var(--primary-soft);border:1px solid var(--primary);"></i> Dijawab</span>
+            <span><i class="dot" style="background:var(--success-bg);border:1px solid var(--success);"></i> Benar</span>
+            <span><i class="dot" style="background:var(--danger-bg);border:1px solid var(--danger);"></i> Salah</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: SEMUA SOAL & PEMBAHASAN -->
+    <section id="tab-pembahasan" class="section">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;">Daftar Lengkap 40 Soal &amp; Pembahasan SKI Kelas 5</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Cocok untuk dibaca ulang bersama orang tua atau dicetak sebagai bahan belajar.</p>
+        </div>
+        <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      </div>
+      <div id="allReviewContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = {
+      1: "1. Strategi Dakwah di Madinah",
+      2: "2. Piagam Madinah",
+      3: "3. Respons Suku Aus & Khazraj",
+      4: "4. Respons Kaum Yahudi",
+      5: "5. Keberhasilan Dakwah di Madinah",
+      6: "6. Faktor & Hikmah Keberhasilan",
+      7: "7. Peristiwa Haji Wada'",
+      8: "8. Wahyu Terakhir (Q.S. Al-Ma'idah: 3)",
+      9: "9. Sakit & Wafatnya Rasulullah Saw.",
+      10: "10. Keteladanan & Hikmah Akhir Hayat"
+    };
+
+    const QUESTIONS = [
+      // Topik 1: Strategi Dakwah di Madinah (1-4)
+      {
+        id: 1, topic: 1,
+        passage: "",
+        question: "Langkah pertama yang dilakukan Nabi Muhammad Saw. setibanya di Madinah untuk membangun pusat ibadah, pendidikan, dan musyawarah umat Islam adalah ...",
+        options: [
+          "Membangun benteng pertahanan",
+          "Membangun Masjid Nabawi",
+          "Membangun istana megah",
+          "Membentuk pasukan berkuda"
+        ],
+        answer: 1,
+        explanation: "Setibanya di Madinah, Nabi Muhammad Saw. segera membangun Masjid Nabawi sebagai pusat ibadah, pendidikan, dakwah, musyawarah, dan pemerintahan."
+      },
+      {
+        id: 2, topic: 1,
+        passage: "",
+        question: "Kaum Muslimin yang berhijrah dari Makkah ke Madinah disebut kaum ..., sedangkan penduduk asli Madinah yang menolong mereka disebut kaum ...",
+        options: [
+          "Anshar; Muhajirin",
+          "Quraisy; Anshar",
+          "Muhajirin; Anshar",
+          "Muhajirin; Quraisy"
+        ],
+        answer: 2,
+        explanation: "Kaum Muhajirin adalah orang-orang yang berhijrah dari Makkah ke Madinah, sedangkan kaum Anshar adalah penduduk asli Madinah (Suku Aus dan Khazraj) yang menolong mereka."
+      },
+      {
+        id: 3, topic: 1,
+        passage: "",
+        question: "Salah satu strategi Nabi Muhammad Saw. dalam membina perekonomian masyarakat Madinah agar terbebas dari riba dan kecurangan adalah ...",
+        options: [
+          "Menutup seluruh kegiatan perdagangan di Madinah",
+          "Membangun pasar Islam yang jujur dan adil",
+          "Mewajibkan seluruh penduduk menjadi petani",
+          "Meminjam modal dengan bunga tinggi kepada kaum Quraisy"
+        ],
+        answer: 1,
+        explanation: "Nabi Muhammad Saw. membangun pasar Islam di Madinah yang bebas dari riba, penipuan, dan kecurangan timbangan agar ekonomi kaum Muslimin mandiri dan berkah."
+      },
+      {
+        id: 4, topic: 1,
+        passage: "",
+        question: "Sahabat dari kaum Muhajirin yang dipersaudarakan Nabi Muhammad Saw. dengan Sa'ad bin Rabi' dari kaum Anshar adalah ...",
+        options: [
+          "Abdurrahman bin Auf",
+          "Khalid bin Walid",
+          "Bilal bin Rabah",
+          "Zaid bin Haritsah"
+        ],
+        answer: 0,
+        explanation: "Abdurrahman bin Auf (Muhajirin) dipersaudarakan dengan Sa'ad bin Rabi' (Anshar). Abdurrahman bin Auf memilih berdagang sendiri di pasar secara mandiri dengan penuh kehormatan."
+      },
+
+      // Topik 2: Piagam Madinah (5-8)
+      {
+        id: 5, topic: 2,
+        passage: "",
+        question: "Kesepakatan atau perjanjian tertulis yang dibuat Nabi Muhammad Saw. untuk mengatur kerukunan antara kaum Muslimin dan non-Muslim di Madinah disebut ...",
+        options: [
+          "Perjanjian Hudaibiyah",
+          "Baiat Aqabah",
+          "Piagam Madinah",
+          "Khutbah Wada'"
+        ],
+        answer: 2,
+        explanation: "Piagam Madinah (Shahifah Madinah) adalah konstitusi/perjanjian tertulis pertama yang mengatur hak, kewajiban, dan kerukunan seluruh penduduk Madinah."
+      },
+      {
+        id: 6, topic: 2,
+        passage: "",
+        question: "Berikut ini yang merupakan salah satu isi pokok dari Piagam Madinah adalah ...",
+        options: [
+          "Semua penduduk Madinah wajib memeluk agama yang sama secara paksa",
+          "Kebebasan menjalankan agama masing-masing dan saling menghormati",
+          "Kaum Yahudi tidak diperbolehkan tinggal di Madinah",
+          "Setiap suku boleh berperang sendiri tanpa izin pemimpin"
+        ],
+        answer: 1,
+        explanation: "Piagam Madinah menjamin kebebasan beragama (toleransi), persamaan hak, serta kewajiban bersama menjaga keamanan Kota Madinah."
+      },
+      {
+        id: 7, topic: 2,
+        passage: "",
+        question: "Menurut isi Piagam Madinah, apabila terjadi perselisihan di antara penduduk Madinah, maka penyelesaiannya dikembalikan kepada ...",
+        options: [
+          "Pemimpin kaum Quraisy di Makkah",
+          "Kepala suku masing-masing secara sepihak",
+          "Allah Swt. dan Nabi Muhammad Saw.",
+          "Penguasa negeri Romawi"
+        ],
+        answer: 2,
+        explanation: "Dalam Piagam Madinah disepakati bahwa Nabi Muhammad Saw. adalah pemimpin tertinggi di Madinah, sehingga segala perselisihan dikembalikan kepada keputusan Allah Swt. dan Rasul-Nya."
+      },
+      {
+        id: 8, topic: 2,
+        passage: "",
+        question: "Tujuan utama Nabi Muhammad Saw. menyusun Piagam Madinah adalah ...",
+        options: [
+          "Menciptakan perdamaian, persatuan, dan keamanan bersama di Madinah",
+          "Mengusir seluruh penduduk asli Madinah",
+          "Menguasai seluruh harta benda kaum Yahudi",
+          "Memulai peperangan dengan negara tetangga"
+        ],
+        answer: 0,
+        explanation: "Piagam Madinah disusun agar seluruh golongan masyarakat Madinah yang beragam dapat hidup rukun, aman, adil, dan bersatu mempertahankan kota dari serangan musuh."
+      },
+
+      // Topik 3: Respons Suku Aus & Khazraj (9-12)
+      {
+        id: 9, topic: 3,
+        passage: "",
+        question: "Dua suku Arab besar di Madinah yang sebelum kedatangan Islam selalu bermusuhan dan berperang adalah ...",
+        options: [
+          "Bani Hasyim dan Bani Umayyah",
+          "Suku Aus dan Suku Khazraj",
+          "Bani Nadhir dan Bani Quraizhah",
+          "Suku Quraisy dan Suku Tsaqif"
+        ],
+        answer: 1,
+        explanation: "Sebelum Islam datang ke Madinah, Suku Aus dan Suku Khazraj terlibat permusuhan dan perang saudara berkepanjangan (seperti Perang Bu'ats)."
+      },
+      {
+        id: 10, topic: 3,
+        passage: "",
+        question: "Bagaimanakah respons Suku Aus dan Khazraj terhadap dakwah Nabi Muhammad Saw. di Madinah?",
+        options: [
+          "Menolak keras dan mengusir Nabi Muhammad Saw.",
+          "Bersikap acuh tak acuh dan tidak peduli",
+          "Menerima dengan terbuka, beriman, dan menjadi penolong dakwah Nabi",
+          "Meminta bayaran harta sebelum menerima Islam"
+        ],
+        answer: 2,
+        explanation: "Suku Aus dan Khazraj menyambut dakwah Nabi Muhammad Saw. dengan sangat baik, memeluk Islam, dan bersatu menjadi kaum Anshar (penolong)."
+      },
+      {
+        id: 11, topic: 3,
+        passage: "",
+        question: "Perang saudara besar antara Suku Aus dan Suku Khazraj sebelum kedatangan Islam di Madinah dikenal dengan nama ...",
+        options: [
+          "Perang Badar",
+          "Perang Uhud",
+          "Perang Bu'ats",
+          "Perang Khandaq"
+        ],
+        answer: 2,
+        explanation: "Perang Bu'ats adalah perang besar antara Suku Aus dan Suku Khazraj yang terjadi sebelum hijrahnya Nabi Muhammad Saw. ke Madinah."
+      },
+      {
+        id: 12, topic: 3,
+        passage: "",
+        question: "Hikmah yang dapat kita teladani dari sikap Suku Aus dan Khazraj setelah menerima Islam adalah ...",
+        options: [
+          "Suka menyimpan dendam kepada teman yang pernah bersalah",
+          "Mau berdamai, bersatu, dan saling menolong dalam kebaikan",
+          "Hanya mau berteman dengan orang dari suku yang sama",
+          "Mudah terhasut oleh adu domba orang lain"
+        ],
+        answer: 1,
+        explanation: "Suku Aus dan Khazraj rela melupakan permusuhan masa lalu demi persaudaraan Islam (ukhuwah Islamiyah) dan saling menolong dalam kebaikan."
+      },
+
+      // Topik 4: Respons Kaum Yahudi (13-16)
+      {
+        id: 13, topic: 4,
+        passage: "",
+        question: "Berikut ini yang merupakan tiga suku Yahudi besar yang tinggal di Madinah pada masa Nabi Muhammad Saw. adalah ...",
+        options: [
+          "Bani Qainuqa, Bani Nadhir, dan Bani Quraizhah",
+          "Suku Aus, Suku Khazraj, dan Bani Hasyim",
+          "Bani Umayyah, Bani Abbasiyah, dan Bani Quraizhah",
+          "Bani Qainuqa, Suku Quraisy, dan Suku Aus"
+        ],
+        answer: 0,
+        explanation: "Tiga suku Yahudi besar di Madinah saat itu adalah Bani Qainuqa, Bani Nadhir, dan Bani Quraizhah."
+      },
+      {
+        id: 14, topic: 4,
+        passage: "",
+        question: "Alasan utama sebagian besar kaum Yahudi di Madinah menolak dakwah Nabi Muhammad Saw. meskipun mereka tahu tanda-tanda kenabian beliau adalah ...",
+        options: [
+          "Karena Nabi Muhammad Saw. tidak mau berdagang dengan mereka",
+          "Karena sifat iri dan dengki sebab nabi terakhir berasal dari bangsa Arab, bukan Bani Israil",
+          "Karena kaum Yahudi tidak pernah mendengar tentang adanya nabi terakhir",
+          "Karena Nabi Muhammad Saw. melarang mereka tinggal di Madinah sejak awal"
+        ],
+        answer: 1,
+        explanation: "Sebenarnya para pendeta Yahudi mengenali sifat-sifat Nabi Muhammad Saw. dalam kitab mereka, tetapi mereka menolak karena iri dan dengki sebab beliau bukan dari keturunan Bani Israil."
+      },
+      {
+        id: 15, topic: 4,
+        passage: "",
+        question: "Seorang pendeta/ulama Yahudi di Madinah yang jujur mengakui kebenaran dakwah Nabi Muhammad Saw. dan akhirnya memeluk Islam adalah ...",
+        options: [
+          "Abu Lahab",
+          "Abdullah bin Ubay",
+          "Abdullah bin Salam",
+          "Musailamah al-Kadzab"
+        ],
+        answer: 2,
+        explanation: "Abdullah bin Salam adalah seorang ulama Yahudi Madinah yang berhati jujur; setelah bertemu dan berdialog dengan Nabi Muhammad Saw., ia langsung memeluk Islam."
+      },
+      {
+        id: 16, topic: 4,
+        passage: "",
+        question: "Penyebab utama kaum Yahudi (seperti Bani Qainuqa, Bani Nadhir, dan Bani Quraizhah) akhirnya diusir dari Kota Madinah adalah ...",
+        options: [
+          "Karena mereka tidak membayar pajak pasar",
+          "Karena mereka mengkhianati perjanjian Piagam Madinah dan bersekongkol dengan musuh",
+          "Karena mereka menolak berbicara bahasa Arab",
+          "Karena rumah mereka terlalu dekat dengan Masjid Nabawi"
+        ],
+        answer: 1,
+        explanation: "Nabi Muhammad Saw. pada awalnya hidup berdampingan secara damai dengan kaum Yahudi sesuai Piagam Madinah. Namun, mereka berulang kali melanggar janji, menghasut, dan mengkhianati kaum Muslimin sehingga ditindak tegas."
+      },
+
+      // Topik 5: Keberhasilan Dakwah di Madinah (17-20)
+      {
+        id: 17, topic: 5,
+        passage: "",
+        question: "Lama waktu dakwah Nabi Muhammad Saw. di Kota Madinah hingga wafatnya adalah sekitar ...",
+        options: ["5 tahun", "10 tahun", "13 tahun", "23 tahun"],
+        answer: 1,
+        explanation: "Total masa kenabian Rasulullah Saw. adalah 23 tahun: 13 tahun berdakwah di Makkah dan 10 tahun berdakwah di Madinah."
+      },
+      {
+        id: 18, topic: 5,
+        passage: "",
+        question: "Salah satu bukti nyata keberhasilan dakwah Nabi Muhammad Saw. dalam bidang sosial kemasyarakatan di Madinah adalah ...",
+        options: [
+          "Terpecah-belahnya masyarakat berdasarkan kekayaan",
+          "Bersatunya Suku Aus dan Khazraj serta persaudaraan kaum Muhajirin dan Anshar",
+          "Dilarangnya kaum perempuan untuk belajar ilmu agama",
+          "Semakin maraknya praktik riba di pasar Madinah"
+        ],
+        answer: 1,
+        explanation: "Keberhasilan besar dakwah Nabi di Madinah adalah mempersatukan Suku Aus dan Khazraj yang lama bermusuhan serta mempersaudarakan kaum Muhajirin dan Anshar."
+      },
+      {
+        id: 19, topic: 5,
+        passage: "",
+        question: "Peristiwa pembebasan Kota Makkah secara damai yang menjadi salah satu puncak keberhasilan dakwah Islam pada tahun 8 Hijriah disebut ...",
+        options: [
+          "Hijrah ke Habasyah",
+          "Perang Badar",
+          "Fathu Makkah",
+          "Isra' Mi'raj"
+        ],
+        answer: 2,
+        explanation: "Fathu Makkah (Pembebasan Kota Makkah) terjadi pada bulan Ramadan tahun 8 Hijriah dan berlangsung damai tanpa pertumpahan darah, sehingga banyak penduduk Makkah berbondong-bondong masuk Islam."
+      },
+      {
+        id: 20, topic: 5,
+        passage: "",
+        question: "Keberhasilan dakwah Nabi Muhammad Saw. di Madinah menjadikan kota tersebut sebagai ...",
+        options: [
+          "Pusat peradaban, ilmu pengetahuan, dan pemerintahan Islam pertama",
+          "Kota yang tertutup bagi pendatang dari luar Arab",
+          "Tempat peperangan terus-menerus antar kabilah",
+          "Wilayah kekuasaan kaum kafir Quraisy"
+        ],
+        answer: 0,
+        explanation: "Madinah berkembang pesat menjadi pusat peradaban, pemerintahan, pendidikan, dan dakwah Islam yang damai dan adil."
+      },
+
+      // Topik 6: Faktor & Hikmah Keberhasilan Dakwah (21-24)
+      {
+        id: 21, topic: 6,
+        passage: "",
+        question: "Berikut ini yang merupakan faktor utama keberhasilan dakwah Nabi Muhammad Saw. di Madinah adalah ...",
+        options: [
+          "Menggunakan paksaan dan kekerasan dalam berdakwah",
+          "Kepribadian mulia Nabi, strategi yang bijaksana, dukungan umat, dan pertolongan Allah Swt.",
+          "Kekayaan harta benda kaum Muhajirin yang sangat melimpah",
+          "Bantuan militer dari kerajaan Romawi dan Persia"
+        ],
+        answer: 1,
+        explanation: "Dakwah Nabi berhasil karena akhlak mulia beliau (uswatun hasanah), strategi dakwah yang bijaksana, dukungan kuat kaum Anshar dan Muhajirin, serta pertolongan Allah Swt."
+      },
+      {
+        id: 22, topic: 6,
+        passage: "",
+        question: "Nabi Muhammad Saw. selalu berkata jujur, menepati janji, dan dapat dipercaya oleh siapa pun. Sifat mulia Nabi yang berarti 'dapat dipercaya' adalah ...",
+        options: ["Siddiq", "Amanah", "Tabligh", "Fathanah"],
+        answer: 1,
+        explanation: "Siddiq = jujur, Amanah = dapat dipercaya, Tabligh = menyampaikan wahyu, dan Fathanah = cerdas."
+      },
+      {
+        id: 23, topic: 6,
+        passage: "",
+        question: "Cara berdakwah Nabi Muhammad Saw. yang patut kita teladani dalam menasihati teman di sekolah adalah ...",
+        options: [
+          "Memarahi teman di depan banyak orang",
+          "Mengajak dengan lemah lembut, sopan, dan memberi contoh yang baik",
+          "Memaksa teman mengikuti pendapat kita dengan ancaman",
+          "Mengejek teman yang belum memahami pelajaran"
+        ],
+        answer: 1,
+        explanation: "Nabi Muhammad Saw. selalu berdakwah dengan hikmah, tutur kata yang santun, lemah lembut, dan menjadi teladan nyata."
+      },
+      {
+        id: 24, topic: 6,
+        passage: "",
+        question: "Contoh penerapan hikmah keberhasilan dakwah Nabi Muhammad Saw. di Madinah dalam kehidupan sehari-hari di sekolah adalah ...",
+        options: [
+          "Memilih-milih teman berdasarkan suku atau daerah asal",
+          "Menjaga kerukunan, menghormati teman yang berbeda, dan saling membantu",
+          "Mengadu domba teman yang sedang berselisih",
+          "Melanggar kesepakatan tata tertib kelas"
+        ],
+        answer: 1,
+        explanation: "Semangat Piagam Madinah dan persaudaraan kaum Anshar-Muhajirin mengajarkan kita untuk hidup rukun, toleran, dan saling menolong di lingkungan sekolah."
+      },
+
+      // Topik 7: Peristiwa Haji Wada' (25-28)
+      {
+        id: 25, topic: 7,
+        passage: "",
+        question: "Ibadah haji terakhir yang dilaksanakan oleh Nabi Muhammad Saw. sebelum beliau wafat disebut ...",
+        options: ["Haji Tamattu'", "Haji Qiran", "Haji Wada'", "Umrah Qadha"],
+        answer: 2,
+        explanation: "Haji Wada' artinya Haji Perpisahan, karena merupakan haji pertama sekaligus terakhir yang dilakukan Rasulullah Saw."
+      },
+      {
+        id: 26, topic: 7,
+        passage: "",
+        question: "Rasulullah Saw. berangkat dari Madinah menuju Makkah untuk melaksanakan Haji Wada' pada tanggal ...",
+        options: [
+          "25 Zulkaidah 10 Hijriah",
+          "12 Rabiulawal 11 Hijriah",
+          "17 Ramadan 2 Hijriah",
+          "10 Muharam 8 Hijriah"
+        ],
+        answer: 0,
+        explanation: "Rasulullah Saw. berangkat dari Madinah menuju Makkah pada tanggal 25 Zulkaidah 10 Hijriah bersama sekitar 100.000 kaum Muslimin."
+      },
+      {
+        id: 27, topic: 7,
+        passage: "",
+        question: "Di manakah Rasulullah Saw. menyampaikan Khutbah Wada' yang sangat bersejarah pada tanggal 9 Zulhijah 10 Hijriah?",
+        options: ["Gua Hira", "Masjid Quba", "Padang Arafah", "Bukit Uhud"],
+        answer: 2,
+        explanation: "Khutbah Wada' disampaikan Rasulullah Saw. saat melaksanakan wukuf di Padang Arafah pada tanggal 9 Zulhijah 10 Hijriah."
+      },
+      {
+        id: 28, topic: 7,
+        passage: "",
+        question: "Berikut ini yang merupakan salah satu pesan penting Rasulullah Saw. dalam Khutbah Wada' adalah ...",
+        options: [
+          "Memperbolehkan riba jika kedua belah pihak setuju",
+          "Membedakan derajat manusia berdasarkan warna kulit dan suku",
+          "Larangan menumpahkan darah sesama Muslim, larangan riba, dan perintah memuliakan wanita",
+          "Anjuran untuk membalas dendam atas kesalahan masa lalu"
+        ],
+        answer: 2,
+        explanation: "Dalam Khutbah Wada', Rasulullah Saw. melarang menumpahkan darah dan merampas harta, menghapus riba dan dendam jahiliah, memerintahkan berbuat baik kepada wanita, serta menegaskan persamaan derajat manusia kecuali takwanya."
+      },
+
+      // Topik 8: Wahyu Terakhir Q.S. Al-Ma'idah: 3 (29-32)
+      {
+        id: 29, topic: 8,
+        passage: "",
+        question: "Wahyu yang turun kepada Nabi Muhammad Saw. saat wukuf di Padang Arafah pada peristiwa Haji Wada' tentang kesempurnaan agama Islam adalah ...",
+        options: [
+          "Q.S. Al-'Alaq ayat 1–5",
+          "Q.S. Al-Ma'idah ayat 3",
+          "Q.S. Al-Fatihah ayat 1–7",
+          "Q.S. Al-Ikhlas ayat 1–4"
+        ],
+        answer: 1,
+        explanation: "Q.S. Al-Ma'idah ayat 3 turun pada hari Jumat, 9 Zulhijah 10 H di Padang Arafah saat Haji Wada', menyatakan bahwa agama Islam telah disempurnakan oleh Allah Swt."
+      },
+      {
+        id: 30, topic: 8,
+        passage: "",
+        question: "Inti kandungan dari Q.S. Al-Ma'idah ayat 3 yang turun saat Haji Wada' adalah ...",
+        options: [
+          "Perintah untuk berhijrah ke Kota Madinah",
+          "Allah Swt. telah menyempurnakan agama Islam dan mencukupkan nikmat-Nya bagi umat Islam",
+          "Kisah pasukan gajah yang menyerang Ka'bah",
+          "Perintah pertama untuk membaca (Iqra')"
+        ],
+        answer: 1,
+        explanation: "Q.S. Al-Ma'idah ayat 3 berbunyi: 'Pada hari ini telah Aku sempurnakan agamamu untukmu, dan telah Aku cukupkan nikmat-Ku bagimu, dan telah Aku ridai Islam sebagai agamamu.'"
+      },
+      {
+        id: 31, topic: 8,
+        passage: "",
+        question: "Ketika mendengar turunnya Q.S. Al-Ma'idah ayat 3, sahabat Abu Bakar Ash-Shiddiq r.a. menangis karena ...",
+        options: [
+          "Beliau merasa sedih tidak ikut melaksanakan ibadah haji",
+          "Beliau menyadari bahwa sempurnanya agama Islam menjadi isyarat semakin dekatnya waktu wafat Rasulullah Saw.",
+          "Beliau tidak memahami arti ayat yang dibacakan Rasulullah Saw.",
+          "Beliau teringat harta bendanya yang tertinggal di Madinah"
+        ],
+        answer: 1,
+        explanation: "Abu Bakar Ash-Shiddiq r.a. memiliki kepekaan iman yang dalam; beliau memahami bahwa ketika tugas kenabian telah sempurna, berarti waktu perpisahan dengan Rasulullah Saw. sudah dekat."
+      },
+      {
+        id: 32, topic: 8,
+        passage: "",
+        question: "Dua pusaka (pedoman hidup) yang diwariskan Rasulullah Saw. agar umat Islam tidak tersesat selamanya adalah ...",
+        options: [
+          "Harta dan kekuasaan",
+          "Al-Qur'an dan Sunnah (Hadis)",
+          "Masjid Nabawi dan Ka'bah",
+          "Piagam Madinah dan kitab sejarah"
+        ],
+        answer: 1,
+        explanation: "Dalam Khutbah Wada', Rasulullah Saw. berpesan agar umat Islam berpegang teguh pada dua pusaka: Kitabullah (Al-Qur'an) dan Sunnah Rasul-Nya (Hadis)."
+      },
+
+      // Topik 9: Sakit & Wafatnya Rasulullah Saw. (33-36)
+      {
+        id: 33, topic: 9,
+        passage: "",
+        question: "Ketika Rasulullah Saw. sakit parah sehingga tidak mampu lagi mengimami salat berjamaah di Masjid Nabawi, sahabat yang ditunjuk beliau untuk menjadi imam salat adalah ...",
+        options: [
+          "Umar bin Khattab r.a.",
+          "Utsman bin Affan r.a.",
+          "Ali bin Abi Thalib r.a.",
+          "Abu Bakar Ash-Shiddiq r.a."
+        ],
+        answer: 3,
+        explanation: "Rasulullah Saw. memerintahkan agar Abu Bakar Ash-Shiddiq r.a. mengimami salat berjamaah menggantikan beliau selama beliau sakit."
+      },
+      {
+        id: 34, topic: 9,
+        passage: "",
+        question: "Nabi Muhammad Saw. wafat pada hari dan tanggal ...",
+        options: [
+          "Jumat, 9 Zulhijah 10 Hijriah",
+          "Senin, 12 Rabiulawal 11 Hijriah",
+          "Kamis, 27 Rajab 11 Hijriah",
+          "Rabu, 1 Syawal 10 Hijriah"
+        ],
+        answer: 1,
+        explanation: "Rasulullah Saw. wafat pada hari Senin, 12 Rabiulawal tahun 11 Hijriah (bertepatan dengan 8 Juni 632 Masehi)."
+      },
+      {
+        id: 35, topic: 9,
+        passage: "",
+        question: "Pada saat wafat, Rasulullah Saw. berusia ... tahun dan dimakamkan di ...",
+        options: [
+          "60 tahun; Pemakaman Baqi'",
+          "63 tahun; kamar Aisyah r.a. (tempat beliau wafat)",
+          "65 tahun; Kota Makkah dekat Ka'bah",
+          "53 tahun; Masjid Quba"
+        ],
+        answer: 1,
+        explanation: "Rasulullah Saw. wafat pada usia 63 tahun di pangkuan istrinya, Aisyah r.a., dan dimakamkan di kamar Aisyah r.a. sesuai sunnah bahwa para nabi dimakamkan di tempat mereka wafat."
+      },
+      {
+        id: 36, topic: 9,
+        passage: "",
+        question: "Salah satu wasiat/pesan terakhir yang diucapkan Rasulullah Saw. menjelang wafatnya adalah ...",
+        options: [
+          "\"Kumpulkanlah harta sebanyak-banyaknya!\"",
+          "\"Jagalah salat dan berbuat baiklah kepada orang-orang lemah!\"",
+          "\"Bangunlah istana yang tinggi di Madinah!\"",
+          "\"Berperanglah melawan seluruh bangsa di dunia!\""
+        ],
+        answer: 1,
+        explanation: "Menjelang wafatnya, Rasulullah Saw. berulang kali berwasiat: 'Ash-shalah, ash-shalah...' (Jagalah salat, jagalah salat, dan berbuat baiklah kepada hamba sahaya/orang lemah)."
+      },
+
+      // Topik 10: Keteladanan & Hikmah Akhir Hayat (37-40)
+      {
+        id: 37, topic: 10,
+        passage: "",
+        question: "Sahabat Rasulullah Saw. yang sempat sangat terpukul dan awalnya tidak percaya bahwa Rasulullah Saw. telah wafat adalah ...",
+        options: [
+          "Umar bin Khattab r.a.",
+          "Abu Bakar Ash-Shiddiq r.a.",
+          "Bilal bin Rabah r.a.",
+          "Salman al-Farisi r.a."
+        ],
+        answer: 0,
+        explanation: "Karena kecintaannya yang luar biasa kepada Rasulullah Saw., Umar bin Khattab r.a. sempat sangat terpukul dan tidak percaya hingga ditenangkan oleh Abu Bakar Ash-Shiddiq r.a."
+      },
+      {
+        id: 38, topic: 10,
+        passage: "\"Barang siapa yang menyembah Muhammad, ketahuilah bahwa Muhammad telah wafat. Dan barang siapa yang menyembah Allah, sesungguhnya Allah Maha Hidup dan tidak akan pernah mati.\"",
+        question: "Ayat Al-Qur'an yang dibacakan Abu Bakar Ash-Shiddiq r.a. untuk menenangkan kaum Muslimin saat wafatnya Rasulullah Saw. adalah ...",
+        options: [
+          "Q.S. Al-Ma'idah ayat 3",
+          "Q.S. Ali Imran ayat 144",
+          "Q.S. Al-Kafirun ayat 6",
+          "Q.S. Al-Falaq ayat 1"
+        ],
+        answer: 1,
+        explanation: "Abu Bakar Ash-Shiddiq r.a. membacakan Q.S. Ali Imran ayat 144 yang menegaskan bahwa Muhammad hanyalah seorang rasul yang juga dapat wafat sebagaimana rasul-rasul sebelumnya, sedangkan Allah Swt. Maha Hidup."
+      },
+      {
+        id: 39, topic: 10,
+        passage: "",
+        question: "Sikap yang benar bagi seorang Muslim dalam mengamalkan pesan terakhir Rasulullah Saw. dalam kehidupan sehari-hari adalah ...",
+        options: [
+          "Menunda-nunda salat jika sedang bermain",
+          "Menjaga salat lima waktu tepat waktu dan membaca serta mengamalkan Al-Qur'an",
+          "Hanya beribadah saat menjelang ujian sekolah saja",
+          "Meremehkan teman yang kurang mampu"
+        ],
+        answer: 1,
+        explanation: "Mengamalkan pesan terakhir Rasulullah Saw. berarti disiplin menjaga salat lima waktu, berpegang teguh pada Al-Qur'an dan Hadis, serta menyayangi sesama."
+      },
+      {
+        id: 40, topic: 10,
+        passage: "",
+        question: "Hikmah terpenting yang dapat kita petik dari peristiwa menjelang akhir hayat Rasulullah Saw. adalah ...",
+        options: [
+          "Kesedihan boleh membuat kita putus asa dalam beribadah",
+          "Setiap manusia pasti akan kembali kepada Allah Swt., sehingga kita harus memperbanyak amal saleh dan tetap teguh dalam iman",
+          "Ajaran Islam berakhir setelah wafatnya Rasulullah Saw.",
+          "Kita hanya perlu meneladani Rasulullah Saw. pada bulan Rabiulawal saja"
+        ],
+        answer: 1,
+        explanation: "Wafatnya Rasulullah Saw. mengingatkan kita bahwa setiap makhluk bernyawa pasti menemui ajal, namun ajaran Islam tetap kekal melalui Al-Qur'an dan Hadis sehingga kita harus istiqamah beramal saleh."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let mode = "belajar";
+    let examFinished = false;
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+      if (tabName === "kuis") renderQuiz();
+    }
+
+    function toggleMateri(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    function toggleAllMateri(open) {
+      document.querySelectorAll(".materi-item").forEach(item => {
+        item.classList.toggle("open", open);
+      });
+    }
+
+    function applyFilter() {
+      const val = document.getElementById("topicFilter").value;
+      if (val === "all") {
+        filteredQuestions = [...QUESTIONS];
+      } else {
+        const t = parseInt(val, 10);
+        filteredQuestions = QUESTIONS.filter(q => q.topic === t);
+      }
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function changeMode() {
+      mode = document.getElementById("modeSelect").value;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function shuffleQuestions() {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      filteredQuestions.forEach(q => delete userAnswers[q.id]);
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      saveState();
+      renderQuiz();
+    }
+
+    function selectOption(optIdx) {
+      const q = filteredQuestions[currentIndex];
+      if (mode === "belajar" && userAnswers[q.id] !== undefined) return;
+      if (mode === "ujian" && examFinished) return;
+
+      userAnswers[q.id] = optIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function moveQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < filteredQuestions.length) {
+        currentIndex = next;
+        renderQuiz();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      renderQuiz();
+    }
+
+    function finishExam() {
+      examFinished = true;
+      const total = filteredQuestions.length;
+      let correct = 0;
+      const byTopic = {};
+
+      filteredQuestions.forEach(q => {
+        if (!byTopic[q.topic]) byTopic[q.topic] = { total: 0, correct: 0 };
+        byTopic[q.topic].total++;
+        if (userAnswers[q.id] === q.answer) {
+          correct++;
+          byTopic[q.topic].correct++;
+        }
+      });
+
+      const score = Math.round((correct / total) * 100);
+      document.getElementById("finalScoreText").textContent = `${score} / 100 (${correct} dari ${total} benar)`;
+
+      let msg = "";
+      if (score >= 90) msg = "🌟 MasyaAllah, luar biasa! Kamu sudah sangat siap menghadapi ujian SKI!";
+      else if (score >= 75) msg = "👍 Bagus sekali! Tinggal mengulang sedikit topik yang masih salah.";
+      else if (score >= 60) msg = "💪 Cukup baik! Yuk pelajari lagi ringkasan materi di Tab 1.";
+      else msg = "📖 Tetap semangat! Baca lagi pembahasan materi lalu coba latihan ulang ya.";
+      document.getElementById("finalGradeMsg").textContent = msg;
+
+      const recapGrid = document.getElementById("topicRecapGrid");
+      recapGrid.innerHTML = "";
+      Object.keys(byTopic).forEach(tKey => {
+        const item = byTopic[tKey];
+        const ok = item.correct === item.total;
+        const div = document.createElement("div");
+        div.className = "recap-item";
+        div.innerHTML = `<span>${TOPICS[tKey]}</span><strong style="color:${ok ? 'var(--success)' : 'var(--warning)'}">${item.correct}/${item.total}</strong>`;
+        recapGrid.appendChild(div);
+      });
+
+      document.getElementById("resultBanner").classList.add("show");
+      renderQuiz();
+      document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderQuiz() {
+      const total = filteredQuestions.length;
+      const q = filteredQuestions[currentIndex];
+      const chosen = userAnswers[q.id];
+      const reveal = (mode === "belajar" && chosen !== undefined) || examFinished;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      filteredQuestions.forEach(item => {
+        if (userAnswers[item.id] !== undefined) {
+          answeredCount++;
+          if (userAnswers[item.id] === item.answer) correctCount++;
+        }
+      });
+
+      document.getElementById("statPos").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("statAnswered").textContent = `${answeredCount} / ${total}`;
+      document.getElementById("statCorrect").textContent = (mode === "belajar" || examFinished) ? correctCount : "-";
+      const scoreNow = Math.round((correctCount / total) * 100);
+      document.getElementById("statScore").textContent = (mode === "belajar" || examFinished) ? scoreNow : "-";
+      document.getElementById("progressFill").style.width = `${(answeredCount / total) * 100}%`;
+
+      document.getElementById("qTopic").textContent = `Soal #${q.id} • ${TOPICS[q.topic]}`;
+      const passageWrap = document.getElementById("qPassageWrap");
+      passageWrap.innerHTML = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+      document.getElementById("qText").textContent = `${currentIndex + 1}. ${q.question}`;
+
+      const optsEl = document.getElementById("optionsList");
+      optsEl.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (reveal) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add("correct");
+          else if (idx === chosen && chosen !== q.answer) btn.classList.add("wrong");
+        } else if (idx === chosen) {
+          btn.classList.add("selected");
+        }
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optsEl.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanationBox");
+      if (reveal) {
+        const isCorrect = chosen === q.answer;
+        expBox.className = `explanation-box show ${isCorrect ? "ok" : "err"}`;
+        const statusText = chosen === undefined
+          ? `Belum dijawab • Kunci Jawaban: ${LETTERS[q.answer]}`
+          : (isCorrect ? `✅ Benar! (Jawaban: ${LETTERS[q.answer]})` : `❌ Kurang tepat. Kunci Jawaban: ${LETTERS[q.answer]}`);
+        expBox.innerHTML = `<strong>${statusText}</strong><div style="margin-top:6px;"><strong>Pembahasan:</strong> ${q.explanation}</div>`;
+      } else {
+        expBox.className = "explanation-box";
+        expBox.innerHTML = "";
+      }
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === total - 1;
+      document.getElementById("qCounterFooter").textContent = `Soal ${currentIndex + 1} dari ${total}`;
+
+      const grid = document.getElementById("numGrid");
+      grid.innerHTML = "";
+      filteredQuestions.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.className = "num-btn";
+        b.textContent = i + 1;
+        if (i === currentIndex) b.classList.add("current");
+        const ans = userAnswers[item.id];
+        if (ans !== undefined) {
+          if (mode === "belajar" || examFinished) {
+            b.classList.add(ans === item.answer ? "correct" : "wrong");
+          } else {
+            b.classList.add("answered");
+          }
+        }
+        b.onclick = () => jumpTo(i);
+        grid.appendChild(b);
+      });
+    }
+
+    function renderAllReview() {
+      const container = document.getElementById("allReviewContainer");
+      container.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+        const passageHtml = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+        const optsHtml = q.options.map((o, i) => {
+          const bold = i === q.answer ? "font-weight:700;color:var(--success);" : "";
+          return `<div style="${bold}">${LETTERS[i]}. ${o}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div class="topic-chip">${TOPICS[q.topic]}</div>
+          ${passageHtml}
+          <div style="font-weight:700;margin-bottom:8px;">${idx + 1}. ${q.question}</div>
+          <div style="padding-left:6px;font-size:0.94rem;">${optsHtml}</div>
+          <div class="review-ans">
+            <strong>Kunci Jawaban: ${LETTERS[q.answer]}</strong><br />
+            <strong>Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("ski_kls5_answers", JSON.stringify(userAnswers));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("ski_kls5_answers");
+        if (saved) userAnswers = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    loadState();
+    renderAllReview();
+    renderQuiz();
+  </script>
+</body>
+</html>
