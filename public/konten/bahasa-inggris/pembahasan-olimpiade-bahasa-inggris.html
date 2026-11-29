@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembahasan Olimpiade Bahasa Inggris — PIJAR SD (29 Nov 2026)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #b91c1c;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #991b1b 0%, #b91c1c 45%, #1e3a8a 100%);
+      color: #fff;
+      padding: 28px 20px 36px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.16);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+      max-width: 760px;
+    }
+
+    /* Stats Grid */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.13);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.85;
+    }
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .stat-sub {
+      font-size: 0.8rem;
+      opacity: 0.88;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1180px;
+      margin: -18px auto 60px;
+      padding: 0 18px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--primary); color: var(--primary); }
+    .pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .search-box {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.88rem;
+      min-width: 210px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+
+    .btn-action {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-action:hover { background: var(--surface-soft); border-color: #cbd5e1; }
+
+    /* Topic Summary + Navigator Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 880px) {
+      .overview-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Question Number Map */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 520px) {
+      .nav-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+    .nav-num {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      color: var(--text);
+    }
+    .nav-num:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .nav-num.correct { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+    .nav-num.wrong { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .nav-num.blank { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .nav-num.quiz-correct { background: #16a34a; border-color: #15803d; color: #fff; }
+    .nav-num.quiz-wrong { background: #dc2626; border-color: #b91c1c; color: #fff; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Topic Bars */
+    .topic-list { display: flex; flex-direction: column; gap: 9px; }
+    .topic-row { cursor: pointer; padding: 4px 6px; border-radius: 8px; transition: background 0.15s; }
+    .topic-row:hover { background: var(--surface-soft); }
+    .topic-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #16a34a);
+      transition: width 0.4s ease;
+    }
+
+    /* Quiz Score Banner */
+    .quiz-banner {
+      display: none;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-banner.show { display: flex; }
+
+    /* Question Cards */
+    .q-list { display: flex; flex-direction: column; gap: 18px; }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 18px;
+    }
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .q-num-badge {
+      background: #1e293b;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 4px 11px;
+      border-radius: 8px;
+    }
+    .topic-tag {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .status-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .status-badge.correct { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+    .status-badge.wrong { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .status-badge.blank { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+
+    /* Passage Box */
+    .passage-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+    .passage-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary-dark);
+      user-select: none;
+    }
+    .passage-content {
+      margin-top: 10px;
+      white-space: pre-line;
+      color: #1e293b;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+    .passage-content.collapsed { display: none; }
+
+    .q-prompt {
+      font-size: 1.03rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+    .q-trans {
+      font-size: 0.89rem;
+      color: #334155;
+      background: #f1f5f9;
+      border-left: 3px solid #64748b;
+      padding: 7px 11px;
+      border-radius: 6px;
+      margin: 0 0 14px;
+    }
+    .passage-trans {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.88rem;
+      color: #334155;
+      white-space: pre-line;
+    }
+    body.hide-trans .q-trans, body.hide-trans .passage-trans { display: none; }
+
+    /* Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 680px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .opt {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+    }
+    .opt.clickable { cursor: pointer; }
+    .opt.clickable:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 25px;
+      height: 25px;
+      border-radius: 7px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .opt-text { flex: 1; }
+    .opt-flag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+
+    .opt.is-correct {
+      background: var(--success-bg);
+      border-color: #22c55e;
+    }
+    .opt.is-correct .opt-letter { background: #16a34a; color: #fff; }
+    .opt.is-wrong-student {
+      background: var(--danger-bg);
+      border-color: #ef4444;
+    }
+    .opt.is-wrong-student .opt-letter { background: #dc2626; color: #fff; }
+    .opt.is-selected-quiz {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* Explanation Box */
+    .exp-box {
+      background: #f8fafc;
+      border: 1px solid #dbeafe;
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin-top: 8px;
+    }
+    .exp-title {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .exp-body {
+      font-size: 0.92rem;
+      color: #1e293b;
+      margin: 0 0 10px;
+    }
+    .exp-why-not {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+    }
+    .exp-tip {
+      font-size: 0.85rem;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-top: 36px;
+    }
+
+    @media print {
+      .toolbar, .quiz-banner, .nav-grid, .btn-action { display: none !important; }
+      .hero { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .q-card { break-inside: avoid; box-shadow: none; }
+      .passage-content.collapsed { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🏆 PUSPRESINDO • PIJAR — Bahasa Inggris SD • 29 November 2026</div>
+    <h1>Pembahasan Lengkap & Interaktif Olimpiade Bahasa Inggris</h1>
+    <p>Analisis seluruh 30 soal pilihan ganda berdasarkan rekaman ujian, lengkap dengan perbandingan jawaban yang dipilih, kunci jawaban benar, penjelasan terstruktur, serta mode latihan ulang interaktif.</p>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Total Soal</div>
+        <div class="stat-value">30 Soal</div>
+        <div class="stat-sub">Grammar, Vocab & Reading</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Skor Akhir di Layar</div>
+        <div class="stat-value">37.5</div>
+        <div class="stat-sub">Sistem penilaian PUSPRESINDO</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Benar di Rekaman</div>
+        <div class="stat-value" id="statCorrect">6 / 30</div>
+        <div class="stat-sub">No. 4, 6, 20, 21, 23, 25</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Perlu Dipelajari Ulang</div>
+        <div class="stat-value" id="statWrong">24 Soal</div>
+        <div class="stat-sub">Fokus: Tenses, Modal & Reading</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Toolbar -->
+  <section class="toolbar">
+    <div class="mode-switch">
+      <button class="mode-btn active" id="btnStudyMode" onclick="setMode('study')">📖 Mode Pembahasan</button>
+      <button class="mode-btn" id="btnQuizMode" onclick="setMode('quiz')">✍️ Mode Latihan Ulang</button>
+    </div>
+
+    <div class="filter-group" id="statusFilters">
+      <button class="pill active" data-filter="all" onclick="setFilter('all', this)">Semua (30)</button>
+      <button class="pill" data-filter="wrong" onclick="setFilter('wrong', this)">Salah / Kosong (24)</button>
+      <button class="pill" data-filter="correct" onclick="setFilter('correct', this)">Sudah Benar (6)</button>
+    </div>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <input type="text" id="searchInput" class="search-box" placeholder="Cari kata / nomor soal..." oninput="renderQuestions()" />
+      <button class="btn-action" id="btnTransToggle" onclick="toggleTranslations()">🇮🇩 Terjemahan: ON</button>
+      <button class="btn-action" onclick="window.print()">🖨️ Cetak / PDF</button>
+    </div>
+  </section>
+
+  <!-- Quiz Mode Score Banner -->
+  <section class="quiz-banner" id="quizBanner">
+    <div>
+      <strong style="font-size:1.05rem;">✍️ Mode Latihan Ulang Aktif!</strong>
+      <div style="font-size:0.88rem; opacity:0.92;">Pilih jawaban di setiap soal untuk mengecek pemahamanmu. Pembahasan langsung muncul setelah kamu memilih!</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <div style="text-align:right;">
+        <div style="font-size:0.78rem; opacity:0.88;">Skor Latihan</div>
+        <div style="font-size:1.35rem; font-weight:800;" id="quizScoreText">0 / 0 Benar</div>
+      </div>
+      <button class="btn-action" onclick="resetQuiz()" style="background:#fff; color:#1d4ed8; border:none;">🔄 Reset Latihan</button>
+    </div>
+  </section>
+
+  <!-- Overview: Navigator & Topic Breakdown -->
+  <section class="overview-grid">
+    <div class="panel">
+      <h2>
+        <span>🗺️ Peta Nomor Soal (Klik untuk Lompat)</span>
+        <span style="font-size:0.78rem; font-weight:600; color:var(--text-muted);" id="topicFilterLabel">Topik: Semua</span>
+      </h2>
+      <div class="nav-grid" id="navGrid"></div>
+      <div class="legend" id="navLegend">
+        <span><i class="dot" style="background:#86efac; border:1px solid #15803d;"></i> Benar di video</span>
+        <span><i class="dot" style="background:#fca5a5; border:1px solid #b91c1c;"></i> Salah di video</span>
+        <span><i class="dot" style="background:#fcd34d; border:1px solid #b45309;"></i> Tidak sempat dipilih / dilewati</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>
+        <span>📊 Analisis Per Topik (Klik untuk Filter)</span>
+        <button class="pill" style="padding:3px 9px; font-size:0.75rem;" onclick="setTopicFilter('all')">Reset Topik</button>
+      </h2>
+      <div class="topic-list" id="topicList"></div>
+    </div>
+  </section>
+
+  <!-- Questions Container -->
+  <section class="q-list" id="qList"></section>
+
+  <footer>
+    Disusun dari rekaman ujian <strong>PIJAR — B. Inggris SD (PUSPRESINDO)</strong> tanggal 29 November 2026 • Semangat belajar dan terus berlatih! 🚀
+  </footer>
+</main>
+
+<script>
+const PASSAGES = {
+  p16_18: {
+    title: "Teks Bacaan untuk Soal No. 16–18 (Announcement / Pengumuman)",
+    text: `Important!
+
+For grade 7 and 8 students
+
+Attention!
+December has come! It is a special month. The story telling competition will be held as usual. Go and get it! Join now!
+There are interesting prizes for the three best winners.
+Practice your English and enroll for the competition soon.
+
+Registration
+Mr. Suryono (Administration Office)
+8 a.m. to 2 p.m.
+Monday to Friday, before August 21st`
+  },
+  p19_21: {
+    title: "Teks Bacaan untuk Soal No. 19–21 (Invitation / Undangan Rapat OSIS)",
+    text: `12th November, 2019
+
+To : All the committee of the Student Council
+Hallorian Elementary School (HES)
+
+As shown in the school program, our school will celebrate its 73rd anniversary next December. Therefore, we would like to invite you to attend the meeting:
+
+    Day / Date : Saturday, 16th November 2020
+    Place      : Student Council Room
+    Time       : 1 - 3 pm
+
+We have some crucial items to discuss: deciding the date and the place of the celebration, the prizes we will give the winners, etc. Due to the importance of this meeting, your attendance is a must.
+
+Please come on time.
+
+Chair Person
+Student Council
+Kartika`
+  },
+  p22_25: {
+    title: "Teks Bacaan untuk Soal No. 22–25 (Personal Letter / Surat Pribadi)",
+    text: `Yogyakarta, 21st November 2020
+
+Dear Naya,
+
+Nowadays, it's difficult to find a true friend like you. I sometimes think I am very lucky to get you as my friend. Without you, my life would have been very boring. I still remember the first day of school when we were young. You called me and gave me a seat. That moment is not easy to forget. It is the beginning of our long friendship. You even often shared some of your food when my mother forgot to give me pocket money. You also lent me a dictionary when I forgot to bring it. It's almost 15 years we have been shared problems and fun together. Now, you're not here anymore. I would like to thank you for being there for me for the ups and downs of my life.
+
+It's time for us to be apart. You have to move to Surabaya. I just want to say that you are my best friend. It is difficult for me to say goodbye. I don't want you to leave me but I know that moving to Surabaya is very important for your future. I only hope that you will get everything that you dream of in your new city. One thing that I want to tell you, please don't forget me. Keep in touch. Send me an email and tell your activities there. Don't make the distance break our relationship.
+
+It is hard for me to stay away from you. I can't wait to meet you soon.
+
+With best wishes,
+
+Truly yours,
+Teressa Wijaya`
+  },
+  p26_29: {
+    title: "Teks Bacaan untuk Soal No. 26–29 (Recount Text / Pengalaman Pribadi)",
+    text: `When I was seven years old, I was given a small wallet to keep my pocket money in. I felt so happy and put it in my hip pocket.
+
+One day, during the break time at school, I discovered that my wallet was missing. I checked it but I could not find it. There was some money in the wallet and without it I could not buy anything to eat. I was close to tears. It was not because of losing my precious wallet but because I might get scolded by my parents. Anyhow I went hungry that day.
+
+In the class I could not concentrate well to study at all. I kept thinking about how I lost my wallet and what my parents would react. How was I going to explain the loss? I did not know whether someone had taken it from my pocket or it had merely fallen out. I hoped that someone would find and return it to me.
+
+When I told my mother about my loss, she was angry. She told me that it would not have happened if I had been careful. When my father came home, I got another anger. Then he told me that there would not be any more wallets for me until I got older.
+
+Luckily, I still got pocket money from my parents. I am glad to say that I never lost anything again. I had learned to be more careful. It is not pleasant to lose something and then get scolded for losing it. (Adapted from www.englishdaily626.com)`
+  },
+  p30: {
+    title: "Teks Bacaan untuk Soal No. 30 (Procedure Text / Tips Membaca Koran)",
+    text: `Tips on Reading a Newspaper
+
+1. Find a good and reliable local newspaper.
+2. Make sure the newspaper is reputable, rather than a tabloid that focuses on gossip and false stories.
+3. Read the headlines and featured stories on the front page and see if anything interests you.
+4. If the front-page story intrigues you, read it and continue reading inside the newspaper if the story continues on another page.
+5. When you finish reading the story, go back to the front page and see if any other featured stories interest you.
+6. Repeat the procedure above for any other interesting stories.
+7. When you have finished with the front page, turn to the next page and see if any articles there interest you.
+8. If you find an interesting article, read it and continue reading if the article continues on another page.
+9. Repeat this process until you have read all the interesting articles or the entire newspaper.
+
+Adapted from www.wikihow.com.`
+  }
+};
+
+const QUESTIONS = [
+  {
+    no: 1,
+    topic: "Grammar: Modal & Imperative",
+    prompt: 'Identify the correct modal verb to complete the sentence: "You _______ finish your homework before you watch television."',
+    options: ["can", "could", "must", "may", "might"],
+    correct: 2, // C
+    student: 0, // A
+    explanation: 'Kalimat ini menyatakan aturan atau kewajiban yang tegas ("Kamu <strong>harus</strong> menyelesaikan PR sebelum menonton TV"). Modal verb yang menyatakan kewajiban kuat (strong obligation) adalah <strong>must</strong>.',
+    whyNot: '<strong>can</strong> (bisa/kemampuan), <strong>could</strong> (bisa bentuk lampau/sopan), <strong>may</strong> (boleh/izin), dan <strong>might</strong> (mungkin) tidak menyatakan kewajiban.',
+    tip: 'Ingat fungsi modal: <strong>must</strong> = harus/wajib, <strong>should</strong> = sebaiknya, <strong>can</strong> = bisa, <strong>may/might</strong> = boleh/mungkin.'
+  },
+  {
+    no: 2,
+    topic: "Grammar: Modal & Imperative",
+    prompt: 'Which sentence is correctly written as an imperative? "_______"',
+    options: [
+      "You should listen to the teacher carefully.",
+      "Listen to the teacher carefully.",
+      "You must listen to the teacher carefully.",
+      "You will listen to the teacher carefully.",
+      "You are listening to the teacher carefully."
+    ],
+    correct: 1, // B
+    student: 2, // C
+    explanation: '<strong>Imperative sentence</strong> (kalimat perintah/instruksi) selalu diawali langsung oleh kata kerja bentuk dasar (<strong>Verb-1</strong>) tanpa subjek <em>You</em>. Maka <strong>"Listen to the teacher carefully."</strong> adalah satu-satunya kalimat imperatif.',
+    whyNot: 'Pilihan A, C, D, dan E semuanya diawali subjek <em>"You ..."</em> sehingga termasuk kalimat pernyataan (declarative sentence), bukan kalimat perintah (imperative).',
+    tip: 'Ciri utama kalimat Imperative: langsung dimulai <strong>Verb-1</strong> (contoh: <em>Open the door!</em>, <em>Listen carefully!</em>) atau <strong>Don\'t + Verb-1</strong> (contoh: <em>Don\'t run!</em>).'
+  },
+  {
+    no: 3,
+    topic: "Grammar: There is / Quantifiers",
+    prompt: 'Which sentence correctly uses "There is" or "There are"?',
+    options: [
+      "There is many students in the classroom.",
+      "There are a book on the table.",
+      "There is a cat in the garden.",
+      "There are a pencil on the desk.",
+      "There is several apples in the basket."
+    ],
+    correct: 2, // C
+    student: 1, // B
+    explanation: '<strong>There is</strong> digunakan untuk benda tunggal (singular), sedangkan <strong>There are</strong> untuk benda jamak (plural). Pada pilihan C, <em>"a cat"</em> adalah benda tunggal (seekor kucing), sehingga penggunaan <strong>"There is a cat in the garden."</strong> sudah benar.',
+    whyNot: 'A salah (<em>many students</em> jamak → harusnya <em>There are</em>). B salah (<em>a book</em> tunggal → harusnya <em>There is</em>). D salah (<em>a pencil</em> tunggal → harusnya <em>There is</em>). E salah (<em>several apples</em> jamak → harusnya <em>There are</em>).',
+    tip: 'Lihat kata benda setelahnya: ada <strong>a / an</strong> (tunggal) → pakai <strong>There is</strong>. Ada akhiran <strong>-s / many / several</strong> (jamak) → pakai <strong>There are</strong>.'
+  },
+  {
+    no: 4,
+    topic: "Grammar: There is / Quantifiers",
+    prompt: 'Which quantifier correctly completes the sentence? "There are _______ students in the library today."',
+    options: ["much", "many", "little", "few", "some"],
+    correct: 1, // B
+    student: 1, // B
+    explanation: '<strong>Students</strong> adalah kata benda yang bisa dihitung dalam bentuk jamak (<em>plural countable noun</em>). Quantifier yang paling tepat untuk menyatakan jumlah banyak pada benda yang bisa dihitung adalah <strong>many</strong>.',
+    whyNot: '<strong>much</strong> dan <strong>little</strong> hanya untuk benda yang tidak bisa dihitung (uncountable noun seperti <em>water, sugar</em>). <strong>few</strong> bermakna negatif ("hampir tidak ada"). Di soal pilihan ganda dasar, <strong>many</strong> adalah jawaban utama yang dikontraskan dengan <em>much</em>.',
+    tip: '<strong>Many</strong> = banyak (bisa dihitung: <em>many students, many books</em>). <strong>Much</strong> = banyak (tidak bisa dihitung: <em>much water, much money</em>).'
+  },
+  {
+    no: 5,
+    topic: "Grammar: Modal & Imperative",
+    prompt: 'Which question word and modal verb combination is most appropriate for this context? "_______ _______ you help me carry these boxes?"',
+    options: ["What could", "Where should", "How must", "Could you", "Why can"],
+    correct: 3, // D
+    student: 2, // C
+    explanation: 'Konteks kalimat ini adalah meminta bantuan secara sopan: <em>"Bisakah kamu membantuku mengangkat kotak-kotak ini?"</em>. Ungkapan permintaan sopan (polite request) yang tepat adalah <strong>Could you</strong> (<em>"Could you help me carry these boxes?"</em>).<br><em>(Catatan: terdapat sedikit salah ketik pada soal asli karena kata "you" muncul lagi setelah titik-titik, namun D tetap satu-satunya opsi yang bermakna benar.)</em>',
+    whyNot: '<em>What could you help...</em>, <em>Where should you help...</em>, <em>How must you help...</em>, dan <em>Why can you help...</em> semuanya tidak sesuai secara makna maupun tata bahasa untuk meminta tolong.',
+    tip: 'Untuk meminta tolong dengan sopan dalam bahasa Inggris, gunakan pola: <strong>Could you + Verb-1 ...?</strong> atau <strong>Would you + Verb-1 ...?</strong>'
+  },
+  {
+    no: 6,
+    topic: "Grammar: Modal & Imperative",
+    prompt: 'Which combination of imperative sentence and modal verb is most effective for giving strong advice?',
+    options: [
+      "You could listen to your parents' guidance.",
+      "Listen to your parents' guidance, you must respect their experience.",
+      "You might listen to your parents' guidance.",
+      "You should listen to your parents' guidance if you want to succeed.",
+      "Possibly listen to your parents' guidance."
+    ],
+    correct: 1, // B
+    student: 1, // B
+    explanation: 'Soal meminta <strong>kombinasi kalimat imperatif (imperative sentence) DAN modal verb</strong> untuk memberi nasihat yang kuat. Pilihan B menggabungkan imperatif <strong>"Listen to your parents\' guidance"</strong> dengan modal verb kuat <strong>"must"</strong> (<em>you must respect their experience</em>).',
+    whyNot: 'A, C, dan D tidak mengandung kalimat imperatif (semuanya dimulai dengan <em>You</em>). E memakai kata keterangan <em>Possibly</em> (bukan modal verb) sehingga nadanya lemah.',
+    tip: 'Baca kata kunci soal dengan teliti: "<strong>combination of imperative sentence and modal verb</strong>" → cari opsi yang punya keduanya!'
+  },
+  {
+    no: 7,
+    topic: "Grammar: Modal & Imperative",
+    prompt: 'Analyze this imperative sentence and identify its effectiveness:\n\n"Don\'t forget to bring your homework, and you must complete it before class."\n\nWhich statement best evaluates this sentence?',
+    options: [
+      'It is ineffective because imperative sentences should never use negative words like "don\'t".',
+      "It is ineffective because it mixes imperative and modal verb structures, creating inconsistency.",
+      'It is effective because using the modal verb "must" provides a strong, clear obligation.',
+      "It is effective because it successfully combines a command and a question into one clear sentence.",
+      "It is ineffective because completing homework before class is an unreasonable expectation."
+    ],
+    correct: 2, // C
+    student: 3, // D
+    explanation: 'Kalimat <em>"Don\'t forget to bring your homework, and you must complete it before class."</em> efektif sebagai instruksi guru karena pengingat larangan (<em>Don\'t forget</em>) diperkuat oleh modal verb <strong>"must"</strong> yang memberikan kewajiban yang jelas dan tegas (<em>strong, clear obligation</em>).',
+    whyNot: 'A salah karena kalimat imperatif negatif justru memang memakai <em>Don\'t</em>. D salah karena kalimat tersebut <strong>tidak mengandung pertanyaan (question)</strong> sama sekali. E tidak relevan dengan analisis bahasa. (Catatan: opsi B menyinggung pencampuran struktur, tetapi dalam konteks soal ini yang sejalan dengan Soal No. 6, penggunaan <em>must</em> justru dinilai efektif menegaskan kewajiban.)',
+    tip: 'Cek kebenaran fakta di tiap opsi: jika opsi menyebut "combines a command and a <strong>question</strong>", lihat apakah ada tanda tanya (?) di kalimat soal. Tidak ada → langsung eliminasi!'
+  },
+  {
+    no: 8,
+    topic: "Vocabulary & Context Clues",
+    prompt: 'Read the sentence and determine the meaning of the underlined word using context clues:\n\n"The old bridge was so dilapidated that the city council decided to demolish it and build a new one."\n\nWhat does "dilapidated" mean?',
+    options: [
+      "Strong and sturdy",
+      "In poor condition and needing repair",
+      "Beautiful and well-maintained",
+      "Expensive and valuable",
+      "Dangerous and guarded"
+    ],
+    correct: 1, // B
+    student: 3, // D
+    explanation: 'Gunakan petunjuk konteks (<em>context clues</em>): <strong>"old bridge"</strong> (jembatan tua) dan <strong>"decided to demolish it and build a new one"</strong> (memutuskan untuk merobohkannya dan membangun yang baru). Artinya jembatan itu sudah sangat rusak/bobrok (<strong>in poor condition and needing repair</strong>).',
+    whyNot: 'Jika jembatan itu kuat (A), indah terawat (C), atau mahal bernilai (D), pemerintah kota tentu tidak akan merobohkannya (<em>demolish</em>).',
+    tip: 'Jika menemukan kosakata sulit seperti <strong>dilapidated</strong>, jangan panik! Cari kata petunjuk di sekitarnya seperti <em>old</em> dan <em>demolish</em> (robohkan).'
+  },
+  {
+    no: 9,
+    topic: "Grammar: Sentence & Tenses",
+    prompt: 'Which sentence is correctly constructed to express a complete thought?',
+    options: [
+      "Because the weather was rainy and cold.",
+      "The students stayed indoors during recess.",
+      "While playing in the park, the children found.",
+      "After finishing their homework, the students.",
+      "Running quickly to catch the bus."
+    ],
+    correct: 1, // B
+    student: 0, // A
+    explanation: 'Kalimat yang utuh (<em>complete sentence</em>) minimal harus memiliki <strong>Subjek + Predikat (Verb)</strong> dan maknanya tidak menggantung. Pilihan B: <strong>The students</strong> (Subjek) + <strong>stayed</strong> (Verb) + <strong>indoors during recess</strong> (Keterangan) adalah kalimat lengkap yang utuh.',
+    whyNot: 'A menggantung karena diawali <em>Because</em> tanpa induk kalimat ("Karena cuaca hujan dan dingin..." lalu kenapa?). C tidak punya objek setelah <em>found</em> (menemukan apa?). D tidak punya kata kerja utama (<em>the students</em> melakukan apa?). E tidak punya subjek dan kata kerja utama (hanya frasa <em>Running...</em>).',
+    tip: 'Hati-hati dengan <strong>sentence fragment</strong>! Kalimat yang hanya diawali <em>Because..., While..., After...</em> tanpa klausa utama bukanlah kalimat lengkap.'
+  },
+  {
+    no: 10,
+    topic: "Reading: Comprehension & HOTS",
+    prompt: 'Read the passage and identify the cause-and-effect relationship:\n\n"Sarah studied hard for her mathematics test because she wanted to improve her grades. As a result, she scored 95% and became more confident in her abilities."\n\nWhat is the cause in this passage?',
+    options: [
+      "Sarah scored 95% on the test.",
+      "Sarah became more confident.",
+      "Sarah studied hard for her mathematics test.",
+      "Sarah wanted to improve her grades.",
+      "Mathematics is a difficult subject."
+    ],
+    correct: 2, // C
+    student: 1, // B
+    explanation: 'Dalam hubungan sebab-akibat (<em>cause and effect</em>), kata penghubung <strong>"As a result"</strong> (akibatnya) menandai <strong>akibat (effect)</strong>: Sarah mendapat nilai 95% (A) dan menjadi lebih percaya diri (B). Sedangkan <strong>sebab (cause)</strong> utama dari hasil tersebut adalah <strong>Sarah belajar dengan giat untuk ujian matematikanya</strong> (C).<br><em>(Catatan: D "wanted to improve her grades" adalah alasan/motivasi awal di balik C, sementara C adalah tindakan penyebab langsung dari nilai 95%.)</em>',
+    whyNot: 'Pilihan A dan B adalah <strong>akibat (effect)</strong> yang muncul setelah frasa <em>"As a result"</em>. Pilihan E tidak disebutkan di dalam teks.',
+    tip: '<strong>Cause</strong> = sebab (apa yang terjadi lebih dulu / penyebab). <strong>Effect</strong> = akibat (hasilnya, sering ditandai kata <em>as a result, so, therefore</em>).'
+  },
+  {
+    no: 11,
+    topic: "Reading: Comprehension & HOTS",
+    prompt: 'Read the passage and construct a summary sentence:\n\n"Photosynthesis is the process by which plants convert sunlight into chemical energy. This process requires three main components: sunlight, water, and carbon dioxide. During photosynthesis, plants absorb carbon dioxide from the air through tiny pores in their leaves called stomata. They also absorb water through their roots. Using the energy from sunlight, plants transform these materials into glucose, which they use for food and growth. Oxygen is released as a byproduct."\n\nWhich sentence best summarizes this passage?',
+    options: [
+      "Plants absorb carbon dioxide through stomata and water through their roots to survive.",
+      "Photosynthesis is the process by which plants use sunlight, water, and carbon dioxide to create food and release oxygen.",
+      "Photosynthesis is a vital biological process that allows plants to produce oxygen for human survival.",
+      "Sunlight is the most important component in helping plants grow big and healthy.",
+      "Glucose is the primary byproduct created during the complex process of plant photosynthesis."
+    ],
+    correct: 1, // B
+    student: 3, // D
+    explanation: 'Ringkasan (<em>summary</em>) yang baik harus mencakup semua poin penting teks secara singkat dan akurat. Pilihan B merangkum lengkap: <strong>fotosintesis</strong> menggunakan <strong>cahaya matahari, air, dan karbon dioksida</strong> untuk <strong>membuat makanan (glukosa)</strong> dan <strong>melepaskan oksigen</strong>.',
+    whyNot: 'A hanya membahas detail penyerapan. C menambahkan info "for human survival" yang tidak ada di teks. D terlalu sempit (hanya menyebut matahari). E keliru karena yang menjadi hasil sampingan (<em>byproduct</em>) adalah oksigen, bukan glukosa.',
+    tip: 'Pilih ringkasan yang mencakup <strong>topik utama + komponen utama + hasil</strong>, dan hindari opsi yang informasinya salah atau terlalu sempit.'
+  },
+  {
+    no: 12,
+    topic: "Grammar: Sentence & Tenses",
+    prompt: 'Which sentence correctly uses the simple past tense?',
+    options: [
+      "I am going to the store yesterday.",
+      "I go to the store yesterday.",
+      "I went to the store yesterday.",
+      "I will go to the store yesterday.",
+      "I have go to the store yesterday."
+    ],
+    correct: 2, // C
+    student: null, // deselected in video
+    explanation: 'Keterangan waktu <strong>yesterday</strong> (kemarin) menunjukkan kejadian sudah selesai di masa lampau, sehingga wajib menggunakan <strong>Simple Past Tense (Verb-2)</strong>. Bentuk Verb-2 dari <em>go</em> adalah <strong>went</strong> → <strong>"I went to the store yesterday."</strong>',
+    whyNot: 'A memakai <em>am going</em> (sedang berlangsung sekarang). B memakai <em>go</em> (Verb-1 / Present). D memakai <em>will go</em> (masa depan). E memakai <em>have go</em> (salah struktur dan tidak cocok dengan <em>yesterday</em>).',
+    tip: 'Hafalkan irregular verbs penting: <strong>go → went → gone</strong>, <strong>eat → ate → eaten</strong>, <strong>see → saw → seen</strong>. Ada kata <em>yesterday / last week / ago</em> → pakai <strong>Verb-2</strong>!'
+  },
+  {
+    no: 13,
+    topic: "Grammar: Prepositions",
+    prompt: 'Compare these two sentences:\n• Sentence 1: "She lives in London."\n• Sentence 2: "She lives on Baker Street."\n\nWhat is the difference in how these prepositions function?',
+    options: [
+      "Both prepositions show the same type of location.",
+      '"In" shows a city; "on" shows a street name.',
+      '"In" shows movement; "on" shows position.',
+      '"In" is incorrect; "on" is correct.',
+      "Both sentences are incorrect."
+    ],
+    correct: 1, // B
+    student: 3, // D
+    explanation: 'Kedua kalimat benar! Dalam preposisi tempat (<em>prepositions of place</em>): <strong>in</strong> digunakan untuk wilayah luas seperti kota, provinsi, atau negara (<em>in London, in Indonesia</em>), sedangkan <strong>on</strong> digunakan untuk nama jalan (<em>on Baker Street</em>).',
+    whyNot: 'D salah karena kedua kalimat sama-sama benar secara tata bahasa. C salah karena <em>in</em> dan <em>on</em> di sini menunjukkan lokasi/posisi, bukan perpindahan (movement).',
+    tip: 'Segitiga Preposisi Tempat: <strong>IN</strong> (kota/negara/ruangan besar) → <strong>ON</strong> (nama jalan/permukaan) → <strong>AT</strong> (alamat lengkap/titik spesifik).'
+  },
+  {
+    no: 14,
+    topic: "Grammar: Prepositions",
+    prompt: 'In the sentence "The documents are filed in the cabinet at the office on Main Street," analyze how the prepositions create a spatial hierarchy:',
+    options: [
+      "The prepositions are redundant and confusing.",
+      "They progress from the most specific location to the most general.",
+      "They progress from the most general location to the most specific.",
+      "They show movement rather than location.",
+      "They are all showing the same level of specificity."
+    ],
+    correct: 1, // B
+    student: 2, // C
+    explanation: 'Perhatikan urutan lokasi dalam kalimat tersebut:<br>1. <strong>in the cabinet</strong> (di dalam lemari — paling kecil/spesifik)<br>2. <strong>at the office</strong> (di kantor — lebih luas)<br>3. <strong>on Main Street</strong> (di Jalan Main — paling luas/umum)<br>Artinya urutannya bergerak dari <strong>paling spesifik ke paling umum</strong> (<em>from the most specific to the most general</em>).',
+    whyNot: 'Pilihan C terbalik! Urutan dari umum ke spesifik seharusnya <em>"on Main Street, at the office, in the cabinet"</em>.',
+    tip: 'Bayangkan ukuran tempatnya: <strong>Lemari (kecil/spesifik) → Kantor (sedang) → Jalan (besar/umum)</strong>. Jadi urutannya Spesifik → Umum!'
+  },
+  {
+    no: 15,
+    topic: "Grammar: Sentence & Tenses",
+    prompt: 'Analyze the use of tenses in this narrative passage:\n\n"She walked into the room. Everyone was staring at her. They had been waiting for her arrival. She smiled and took her seat."\n\nWhy does the author use different tenses in this passage?',
+    options: [
+      "To emphasize that the characters' actions occurred at completely different historical eras.",
+      "To show the sequence of events and the context of each action.",
+      "The past continuous tense is always the best way to write engaging narrative stories.",
+      'The author uses "had been waiting" to show that the waiting process is still happening in the present moment.',
+      "To shift the perspective of the story from a third-person point of view to a first-person point of view."
+    ],
+    correct: 1, // B
+    student: 2, // C
+    explanation: 'Penulis memakai 3 tenses berbeda untuk menunjukkan <strong>urutan kejadian dan konteks masing-masing aksi</strong>:<br>• <em>walked, smiled, took</em> (Simple Past): urutan aksi utama.<br>• <em>was staring</em> (Past Continuous): suasana yang sedang terjadi saat ia masuk.<br>• <em>had been waiting</em> (Past Perfect Continuous): kegiatan menunggu yang sudah berlangsung sejak sebelum ia datang.',
+    whyNot: 'A salah karena semua terjadi pada momen yang sama, bukan beda era sejarah. C hanya opini yang terlalu umum. D salah karena <em>had been waiting</em> terjadi di masa lampau, bukan masa kini. E salah karena sudut pandang tetap orang ketiga (<em>She, They</em>).',
+    tip: 'Dalam cerita (narrative), kombinasi <strong>Simple Past + Past Continuous + Past Perfect</strong> berfungsi menjelaskan mana kejadian utama, mana latar yang sedang berlangsung, dan mana yang sudah terjadi sebelumnya.'
+  },
+  {
+    no: 16,
+    topic: "Reading: Functional Text",
+    passageKey: "p16_18",
+    prompt: 'The text is written to ...',
+    options: [
+      "Explain to the readers about how to join a story telling competition.",
+      "Ask the readers to be advertise a story telling competition.",
+      "Inform the readers about a story telling competition.",
+      "Tell the readers about the prizes for the winner",
+      "Tell the readers about the person who will be the judges in the competition"
+    ],
+    correct: 2, // C
+    student: 0, // A
+    explanation: 'Teks ini adalah <strong>Announcement (Pengumuman)</strong> sekolah untuk siswa kelas 7 dan 8. Tujuan utama teks pengumuman adalah <strong>memberi tahu/menginformasikan pembaca tentang lomba bercerita</strong> (<em>Inform the readers about a story telling competition</em>).',
+    whyNot: 'A salah karena teks ini bukan teks prosedur langkah-langkah cara ikut lomba ("how to"). B salah secara tata bahasa dan makna. D terlalu sempit (hadiah hanya satu kalimat). E tidak disebutkan sama sekali (juri tidak dibahas).',
+    tip: 'Tujuan teks <strong>Announcement</strong> (pengumuman) hampir selalu diawali kata <strong>To inform / To announce</strong> (untuk menginformasikan/mengumumkan).'
+  },
+  {
+    no: 17,
+    topic: "Reading: Functional Text",
+    passageKey: "p16_18",
+    prompt: 'What must the students firstly do to join the competiton?',
+    options: [
+      "Meet the winners",
+      "Practice their English",
+      "Bring prizes to the event",
+      "Enroll for the competition",
+      "Invite their friends"
+    ],
+    correct: 3, // D
+    student: 2, // C
+    explanation: 'Untuk <strong>bergabung/mengikuti</strong> lomba (<em>to join the competition</em>), langkah pertama yang wajib dilakukan siswa adalah <strong>mendaftar lomba</strong> (<strong>Enroll for the competition</strong>) ke Mr. Suryono di ruang administrasi. <em>Enroll</em> artinya mendaftar (sinonim dari <em>register</em>).',
+    whyNot: 'C salah karena hadiah disediakan panitia, bukan dibawa peserta. A dan E tidak ada di teks. B (<em>Practice their English</em>) adalah saran persiapan agar menang, bukan syarat administratif untuk ikut/bergabung.',
+    tip: 'Kosakata penting: <strong>enroll = register = sign up</strong> (mendaftar).'
+  },
+  {
+    no: 18,
+    topic: "Reading: Functional Text",
+    passageKey: "p16_18",
+    prompt: 'Form the text we can conclude that the competition is held...',
+    options: ["Biweekly", "Annually", "Monthly", "Weekly", "Once"],
+    correct: 1, // B
+    student: 3, // D
+    explanation: 'Perhatikan kalimat: <em>"December has come! It is a special month. The story telling competition will be held as usual."</em> Artinya lomba tersebut rutin diadakan setiap bulan Desember — yaitu <strong>setahun sekali (Annually)</strong>.',
+    whyNot: '<strong>Biweekly</strong> = dua minggu sekali, <strong>Monthly</strong> = setiap bulan, <strong>Weekly</strong> = setiap minggu, <strong>Once</strong> = sekali saja (padahal ada kata <em>as usual</em> = seperti biasanya).',
+    tip: 'Hafalkan kata frekuensi waktu: <strong>Daily</strong> (harian), <strong>Weekly</strong> (mingguan), <strong>Monthly</strong> (bulanan), <strong>Annually / Yearly</strong> (tahunan).'
+  },
+  {
+    no: 19,
+    topic: "Reading: Functional Text",
+    passageKey: "p19_21",
+    prompt: 'The text is written to ...',
+    options: [
+      "Persuade the readers to succeed the meeting",
+      "Invite the readers to prepare the meeting",
+      "Inform the readers about the meeting",
+      "Ask the readers to attend the meeting",
+      "Telling the readers to join the meeting"
+    ],
+    correct: 3, // D
+    student: 1, // B
+    explanation: 'Di dalam teks tertulis jelas: <em>"Therefore, we would like to <strong>invite you to attend the meeting</strong>"</em> dan <em>"your attendance is a must"</em>. Jadi tujuan surat undangan ini adalah <strong>meminta/mengundang pembaca untuk menghadiri rapat</strong> (<strong>Ask the readers to attend the meeting</strong>).',
+    whyNot: 'B jebakan! Teks mengundang untuk <strong>menghadiri</strong> rapat (<em>attend</em>), bukan menyiapkan rapat (<em>prepare the meeting</em>). C kurang spesifik dibanding undangan hadir. E salah tata bahasa (setelah <em>to</em> harus Verb-1, bukan <em>Telling</em>).',
+    tip: 'Hati-hati pada opsi jebakan yang mirip: <em>prepare the meeting</em> (menyiapkan rapat) ≠ <em>attend the meeting</em> (menghadiri rapat).'
+  },
+  {
+    no: 20,
+    topic: "Reading: Functional Text",
+    passageKey: "p19_21",
+    prompt: 'What items will be discussed in the meeting?',
+    options: [
+      "The programs, date, and fund.",
+      "The programs, prizes and committee.",
+      "The date, place and prizes for winners.",
+      "The date of celebration, competition and show.",
+      "(Opsi E tidak terlihat pada rekaman karena halaman tidak di-scroll)"
+    ],
+    correct: 2, // C
+    student: 2, // C
+    explanation: 'Hebat, jawabanmu sudah benar! Di paragraf kedua tertulis langsung: <em>"We have some crucial items to discuss: <strong>deciding the date and the place of the celebration, the prizes we will give the winners</strong>, etc."</em>',
+    whyNot: 'Pilihan A, B, dan D memasukkan hal-hal yang tidak disebutkan di daftar agenda rapat (seperti <em>fund, committee, show</em>).',
+    tip: 'Untuk soal detail teks, lakukan teknik <strong>scanning</strong>: cari kata kunci <em>"discuss"</em> di dalam bacaan, lalu cocokkan persis kata-katanya.'
+  },
+  {
+    no: 21,
+    topic: "Vocabulary & Context Clues",
+    passageKey: "p19_21",
+    prompt: '“We have some <u>crucial</u> items in the agenda to discuss”\nWhat does the underlined word mean?',
+    options: [
+      "Up-to-date.",
+      "Very difficult.",
+      "Really popular.",
+      "Extremely important.",
+      "Expensive."
+    ],
+    correct: 3, // D
+    student: 3, // D
+    explanation: 'Mantap, jawabanmu sudah tepat! Kata <strong>crucial</strong> berarti <strong>sangat penting / krusial</strong> (<strong>Extremely important</strong>). Hal ini juga diperkuat kalimat berikutnya: <em>"Due to the <strong>importance</strong> of this meeting..."</em>',
+    whyNot: '<em>Up-to-date</em> (terbaru), <em>Very difficult</em> (sangat sulit), <em>Really popular</em> (sangat terkenal), dan <em>Expensive</em> (mahal) tidak sesuai dengan arti <em>crucial</em>.',
+    tip: 'Sinonim penting untuk Olimpiade: <strong>crucial = vital = essential = extremely important</strong>.'
+  },
+  {
+    no: 22,
+    topic: "Reading: Personal Letter",
+    passageKey: "p22_25",
+    prompt: "What is the writer's intention to write to letter?",
+    options: [
+      "To give information about the writer's past experience.",
+      "To ask Naya if she can meet the writer soon.",
+      "To remind her friend to visit her.",
+      "To say goodbye to her friend.",
+      "To confess important thing that she feel when they are together."
+    ],
+    correct: 3, // D
+    student: 1, // B
+    explanation: 'Inti surat Teressa kepada Naya adalah perpisahan karena Naya harus pindah ke Surabaya. Terlihat jelas pada kalimat: <em>"It\'s time for us to be apart. You have to move to Surabaya... <strong>It is difficult for me to say goodbye</strong>."</em> Jadi tujuannya adalah <strong>mengucapkan selamat tinggal kepada sahabatnya</strong> (<strong>To say goodbye to her friend</strong>).',
+    whyNot: 'Pilihan B hanya merujuk kalimat penutup basa-basi (<em>"I can\'t wait to meet you soon"</em>), bukan tujuan utama surat. A hanya bagian kenangan di paragraf 1.',
+    tip: 'Untuk soal <strong>intention / purpose</strong>, lihat gagasan utama keseluruhan teks, bukan hanya satu kalimat penutup.'
+  },
+  {
+    no: 23,
+    topic: "Reading: Personal Letter",
+    passageKey: "p22_25",
+    prompt: 'The unforgettable moment with Naya that Teresa always remembers is when she...',
+    options: [
+      "Lent her a dictionary in the English class.",
+      "Gave her a seat on the first day of school.",
+      "Shared food with her.",
+      "Gave her some money.",
+      "Having staycation together in another city."
+    ],
+    correct: 1, // B
+    student: 1, // B
+    explanation: 'Benar sekali! Di paragraf pertama tertulis: <em>"I still remember <strong>the first day of school</strong> when we were young. You called me and <strong>gave me a seat</strong>. That moment is <strong>not easy to forget</strong>."</em> (<em>not easy to forget</em> = <em>unforgettable</em>).',
+    whyNot: 'Meminjamkan kamus (A) dan berbagi makanan (C) memang terjadi, tetapi momen yang secara khusus disebut <em>"not easy to forget"</em> adalah memberi tempat duduk di hari pertama sekolah.',
+    tip: 'Perhatikan parafrase: <strong>not easy to forget</strong> dalam teks = <strong>unforgettable</strong> dalam pertanyaan.'
+  },
+  {
+    no: 24,
+    topic: "Reading: Personal Letter",
+    passageKey: "p22_25",
+    prompt: 'Why did the writer say “thank you” to her best friend via letter?',
+    options: [
+      "Naya was her true friend.",
+      "She wants Naya to send her an email.",
+      "Naya does not live close to the writer anymore.",
+      "Teresa was very lucky to have a friend like Naya.",
+      "Teresa feels grateful because they are meet."
+    ],
+    correct: 2, // C
+    student: 3, // D
+    explanation: 'Perhatikan kata kunci <strong>"via letter"</strong> (mengapa lewat surat, bukan langsung?). Di teks tertulis: <em>"<strong>Now, you\'re not here anymore.</strong> I would like to thank you..."</em> dan <em>"You have to move to Surabaya."</em> Karena Naya tidak lagi tinggal dekat dengan penulis (<strong>Naya does not live close to the writer anymore</strong>), Teressa menyampaikan terima kasihnya melalui surat.',
+    whyNot: 'Pilihan A dan D menjelaskan mengapa Teressa menyayangi Naya, tetapi tidak menjawab mengapa ia menyampaikannya <strong>lewat surat (via letter)</strong>.',
+    tip: 'Jika soal bertanya <em>"Why ... via letter?"</em>, fokuslah pada alasan penggunaan media surat (karena jarak jauh / sudah pindah).'
+  },
+  {
+    no: 25,
+    topic: "Reading: Personal Letter",
+    passageKey: "p22_25",
+    prompt: 'From the text we can conclude that Naya....',
+    options: [
+      "Has moved to Surabaya.",
+      "Is about to move to Surabaya.",
+      "Moved to Surabaya several months ago.",
+      "Will move to Surabaya anytime in future.",
+      "Will be stay in Surabaya for a long time."
+    ],
+    correct: 0, // A
+    student: 0, // A
+    explanation: 'Tepat! Dari kalimat <em>"<strong>Now, you\'re not here anymore.</strong>"</em> dan <em>"Send me an email and tell your activities <strong>there</strong>"</em>, kita dapat menyimpulkan bahwa Naya <strong>sudah pindah ke Surabaya</strong> (<strong>Has moved to Surabaya</strong>).',
+    whyNot: 'C salah karena tidak ada keterangan "several months ago". E salah secara tata bahasa (<em>will be stay</em> seharusnya <em>will stay</em>).',
+    tip: 'Perhatikan kata petunjuk waktu sekarang: <strong>"Now, you\'re not here anymore"</strong> menandakan kepindahan sudah terjadi.'
+  },
+  {
+    no: 26,
+    topic: "Vocabulary & Context Clues",
+    passageKey: "p26_29",
+    prompt: '“It was not because of losing my <u>precious</u> wallet but because I might get scolded by my parents” (second paragraph).\nThe closest meaning of the underlined word is...',
+    options: ["Expensive", "Luxurious", "Valuable", "Unique", "Memory"],
+    correct: 2, // C
+    student: 1, // B
+    explanation: '<strong>Precious</strong> berarti sangat berharga / bernilai tinggi (baik secara materi maupun perasaan). Sinonim terdekatnya dalam bahasa Inggris adalah <strong>Valuable</strong> (berharga).',
+    whyNot: '<strong>Expensive</strong> (mahal harganya) dan <strong>Luxurious</strong> (mewah) lebih berfokus pada harga/kemewahan, bukan rasa berharga. Apalagi dompet anak umur 7 tahun bukan barang mewah (<em>luxurious</em>), melainkan benda yang sangat berharga baginya.',
+    tip: 'Pasangan sinonim yang sangat sering keluar di ujian: <strong>precious = valuable = treasured</strong>.'
+  },
+  {
+    no: 27,
+    topic: "Reading: Recount Text",
+    passageKey: "p26_29",
+    prompt: '“I hoped that someone would find <u>it</u> and return it to me” (Paragraph three). The underlined word refers to ....',
+    options: ["Lost", "Fare", "Pocket", "Wallet", "Money"],
+    correct: 3, // D
+    student: 4, // E
+    explanation: 'Untuk soal <em>pronoun reference</em> (rujukan kata ganti), baca kalimat-kalimat tepat sebelumnya di paragraf ketiga: <em>"I kept thinking about how I lost <strong>my wallet</strong>... I did not know whether someone had taken <strong>it</strong> from my pocket or <strong>it</strong> had merely fallen out. I hoped that someone would find <strong>it</strong> and return it to me."</em> Jadi <strong>it</strong> merujuk pada <strong>Wallet</strong> (dompet).',
+    whyNot: 'Pada paragraf 3, kata <em>money</em> tidak disebutkan sama sekali; topik utama seluruh paragraf adalah <strong>my wallet</strong> yang hilang dari saku.',
+    tip: 'Untuk menjawab soal <em>"refers to..."</em>, selalu tarik mundur 1–2 kalimat sebelumnya dan cek kata benda tunggal apa yang sedang dibicarakan!'
+  },
+  {
+    no: 28,
+    topic: "Reading: Recount Text",
+    passageKey: "p26_29",
+    prompt: 'Why is it difficult for the writer to concentrate on her study?',
+    options: [
+      "He kept thinking about how his parents would react.",
+      "He still got pocket-money from his parents.",
+      "His father got angry with him.",
+      "He lost his wallet.",
+      "He lost his money."
+    ],
+    correct: 0, // A
+    student: 4, // E
+    explanation: 'Lihat langsung kalimat di paragraf ketiga: <em>"In the class I could not concentrate well to study at all. <strong>I kept thinking about how I lost my wallet and what my parents would react.</strong>"</em> Jadi alasan langsung yang disebutkan teks adalah ia terus memikirkan bagaimana reaksi orang tuanya (<strong>He kept thinking about how his parents would react</strong>).',
+    whyNot: 'Pilihan D dan E terlalu umum dibandingkan kalimat alasan langsung yang tertulis persis di paragraf 3. Pilihan C baru terjadi setelah ia pulang ke rumah, bukan saat di kelas.',
+    tip: 'Saat ada soal <em>Why</em>, cari kata yang sama persis di teks (di sini: <strong>concentrate</strong>) lalu baca kalimat tepat setelahnya!'
+  },
+  {
+    no: 29,
+    topic: "Reading: Recount Text",
+    passageKey: "p26_29",
+    prompt: 'From the text above we can conclude that the writer...',
+    options: [
+      "Knew where he lost his wallet.",
+      "Learns not to be careless anymore.",
+      "Did not get pocket money anymore.",
+      "Found the parents were glad about the loss.",
+      "Remember to always be careful."
+    ],
+    correct: 1, // B
+    student: 4, // E
+    explanation: 'Pada paragraf terakhir tertulis: <em>"I am glad to say that I never lost anything again. <strong>I had learned to be more careful.</strong>"</em> Artinya penulis <strong>belajar untuk tidak ceroboh lagi</strong> (<strong>Learns not to be careless anymore</strong>).<br><em>(Catatan: opsi E secara tata bahasa juga salah karena subjek tunggal "the writer" harusnya diikuti "Remembers", bukan "Remember".)</em>',
+    whyNot: 'A salah karena penulis tidak tahu di mana dompetnya hilang. C salah karena ia masih diberi uang saku (<em>Luckily, I still got pocket money</em>). D salah karena orang tuanya marah, bukan senang.',
+    tip: '<em>Careful</em> (hati-hati) adalah lawan kata dari <em>careless</em> (ceroboh). Jadi <strong>more careful = not careless anymore</strong>!'
+  },
+  {
+    no: 30,
+    topic: "Vocabulary & Context Clues",
+    passageKey: "p30",
+    prompt: '“Make sure the newspaper is <u>reputable</u>, not a tabloid with gossip and false stories.” (Step 2).\nThe underlined word has the closest meaning to ...',
+    options: ["Respectable.", "Adaptable.", "Readable", "Capable.", "Reachable."],
+    correct: 0, // A
+    student: 2, // C
+    explanation: '<strong>Reputable</strong> berarti bereputasi baik, terpercaya, dan terhormat (kontras dengan tabloid gosip dan berita bohong). Sinonim terdekatnya adalah <strong>Respectable</strong> (terhormat / layak dipercaya).',
+    whyNot: '<strong>Adaptable</strong> = mudah beradaptasi, <strong>Readable</strong> = mudah dibaca, <strong>Capable</strong> = mampu, <strong>Reachable</strong> = dapat dijangkau. Semuanya tidak berkaitan dengan reputasi/kepercayaan.',
+    tip: 'Lihat akar katanya: <strong>reputable</strong> berasal dari kata <strong>reputation</strong> (reputasi/nama baik) → paling dekat dengan <strong>respectable</strong> (terhormat/bereputasi baik).'
+  }
+];
+
+const PASSAGE_TRANS = {
+  p16_18: `🇮🇩 Terjemahan Teks:
+Penting! Untuk siswa kelas 7 dan 8.
+Perhatian! Bulan Desember telah tiba! Ini adalah bulan yang spesial. Lomba bercerita (story telling) akan diadakan seperti biasa. Ayo ikuti! Bergabung sekarang!
+Tersedia hadiah menarik untuk tiga pemenang terbaik. Latih bahasa Inggrismu dan segera mendaftar untuk lomba.
+Pendaftaran: Pak Suryono (Ruang Administrasi), pukul 08.00–14.00, Senin–Jumat, sebelum 21 Agustus.`,
+  p19_21: `🇮🇩 Terjemahan Teks:
+12 November 2019 — Kepada: Seluruh pengurus OSIS Hallorian Elementary School (HES).
+Sesuai program sekolah, sekolah kita akan merayakan ulang tahun ke-73 pada bulan Desember mendatang. Oleh karena itu, kami mengundang Anda untuk menghadiri rapat pada:
+Hari/Tanggal: Sabtu, 16 November 2020 | Tempat: Ruang OSIS | Waktu: 13.00–15.00.
+Ada beberapa hal sangat penting (krusial) yang akan dibahas: menentukan tanggal dan tempat perayaan, hadiah bagi para pemenang, dll. Mengingat pentingnya rapat ini, kehadiran Anda wajib. Harap datang tepat waktu.
+Ketua OSIS, Kartika.`,
+  p22_25: `🇮🇩 Terjemahan Teks:
+Yogyakarta, 21 November 2020 — Untuk Naya tersayang,
+Saat ini sulit menemukan sahabat sejati sepertimu. Aku merasa sangat beruntung memilikimu sebagai teman. Tanpamu, hidupku pasti sangat membosankan. Aku masih ingat hari pertama sekolah saat kita kecil. Kamu memanggilku dan memberiku tempat duduk. Momen itu tidak mudah dilupakan. Itu adalah awal persahabatan panjang kita. Kamu bahkan sering berbagi makanan saat ibuku lupa memberi uang saku, dan meminjamkanku kamus saat aku lupa membawanya. Hampir 15 tahun kita berbagi suka dan duka. Sekarang, kamu tidak di sini lagi. Aku ingin berterima kasih karena selalu ada untukku di masa senang maupun susah.
+Sudah waktunya kita berpisah. Kamu harus pindah ke Surabaya. Sulit bagiku mengucapkan selamat tinggal. Aku tidak ingin kamu pergi, tapi aku tahu pindah ke Surabaya sangat penting untuk masa depanmu. Semoga semua mimpimu tercapai di kota barumu. Jangan lupakan aku, tetaplah berkomunikasi, kirim email tentang kegiatanmu di sana. Jangan biarkan jarak memutus persahabatan kita. Aku tidak sabar bertemu kamu lagi segera.
+Salam hangat, Teressa Wijaya.`,
+  p26_29: `🇮🇩 Terjemahan Teks:
+Saat aku berumur tujuh tahun, aku diberi dompet kecil untuk menyimpan uang sakuku. Aku sangat senang dan menyimpannya di saku celana belakang.
+Suatu hari, saat jam istirahat di sekolah, aku menyadari dompetku hilang. Aku mencarinya tetapi tidak ketemu. Ada uang di dalam dompet itu sehingga aku tidak bisa membeli makanan. Aku hampir menangis, bukan karena kehilangan dompet berhargaku, melainkan karena takut dimarahi orang tuaku. Akhirnya aku kelaparan hari itu.
+Di kelas aku tidak bisa berkonsentrasi belajar sama sekali. Aku terus memikirkan bagaimana aku kehilangan dompet dan bagaimana reaksi orang tuaku nanti. Bagaimana aku menjelaskannya? Aku tidak tahu apakah ada yang mengambilnya atau jatuh sendiri. Aku berharap seseorang menemukannya dan mengembalikannya padaku.
+Saat aku memberi tahu ibuku, beliau marah dan berkata itu tidak akan terjadi jika aku berhati-hati. Saat ayahku pulang, beliau juga marah dan berkata tidak akan ada dompet lagi untukku sampai aku lebih besar.
+Untungnya, aku masih diberi uang saku oleh orang tuaku. Aku senang bisa bilang aku tidak pernah kehilangan barang lagi. Aku telah belajar untuk lebih berhati-hati.`,
+  p30: `🇮🇩 Terjemahan Teks (Tips Membaca Koran):
+1. Cari koran lokal yang baik dan dapat dipercaya.
+2. Pastikan koran tersebut bereputasi baik (reputable), bukan tabloid yang hanya fokus pada gosip dan berita bohong.
+3. Baca judul utama (headline) dan berita unggulan di halaman depan, lihat apakah ada yang menarik.
+4. Jika menarik, baca dan lanjutkan ke halaman dalam jika beritanya bersambung.
+5–9. Setelah selesai, kembali ke halaman depan atau lanjut ke halaman berikutnya dan ulangi proses yang sama sampai selesai membaca semua artikel menarik.`
+};
+
+const PROMPT_TRANS = {
+  1: 'Pilih modal verb yang tepat untuk melengkapi kalimat: "Kamu _______ menyelesaikan PR-mu sebelum menonton televisi."',
+  2: 'Kalimat manakah yang ditulis dengan benar sebagai kalimat perintah (imperative)?',
+  3: 'Kalimat manakah yang menggunakan "There is" atau "There are" dengan benar?',
+  4: 'Kata penunjuk jumlah (quantifier) manakah yang tepat untuk melengkapi kalimat: "Ada _______ siswa di perpustakaan hari ini."?',
+  5: 'Kombinasi kata tanya dan modal verb manakah yang paling tepat untuk konteks ini: "_______ _______ kamu membantuku mengangkat kotak-kotak ini?"',
+  6: 'Kombinasi kalimat perintah (imperative) dan modal verb manakah yang paling efektif untuk memberikan nasihat yang kuat?',
+  7: 'Analisis kalimat perintah ini dan tentukan keefektifannya: "Jangan lupa membawa PR-mu, dan kamu harus menyelesaikannya sebelum kelas." Pernyataan manakah yang paling tepat mengevaluasi kalimat ini?',
+  8: 'Baca kalimat berikut dan tentukan arti kata "dilapidated" menggunakan petunjuk konteks: "Jembatan tua itu begitu dilapidated sehingga dewan kota memutuskan untuk merobohkannya dan membangun yang baru." Apa arti "dilapidated"?',
+  9: 'Kalimat manakah yang disusun dengan benar sehingga menyampaikan gagasan yang utuh (kalimat lengkap)?',
+  10: 'Baca teks berikut dan temukan hubungan sebab-akibat: "Sarah belajar giat untuk ujian matematika karena ingin memperbaiki nilainya. Akibatnya, ia mendapat nilai 95% dan lebih percaya diri." Manakah yang merupakan SEBAB (cause) dalam teks ini?',
+  11: 'Baca teks tentang fotosintesis berikut, lalu pilih kalimat yang paling tepat merangkum (summarize) keseluruhan isi teks.',
+  12: 'Kalimat manakah yang menggunakan Simple Past Tense (bentuk lampau) dengan benar?',
+  13: 'Bandingkan dua kalimat ini: "She lives in London" dan "She lives on Baker Street." Apa perbedaan fungsi kedua kata depan (preposition) tersebut?',
+  14: 'Pada kalimat "Dokumen-dokumen disimpan di dalam lemari (in the cabinet) di kantor (at the office) di Jalan Main (on Main Street)", bagaimana urutan tingkat lokasi (spatial hierarchy) yang dibentuk kata depan tersebut?',
+  15: 'Analisis penggunaan tenses pada cerita berikut: "Ia masuk ke ruangan (walked). Semua orang sedang menatapnya (was staring). Mereka sudah menunggunya (had been waiting). Ia tersenyum dan duduk (smiled and took)." Mengapa penulis memakai tenses yang berbeda-beda?',
+  16: 'Teks pengumuman tersebut ditulis dengan tujuan untuk ...',
+  17: 'Apa yang pertama kali harus dilakukan siswa untuk bergabung dalam lomba?',
+  18: 'Dari teks tersebut, kita dapat menyimpulkan bahwa lomba diadakan setiap ...',
+  19: 'Teks surat undangan tersebut ditulis untuk ...',
+  20: 'Hal-hal apa saja yang akan dibahas di dalam rapat?',
+  21: '“Kami memiliki beberapa hal yang sangat penting (crucial) dalam agenda untuk dibahas.” Apa arti kata yang digarisbawahi?',
+  22: 'Apa tujuan penulis menulis surat pribadi tersebut?',
+  23: 'Momen tak terlupakan bersama Naya yang selalu diingat Teresa adalah ketika Naya ...',
+  24: 'Mengapa penulis mengucapkan "terima kasih" kepada sahabatnya melalui surat?',
+  25: 'Dari teks tersebut, kita dapat menyimpulkan bahwa Naya ...',
+  26: '“Bukan karena kehilangan dompet berhargaku (precious), melainkan karena takut dimarahi orang tuaku.” Arti terdekat kata yang digarisbawahi adalah ...',
+  27: '“Aku berharap seseorang menemukannya (it) dan mengembalikannya padaku.” Kata "it" yang digarisbawahi merujuk pada ...',
+  28: 'Mengapa penulis sulit berkonsentrasi saat belajar di kelas?',
+  29: 'Dari teks di atas, kita dapat menyimpulkan bahwa penulis ...',
+  30: '“Pastikan koran tersebut bereputasi baik (reputable), bukan tabloid berisi gosip dan berita bohong.” Kata yang digarisbawahi memiliki arti terdekat dengan ...'
+};
+
+const LETTERS = ["A", "B", "C", "D", "E"];
+let currentMode = "study"; // 'study' | 'quiz'
+let currentStatusFilter = "all"; // 'all' | 'correct' | 'wrong'
+let currentTopicFilter = "all";
+let quizAnswers = {}; // { qNo: optionIndex }
+let showTranslations = true;
+
+function toggleTranslations() {
+  showTranslations = !showTranslations;
+  document.body.classList.toggle("hide-trans", !showTranslations);
+  document.getElementById("btnTransToggle").textContent = showTranslations ? "🇮🇩 Terjemahan: ON" : "🇮🇩 Terjemahan: OFF";
+}
+
+function getStudentStatus(q) {
+  if (q.student === null) return "blank";
+  return q.student === q.correct ? "correct" : "wrong";
+}
+
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById("btnStudyMode").classList.toggle("active", mode === "study");
+  document.getElementById("btnQuizMode").classList.toggle("active", mode === "quiz");
+  document.getElementById("quizBanner").classList.toggle("show", mode === "quiz");
+  updateQuizScore();
+  renderNav();
+  renderQuestions();
+}
+
+function setFilter(filter, btn) {
+  currentStatusFilter = filter;
+  document.querySelectorAll("#statusFilters .pill").forEach(p => p.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderQuestions();
+}
+
+function setTopicFilter(topic) {
+  currentTopicFilter = topic;
+  document.getElementById("topicFilterLabel").textContent = "Topik: " + (topic === "all" ? "Semua" : topic);
+  renderQuestions();
+}
+
+function resetQuiz() {
+  quizAnswers = {};
+  updateQuizScore();
+  renderNav();
+  renderQuestions();
+}
+
+function selectQuizAnswer(qNo, optIdx) {
+  if (currentMode !== "quiz") return;
+  quizAnswers[qNo] = optIdx;
+  updateQuizScore();
+  renderNav();
+  renderQuestions();
+}
+
+function updateQuizScore() {
+  const answeredKeys = Object.keys(quizAnswers);
+  let correctCount = 0;
+  answeredKeys.forEach(k => {
+    const q = QUESTIONS.find(x => x.no === Number(k));
+    if (q && quizAnswers[k] === q.correct) correctCount++;
+  });
+  document.getElementById("quizScoreText").textContent = `${correctCount} / ${answeredKeys.length} Benar`;
+}
+
+function renderTopics() {
+  const map = {};
+  QUESTIONS.forEach(q => {
+    if (!map[q.topic]) map[q.topic] = { total: 0, correct: 0 };
+    map[q.topic].total++;
+    if (q.student === q.correct) map[q.topic].correct++;
+  });
+
+  const container = document.getElementById("topicList");
+  container.innerHTML = Object.entries(map).map(([topic, data]) => {
+    const pct = Math.round((data.correct / data.total) * 100);
+    return `
+      <div class="topic-row" onclick="setTopicFilter('${topic.replace(/'/g, "\\'")}')">
+        <div class="topic-meta">
+          <span>${topic}</span>
+          <span>${data.correct}/${data.total} benar (${pct}%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${pct}%"></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderNav() {
+  const grid = document.getElementById("navGrid");
+  const legend = document.getElementById("navLegend");
+
+  if (currentMode === "quiz") {
+    legend.innerHTML = `
+      <span><i class="dot" style="background:#16a34a;"></i> Benar (Latihan)</span>
+      <span><i class="dot" style="background:#dc2626;"></i> Salah (Latihan)</span>
+      <span><i class="dot" style="background:#f8fafc; border:1px solid #cbd5e1;"></i> Belum dijawab</span>
+    `;
+  } else {
+    legend.innerHTML = `
+      <span><i class="dot" style="background:#86efac; border:1px solid #15803d;"></i> Benar di video</span>
+      <span><i class="dot" style="background:#fca5a5; border:1px solid #b91c1c;"></i> Salah di video</span>
+      <span><i class="dot" style="background:#fcd34d; border:1px solid #b45309;"></i> Kosong / dilewati</span>
+    `;
+  }
+
+  grid.innerHTML = QUESTIONS.map(q => {
+    let cls = "";
+    if (currentMode === "quiz") {
+      if (quizAnswers[q.no] !== undefined) {
+        cls = quizAnswers[q.no] === q.correct ? "quiz-correct" : "quiz-wrong";
+      }
+    } else {
+      cls = getStudentStatus(q);
+    }
+    return `<button class="nav-num ${cls}" onclick="jumpToQuestion(${q.no})" title="Soal No. ${q.no}">${q.no}</button>`;
+  }).join("");
+}
+
+function jumpToQuestion(no) {
+  let el = document.getElementById("q-" + no);
+  if (!el) {
+    // Reset filters so the question becomes visible
+    currentStatusFilter = "all";
+    currentTopicFilter = "all";
+    document.getElementById("searchInput").value = "";
+    document.querySelectorAll("#statusFilters .pill").forEach(p => {
+      p.classList.toggle("active", p.dataset.filter === "all");
+    });
+    document.getElementById("topicFilterLabel").textContent = "Topik: Semua";
+    renderQuestions();
+    el = document.getElementById("q-" + no);
+  }
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function togglePassage(id) {
+  const el = document.getElementById(id);
+  const icon = document.getElementById(id + "-icon");
+  if (!el) return;
+  const collapsed = el.classList.toggle("collapsed");
+  if (icon) icon.textContent = collapsed ? "▼ Tampilkan Teks" : "▲ Sembunyikan Teks";
+}
+
+function renderQuestions() {
+  const search = document.getElementById("searchInput").value.trim().toLowerCase();
+  const filtered = QUESTIONS.filter(q => {
+    const st = getStudentStatus(q);
+    if (currentStatusFilter === "correct" && st !== "correct") return false;
+    if (currentStatusFilter === "wrong" && st === "correct") return false;
+    if (currentTopicFilter !== "all" && q.topic !== currentTopicFilter) return false;
+    if (search) {
+      const hay = [
+        "soal " + q.no,
+        String(q.no),
+        q.topic,
+        q.prompt,
+        ...q.options,
+        q.explanation,
+        q.passageKey ? PASSAGES[q.passageKey].text : ""
+      ].join(" ").toLowerCase();
+      if (!hay.includes(search)) return false;
+    }
+    return true;
+  });
+
+  const list = document.getElementById("qList");
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty-state">Tidak ada soal yang cocok dengan filter/pencarian. <br><br><button class="btn-action" onclick="jumpToQuestion(1)">Tampilkan Semua Soal</button></div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(q => {
+    const st = getStudentStatus(q);
+    const quizAnswered = quizAnswers[q.no] !== undefined;
+    const showSolution = currentMode === "study" || quizAnswered;
+
+    let statusBadgeHtml = "";
+    if (currentMode === "study") {
+      if (st === "correct") {
+        statusBadgeHtml = `<span class="status-badge correct">✅ Benar di Video (${LETTERS[q.student]})</span>`;
+      } else if (st === "wrong") {
+        statusBadgeHtml = `<span class="status-badge wrong">❌ Pilihan di Video: ${LETTERS[q.student]} • Kunci: ${LETTERS[q.correct]}</span>`;
+      } else {
+        statusBadgeHtml = `<span class="status-badge blank">⚠️ Belum Dipilih di Video • Kunci: ${LETTERS[q.correct]}</span>`;
+      }
+    } else if (quizAnswered) {
+      if (quizAnswers[q.no] === q.correct) {
+        statusBadgeHtml = `<span class="status-badge correct">🎉 Jawabanmu Benar! (${LETTERS[q.correct]})</span>`;
+      } else {
+        statusBadgeHtml = `<span class="status-badge wrong">❌ Pilihanmu: ${LETTERS[quizAnswers[q.no]]} • Kunci: ${LETTERS[q.correct]}</span>`;
+      }
+    } else {
+      statusBadgeHtml = `<span class="status-badge" style="background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;">⏳ Silakan pilih jawaban</span>`;
+    }
+
+    let passageHtml = "";
+    if (q.passageKey) {
+      const p = PASSAGES[q.passageKey];
+      const pid = `passage-${q.no}`;
+      // Auto-expand first question of each passage group, collapse subsequent ones for cleanliness
+      const isFirstOfPassage = [16, 19, 22, 26, 30].includes(q.no);
+      passageHtml = `
+        <div class="passage-box">
+          <div class="passage-toggle" onclick="togglePassage('${pid}')">
+            <span>📄 ${p.title}</span>
+            <span id="${pid}-icon" style="font-size:0.8rem;">${isFirstOfPassage ? "▲ Sembunyikan Teks" : "▼ Tampilkan Teks"}</span>
+          </div>
+          <div id="${pid}" class="passage-content ${isFirstOfPassage ? "" : "collapsed"}">${p.text}<div class="passage-trans">${PASSAGE_TRANS[q.passageKey] || ""}</div></div>
+        </div>
+      `;
+    }
+
+    const optionsHtml = q.options.map((optText, idx) => {
+      let cls = "opt";
+      let flags = "";
+
+      if (currentMode === "quiz" && !quizAnswered) {
+        cls += " clickable";
+      }
+
+      if (showSolution) {
+        if (idx === q.correct) {
+          cls += " is-correct";
+          flags += `<span class="opt-flag" style="background:#16a34a; color:#fff;">Kunci</span>`;
+        }
+        if (currentMode === "study" && idx === q.student) {
+          if (idx !== q.correct) cls += " is-wrong-student";
+          flags += `<span class="opt-flag" style="background:${idx === q.correct ? '#15803d' : '#dc2626'}; color:#fff;">Pilihan di Video</span>`;
+        }
+        if (currentMode === "quiz" && idx === quizAnswers[q.no]) {
+          if (idx !== q.correct) cls += " is-wrong-student";
+          flags += `<span class="opt-flag" style="background:${idx === q.correct ? '#15803d' : '#dc2626'}; color:#fff;">Pilihanmu</span>`;
+        }
+      }
+
+      const clickAttr = currentMode === "quiz" ? `onclick="selectQuizAnswer(${q.no}, ${idx})"` : "";
+      return `
+        <button type="button" class="${cls}" ${clickAttr}>
+          <span class="opt-letter">${LETTERS[idx]}</span>
+          <span class="opt-text">${optText}${flags}</span>
+        </button>
+      `;
+    }).join("");
+
+    const explanationHtml = showSolution ? `
+      <div class="exp-box">
+        <div class="exp-title">💡 Pembahasan Jawaban Benar (${LETTERS[q.correct]})</div>
+        <p class="exp-body">${q.explanation}</p>
+        <div class="exp-why-not"><strong>Mengapa opsi lain kurang tepat?</strong> ${q.whyNot}</div>
+        <div class="exp-tip"><strong>⭐ Tips & Catatan Penting:</strong> ${q.tip}</div>
+      </div>
+    ` : "";
+
+    return `
+      <article class="q-card" id="q-${q.no}">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="q-num-badge">Soal No. ${q.no}</span>
+            <span class="topic-tag">${q.topic}</span>
+          </div>
+          ${statusBadgeHtml}
+        </div>
+        ${passageHtml}
+        <div class="q-prompt">${q.prompt.replace(/\n/g, "<br>")}</div>
+        <div class="q-trans"><strong>🇮🇩 Arti Soal:</strong> ${PROMPT_TRANS[q.no] || ""}</div>
+        <div class="options-grid">${optionsHtml}</div>
+        ${explanationHtml}
+      </article>
+    `;
+  }).join("");
+}
+
+// Init
+renderTopics();
+renderNav();
+renderQuestions();
+</script>
+</body>
+</html>

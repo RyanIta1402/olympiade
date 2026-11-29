@@ -18,15 +18,15 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Ruang Belajar Olimpiade Matematika",
-    template: "%s — Olimpiade Matematika",
+    default: "Ruang Belajar — Olimpiade & Latihan",
+    template: "%s — Ruang Belajar",
   },
   description:
-    "Kumpulan materi, latihan soal, dan simulasi ujian olimpiade matematika SD dalam satu halaman.",
+    "Kumpulan materi, latihan soal, simulasi ujian, dan pembahasan untuk matematika, IPA, bahasa Inggris, dan coding dalam satu halaman.",
   openGraph: {
     type: "website",
     locale: "id_ID",
-    siteName: "Ruang Belajar Olimpiade Matematika",
+    siteName: "Ruang Belajar",
   },
 };
 

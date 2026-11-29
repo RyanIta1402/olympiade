@@ -72,3 +72,56 @@ const DEFAULT_TONE: Tone = {
 export function gayaKategori(category: string): Tone {
   return TONE[category] ?? DEFAULT_TONE;
 }
+
+const MAPEL: Record<string, Tone> = {
+  matematika: {
+    icon: "🔢",
+    tone: "var(--tone-indigo)",
+    toneBg: "var(--tone-indigo-bg)",
+  },
+  "bahasa-inggris": {
+    icon: "🔤",
+    tone: "var(--tone-rose)",
+    toneBg: "var(--tone-rose-bg)",
+  },
+  "bahasa-indonesia": {
+    icon: "📖",
+    tone: "var(--tone-amber)",
+    toneBg: "var(--tone-amber-bg)",
+  },
+  ipa: {
+    icon: "🔬",
+    tone: "var(--tone-emerald)",
+    toneBg: "var(--tone-emerald-bg)",
+  },
+  ips: {
+    icon: "🌏",
+    tone: "var(--tone-emerald)",
+    toneBg: "var(--tone-emerald-bg)",
+  },
+  coding: {
+    icon: "💻",
+    tone: "var(--tone-violet)",
+    toneBg: "var(--tone-violet-bg)",
+  },
+  informatika: {
+    icon: "💻",
+    tone: "var(--tone-violet)",
+    toneBg: "var(--tone-violet-bg)",
+  },
+};
+
+const MAPEL_DEFAULT: Tone = {
+  icon: "📚",
+  tone: "var(--tone-indigo)",
+  toneBg: "var(--tone-indigo-bg)",
+};
+
+export function gayaMapel(subjectSlug: string): Tone {
+  return MAPEL[subjectSlug] ?? MAPEL_DEFAULT;
+}
+
+/** Alamat file materi di dalam public/konten. */
+export function alamatKonten(relPath: string): string {
+  return `/konten/${relPath.split("/").map(encodeURIComponent).join("/")}`;
+}

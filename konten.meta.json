@@ -1,5 +1,15 @@
 {
-  "_catatan": "Opsional. Pakai nama slug (nama file tanpa .html) untuk menimpa judul/deskripsi/kategori/tanggal hasil deteksi otomatis.",
+  "_catatan": "Opsional. Pakai nama slug (nama file tanpa .html) untuk menimpa judul/deskripsi/kategori/tanggal hasil deteksi otomatis. Bagian _mapel mengatur nama tampilan tiap folder mata pelajaran.",
+  "_mapel": {
+    "matematika": { "name": "Matematika" },
+    "bahasa-inggris": { "name": "Bahasa Inggris" }
+  },
+  "pembahasan-olimpiade-bahasa-inggris": {
+    "title": "Pembahasan Olimpiade Bahasa Inggris PIJAR SD",
+    "description": "Pembahasan lengkap dan interaktif soal olimpiade Bahasa Inggris tingkat SD, dibedah per nomor.",
+    "category": "Pembahasan Soal",
+    "date": "2026-11-29"
+  },
   "ksgi-matematika-01-11-2026": {
     "title": "Pembahasan KSGI Matematika SD 2026",
     "description": "Pembahasan lengkap 20 soal pilihan ganda KSGI tingkat provinsi, dibedah langkah demi langkah.",

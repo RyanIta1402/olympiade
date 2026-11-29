@@ -19,6 +19,8 @@
   --tone-amber-bg: #fdf1dd;
   --tone-rose: #be1d55;
   --tone-rose-bg: #fdeaf1;
+  --tone-violet: #7c3aed;
+  --tone-violet-bg: #f2e9fe;
   --radius: 18px;
 }
 
@@ -44,6 +46,8 @@
     --tone-amber-bg: #342208;
     --tone-rose: #ff8fb4;
     --tone-rose-bg: #3a0f23;
+    --tone-violet: #c4a5ff;
+    --tone-violet-bg: #291a4e;
   }
 }
 
@@ -113,11 +117,81 @@ a {
   line-height: 1.6;
 }
 
+/* ---------- Pemilih mata pelajaran ---------- */
+.mapel-bar {
+  display: flex;
+  gap: 10px;
+  margin-top: 26px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mapel-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.mapel {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 16px 10px 11px;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mapel:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--tone) 45%, var(--border));
+}
+
+.mapel[aria-selected="true"] {
+  border-color: var(--tone);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--tone) 16%, transparent),
+    var(--shadow);
+}
+
+.mapel-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  font-size: 1.1rem;
+  background: var(--tone-bg);
+  border-radius: 11px;
+}
+
+.mapel-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.mapel-name {
+  font-size: 0.92rem;
+  font-weight: 680;
+}
+
+.mapel-count {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
 .stats {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 22px;
+  margin: 16px 0 18px;
 }
 
 .stat {
@@ -196,6 +270,14 @@ a {
     background-clip: text;
     color: transparent;
   }
+}
+
+.brand-mapel {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .hero .hero-tag {
@@ -548,6 +630,17 @@ a {
   border-color: var(--accent);
 }
 
+.viewer-subject {
+  flex: none;
+  padding: 6px 11px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--tone);
+  background: var(--tone-bg);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
 .viewer-title {
   flex: 1;
   min-width: 0;
@@ -594,6 +687,14 @@ a {
   }
   .card-go {
     display: none;
+  }
+  .mapel {
+    gap: 9px;
+    padding: 8px 13px 8px 9px;
+  }
+  .mapel-icon {
+    width: 32px;
+    height: 32px;
   }
   .viewer-title {
     display: none;

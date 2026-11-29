@@ -1,4 +1,4 @@
-// Memindai public/konten/*.html lalu menulis lib/materi-data.ts
+// Memindai public/konten/<mata-pelajaran>/*.html lalu menulis lib/materi-data.ts
 // Jalan otomatis lewat npm "predev" / "prebuild".
 import { readdir, readFile, stat, writeFile, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -51,7 +51,10 @@ function deskripsi(html) {
     /<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i,
   );
   if (meta) return decode(meta[1]);
-  const sub = pick(html, /<p[^>]*class=["'][^"']*(?:sub|lead|desc)[^"']*["'][^>]*>([\s\S]*?)<\/p>/i);
+  const sub = pick(
+    html,
+    /<p[^>]*class=["'][^"']*(?:sub|lead|desc)[^"']*["'][^>]*>([\s\S]*?)<\/p>/i,
+  );
   if (sub && sub.length > 15) return potong(sub);
   const paras = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map((m) =>
     stripTags(m[1]),
@@ -67,8 +70,9 @@ function potong(teks, max = 160) {
 
 function kategori(file, title) {
   const s = `${file} ${title}`.toLowerCase();
-  if (/simulasi|ujian|try\s*out|tryout/.test(s)) return "Simulasi Ujian";
-  if (/kuis|quiz|latihan|soal|challenge/.test(s)) return "Latihan Soal";
+  if (/simulasi|try\s*out|tryout/.test(s)) return "Simulasi Ujian";
+  if (/pembahasan/.test(s)) return "Pembahasan Soal";
+  if (/kuis|quiz|latihan|soal|challenge|pas |ujian/.test(s)) return "Latihan Soal";
   return "Materi Belajar";
 }
 
@@ -90,6 +94,29 @@ function hitungSoal(html) {
   return Math.max(...kandidat, 0);
 }
 
+function judulMapel(folder) {
+  return folder
+    .replace(/[-_]+/g, " ")
+    .split(" ")
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+// Daftar file .html di dalam folder, maksimal satu tingkat subfolder.
+async function daftarFile(dir, prefix = "") {
+  const hasil = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      if (!prefix) hasil.push(...(await daftarFile(path.join(dir, entry.name), rel)));
+    } else if (/\.html?$/i.test(entry.name)) {
+      hasil.push(rel);
+    }
+  }
+  return hasil;
+}
+
 async function main() {
   if (!existsSync(KONTEN_DIR)) {
     await mkdir(KONTEN_DIR, { recursive: true });
@@ -103,20 +130,37 @@ async function main() {
       console.warn("[manifest] konten.meta.json diabaikan:", err.message);
     }
   }
+  const mapelMeta = overrides._mapel ?? {};
 
-  const files = (await readdir(KONTEN_DIR)).filter((f) => /\.html?$/i.test(f));
+  const relatif = await daftarFile(KONTEN_DIR);
+  const pakaiSlug = new Set();
   const items = [];
 
-  for (const file of files) {
-    const full = path.join(KONTEN_DIR, file);
+  for (const rel of relatif.sort()) {
+    const full = path.join(KONTEN_DIR, rel);
     const [html, info] = await Promise.all([readFile(full, "utf8"), stat(full)]);
-    const slug = file.replace(/\.html?$/i, "");
+
+    const potonganPath = rel.split("/");
+    const file = potonganPath.pop();
+    const folder = potonganPath[0] ?? "";
+    const subjectSlug = folder || "umum";
+
+    const stem = file.replace(/\.html?$/i, "");
+    let slug = stem;
+    if (pakaiSlug.has(slug)) slug = `${subjectSlug}-${stem}`;
+    pakaiSlug.add(slug);
+
     const title = judul(html, file);
-    const o = overrides[file] ?? overrides[slug] ?? {};
+    const o = overrides[slug] ?? overrides[stem] ?? overrides[file] ?? {};
 
     items.push({
       slug,
-      file,
+      path: rel,
+      subject:
+        o.subject ??
+        mapelMeta[subjectSlug]?.name ??
+        (folder ? judulMapel(folder) : "Umum"),
+      subjectSlug,
       title: o.title ?? title,
       description: o.description ?? deskripsi(html),
       category: o.category ?? kategori(file, title),
@@ -136,13 +180,22 @@ async function main() {
 
   await mkdir(path.dirname(OUT_FILE), { recursive: true });
   const body = `// File ini dibuat otomatis oleh scripts/build-manifest.mjs — jangan diedit manual.
-// Tambah materi: taruh file .html di public/konten/ lalu jalankan \`npm run manifest\`.
+// Tambah materi: taruh file .html di public/konten/<mata-pelajaran>/ lalu jalankan \`npm run manifest\`.
 import type { Materi } from "./types";
 
 export const materiList: Materi[] = ${JSON.stringify(items, null, 2)};
 `;
   await writeFile(OUT_FILE, body, "utf8");
-  console.log(`[manifest] ${items.length} materi ditulis ke lib/materi-data.ts`);
+
+  const perMapel = items.reduce((acc, i) => {
+    acc[i.subject] = (acc[i.subject] ?? 0) + 1;
+    return acc;
+  }, {});
+  console.log(
+    `[manifest] ${items.length} materi (${Object.entries(perMapel)
+      .map(([k, v]) => `${k}: ${v}`)
+      .join(", ")}) ditulis ke lib/materi-data.ts`,
+  );
 }
 
 main().catch((err) => {

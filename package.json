@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "manifest": "node scripts/build-manifest.mjs",
+    "logo": "node scripts/build-logo.mjs",
     "predev": "node scripts/build-manifest.mjs",
     "dev": "next dev",
     "prebuild": "node scripts/build-manifest.mjs",

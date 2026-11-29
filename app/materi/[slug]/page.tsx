@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { materiList } from "@/lib/materi-data";
+import { alamatKonten, gayaMapel } from "@/lib/format";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,7 +23,8 @@ export default async function MateriPage({ params }: Props) {
   const item = materiList.find((m) => m.slug === slug);
   if (!item) notFound();
 
-  const src = `/konten/${encodeURIComponent(item.file)}`;
+  const src = alamatKonten(item.path);
+  const gayaM = gayaMapel(item.subjectSlug);
 
   return (
     <div className="viewer">
@@ -52,6 +54,17 @@ export default async function MateriPage({ params }: Props) {
           </svg>
           Daftar materi
         </Link>
+        <span
+          className="viewer-subject"
+          style={
+            {
+              "--tone": gayaM.tone,
+              "--tone-bg": gayaM.toneBg,
+            } as React.CSSProperties
+          }
+        >
+          {gayaM.icon} {item.subject}
+        </span>
         <span className="viewer-title">{item.title}</span>
         <a className="viewer-open" href={src} target="_blank" rel="noopener noreferrer">
           Buka penuh

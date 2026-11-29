@@ -1,8 +1,8 @@
-# Ruang Belajar Olimpiade Matematika
+# Ruang Belajar Olimpiade
 
-Portal Next.js untuk mengumpulkan semua materi HTML interaktif persiapan olimpiade
-matematika SD — materi belajar, latihan soal, simulasi ujian, dan pembahasan — dalam
-satu daftar yang rapi, dengan tab per bulan, pencarian, dan filter kategori.
+Portal Next.js untuk mengumpulkan materi HTML interaktif persiapan olimpiade dan ujian
+sekolah dalam satu daftar yang rapi: pilih **mata pelajaran**, lalu saring lagi lewat tab
+bulan, pencarian, dan kategori.
 
 Produksi: https://olympiade-cyan.vercel.app
 
@@ -10,7 +10,7 @@ Produksi: https://olympiade-cyan.vercel.app
 
 ```
 app/
-  page.tsx                   halaman depan: banner logo + daftar materi
+  page.tsx                   halaman depan: logo + daftar materi
   materi/[slug]/page.tsx     pembuka materi (iframe + tombol kembali)
   not-found.tsx              halaman 404
   layout.tsx                 metadata, font, preview share
@@ -18,44 +18,81 @@ app/
   icon.png                   favicon
   opengraph-image.png        gambar preview saat link dibagikan
 components/
-  MateriBrowser.tsx          tab bulan, pencarian, filter kategori
+  MateriBrowser.tsx          pemilih mapel, tab bulan, pencarian, filter kategori
 lib/
   types.ts                   tipe data materi
-  format.ts                  format tanggal, label bulan, warna kategori
+  format.ts                  format tanggal, label bulan, warna kategori & mapel
   materi-data.ts             DIBUAT OTOMATIS, jangan diedit, tidak masuk git
 public/
-  konten/*.html              file materi aslinya
-  mark-olimpiade.png         simbol logo (lingkaran)
-konten.meta.json             judul/deskripsi/kategori/tanggal custom
-scripts/build-manifest.mjs   pemindai folder konten
+  konten/<mata-pelajaran>/*.html   file materi aslinya
+  mark-olimpiade.png               simbol logo (lingkaran)
+design/
+  logo-mark.svg              sumber logo, diedit di sini lalu `npm run logo`
+konten.meta.json             nama mapel + judul/deskripsi/kategori/tanggal custom
+scripts/
+  build-manifest.mjs         pemindai folder konten
+  build-logo.mjs             render logo jadi favicon, mark, dan gambar preview
 vercel.json                  memaksa Vercel membangun sebagai Next.js
 ```
 
+## Mata pelajaran = nama folder
+
+Setiap subfolder di dalam `public/konten/` menjadi satu mata pelajaran di tombol pemilih
+halaman depan:
+
+```
+public/konten/
+  matematika/        → tombol "Matematika"  🔢
+  bahasa-inggris/    → tombol "Bahasa Inggris"  🔤
+```
+
+Nama folder ditulis huruf kecil dengan tanda hubung, lalu ditampilkan dengan huruf kapital
+otomatis (`bahasa-inggris` → "Bahasa Inggris"). Mau nama tampilan yang lain, atur di bagian
+`_mapel` pada `konten.meta.json`:
+
+```json
+"_mapel": {
+  "ipa": { "name": "IPA" }
+}
+```
+
+Mapel yang sudah punya ikon dan warna sendiri: `matematika` 🔢, `bahasa-inggris` 🔤,
+`bahasa-indonesia` 📖, `ipa` 🔬, `ips` 🌏, `coding` 💻 (`informatika` juga). Folder lain
+memakai ikon 📚. Untuk menambah ikon baru, edit `MAPEL` di `lib/format.ts`.
+
+File yang ditaruh langsung di `public/konten/` tanpa subfolder tetap tampil, dikelompokkan
+sebagai "Umum".
+
 ## Menambah materi baru
 
-1. Simpan file `.html` ke `public/konten/`.
+1. Simpan file `.html` ke folder mata pelajarannya, misalnya
+   `public/konten/matematika/latihan-pecahan.html`.
 
-   Nama file jadi alamat halamannya, jadi pakai huruf kecil dan tanda hubung —
-   `latihan-kpk-fpb-prima.html` akan terbuka di `/materi/latihan-kpk-fpb-prima`.
-   Hindari spasi dan garis bawah.
+   Nama file jadi alamat halamannya — contoh di atas terbuka di `/materi/latihan-pecahan`.
+   Pakai huruf kecil dan tanda hubung, hindari spasi dan garis bawah. Kalau ada dua file
+   bernama sama di mapel berbeda, nama mapel otomatis ditambahkan di depan alamatnya.
 
    Kalau nama file memuat tanggal berformat `dd-mm-yyyy` (misalnya
-   `simulasi-iob-kelas-5-14-11-2026.html`), tanggal itu dipakai untuk menentukan
-   tab bulan. Kalau tidak ada, dipakai waktu file terakhir diubah — bisa bergeser
-   sendiri, jadi lebih aman diset manual di `konten.meta.json`.
+   `simulasi-iob-kelas-5-14-11-2026.html`), tanggal itu dipakai untuk menentukan tab bulan.
+   Kalau tidak ada, dipakai waktu file terakhir diubah — bisa bergeser sendiri, jadi lebih
+   aman diset manual.
 
-2. Judul diambil otomatis dari tag `<title>`, deskripsi dari meta description atau
-   paragraf pertama. Untuk mengaturnya sendiri, tambahkan entri di `konten.meta.json`:
+2. Judul diambil otomatis dari tag `<title>`, deskripsi dari meta description atau paragraf
+   pertama, kategori ditebak dari nama file dan judul. Untuk mengaturnya sendiri, tambahkan
+   entri di `konten.meta.json` dengan kunci berupa nama file tanpa `.html`:
 
    ```json
-   "latihan-kpk-fpb-prima": {
-     "title": "Latihan KPK, FPB & Faktorisasi Prima",
-     "description": "20 soal untuk menguasai kelipatan dan faktor persekutuan.",
+   "latihan-pecahan": {
+     "title": "Latihan Pecahan Senilai",
+     "description": "20 soal untuk melatih penyederhanaan dan perbandingan pecahan.",
      "category": "Latihan Soal",
-     "date": "2026-11-18",
+     "date": "2026-12-01",
      "questions": 20
    }
    ```
+
+   Isi `"questions": 0` kalau penghitung soal otomatis salah membaca dan kamu ingin
+   badge jumlah soal disembunyikan.
 
    Kategori yang punya ikon dan warna sendiri:
 
@@ -66,11 +103,11 @@ vercel.json                  memaksa Vercel membangun sebagai Next.js
    | `Simulasi Ujian`  | ⏱️   | merah  |
    | `Pembahasan Soal` | 🧩   | amber  |
 
-3. Commit dan push. Daftar, tab bulan, dan angka statistik di halaman depan
-   diperbarui otomatis saat build.
+3. Commit dan push. Daftar, tombol mapel, tab bulan, dan angka statistik diperbarui
+   otomatis saat build.
 
-Menghapus materi caranya sama: hapus filenya dari `public/konten/`, lalu hapus juga
-entrinya di `konten.meta.json` kalau ada.
+Menghapus materi caranya sama: hapus filenya, lalu hapus juga entrinya di
+`konten.meta.json` kalau ada.
 
 ## Menjalankan di komputer
 
@@ -79,23 +116,40 @@ npm install
 npm run dev
 ```
 
-Buka http://localhost:3000. Perintah `npm run manifest` memindai ulang folder konten
-tanpa menjalankan server — berguna setelah menambah file baru.
+Buka http://localhost:3000. Perintah `npm run manifest` memindai ulang folder konten tanpa
+menjalankan server — berguna setelah menambah file baru.
 
 ## Deploy ke Vercel
 
-Project ini tersambung ke repo GitHub `RyanIta1402/olympiade`, jadi setiap push ke
-`main` otomatis memicu deployment.
+Project ini tersambung ke repo GitHub `RyanIta1402/olympiade`, jadi setiap push ke `main`
+otomatis memicu deployment.
 
-`vercel.json` sudah mengunci `framework: nextjs`, jadi setelan Framework Preset di
-dashboard tidak perlu diubah lagi. Manifest materi dibangkitkan ulang tiap build lewat
-script `prebuild`.
+`vercel.json` sudah mengunci `framework: nextjs`, jadi setelan Framework Preset di dashboard
+tidak perlu diubah lagi. Manifest materi dibangkitkan ulang tiap build lewat script
+`prebuild`.
 
 Catatan: commit harus dibuat dengan email yang terhubung ke akun GitHub pemilik project
 Vercel. Commit dari email lain akan ditolak Vercel dengan status **Blocked**.
 
-## Aset logo
+## Logo
 
-`app/icon.png`, `app/opengraph-image.png`, dan `public/mark-olimpiade.png` dibuat dari
-satu file logo sumber memakai `sharp`. Simbol infinity dipotong terpisah dari tulisan
-"Olimpiade Matematika", karena judul di halaman depan ditulis sebagai teks, bukan gambar.
+Sumber logo ada di `design/logo-mark.svg` — lingkaran gelap berisi kilau di tengah, dua
+orbit, dan empat simbol mata pelajaran (π matematika, A bahasa, atom IPA, `<>` coding).
+Dibuat netral supaya cocok untuk semua pelajaran, bukan matematika saja.
+
+Setelah mengedit SVG-nya, render ulang semua turunannya:
+
+```
+npm run logo
+```
+
+Perintah itu menulis tiga file sekaligus:
+
+| File                       | Ukuran   | Dipakai untuk                      |
+| -------------------------- | -------- | ---------------------------------- |
+| `public/mark-olimpiade.png` | 400×400  | logo di halaman depan & bar materi |
+| `app/icon.png`              | 256×256  | favicon                            |
+| `app/opengraph-image.png`   | 1200×630 | preview saat link dibagikan        |
+
+Teks pada gambar preview (judul dan daftar mata pelajaran) diatur di bagian atas
+`scripts/build-logo.mjs`.

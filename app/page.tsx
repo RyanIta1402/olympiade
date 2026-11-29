@@ -1,15 +1,11 @@
 import Image from "next/image";
 import MateriBrowser from "@/components/MateriBrowser";
 import { materiList } from "@/lib/materi-data";
-import { tanggalPanjang } from "@/lib/format";
 
 export default function Home() {
-  const total = materiList.length;
-  const totalSoal = materiList.reduce((n, m) => n + m.questions, 0);
-  const terbaru = materiList
-    .map((m) => m.updatedAt)
-    .sort()
-    .at(-1);
+  const daftarMapel = Array.from(new Set(materiList.map((m) => m.subject))).sort(
+    (a, b) => a.localeCompare(b, "id"),
+  );
 
   return (
     <main className="shell">
@@ -25,34 +21,22 @@ export default function Home() {
           />
           <div>
             <span className="brand-eyebrow">Ruang Belajar</span>
-            <h1 className="brand-title">Olimpiade Matematika</h1>
+            <h1 className="brand-title">Olimpiade &amp; Latihan</h1>
+            <span className="brand-mapel">{daftarMapel.join(" · ")}</span>
           </div>
         </div>
         <p className="hero-tag">
-          Semua materi, latihan soal, dan simulasi ujian dikumpulkan di satu tempat.
-          Pilih salah satu di bawah, lalu kerjakan langsung dari HP atau laptop.
+          Pilih mata pelajaran dulu, lalu kerjakan materinya langsung dari HP atau
+          laptop — materi belajar, latihan soal, simulasi ujian, dan pembahasan.
         </p>
-        <div className="stats">
-          <div className="stat">
-            <b>{total}</b>
-            <span>Materi</span>
-          </div>
-          <div className="stat">
-            <b>{totalSoal}</b>
-            <span>Soal latihan</span>
-          </div>
-          <div className="stat">
-            <b>{terbaru ? tanggalPanjang(terbaru) : "-"}</b>
-            <span>Update terakhir</span>
-          </div>
-        </div>
       </header>
 
       <MateriBrowser items={materiList} />
 
       <p className="footer">
         Tambah materi baru: simpan file <code>.html</code> ke folder{" "}
-        <code>public/konten/</code>, lalu deploy ulang — otomatis muncul di daftar ini.
+        <code>public/konten/&lt;mata-pelajaran&gt;/</code>, lalu deploy ulang —
+        otomatis muncul di daftar ini.
       </p>
     </main>
   );
