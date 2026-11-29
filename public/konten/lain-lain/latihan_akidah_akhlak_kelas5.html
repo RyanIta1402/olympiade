@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persiapan Ujian Semester Ganjil — Akidah Akhlak Kelas 5</title>
+  <style>
+    :root {
+      --bg: #f3f8f6;
+      --surface: #ffffff;
+      --surface-soft: #f8faf9;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-soft: #ecfdf5;
+      --accent: #0d9488;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #d9e6e1;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #047857 0%, #0d9488 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(4, 120, 87, 0.22);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    /* Materi Accordion */
+    .materi-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .materi-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      width: 100%;
+      background: var(--surface);
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .materi-header:hover { background: var(--primary-soft); }
+    .materi-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+    .materi-title-wrap {
+      display: flex;
+      align-items: center;
+    }
+    .materi-chevron {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .materi-item.open .materi-chevron { transform: rotate(180deg); }
+    .materi-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .materi-item.open .materi-body { display: block; }
+    .materi-body h4 {
+      margin: 14px 0 6px;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+    .materi-body ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    .materi-body li { margin-bottom: 4px; }
+
+    .arab-box {
+      background: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      text-align: center;
+    }
+    .arab-text {
+      font-family: "Traditional Arabic", "Amiri", "Scheherazade New", serif;
+      font-size: 1.75rem;
+      line-height: 2;
+      color: #064e3b;
+      direction: rtl;
+    }
+    .arab-latin {
+      font-style: italic;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-top: 4px;
+    }
+
+    .tip-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .flashcard {
+      background: linear-gradient(135deg, #ecfdf5, #ccfbf1);
+      border: 2px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flashcard:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.14);
+    }
+    .flashcard.flipped {
+      background: linear-gradient(135deg, #fef9c3, #fef3c7);
+      border-color: #fcd34d;
+    }
+    .flashcard .fc-front {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+    .flashcard .fc-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .flashcard .fc-back {
+      display: none;
+      font-size: 0.9rem;
+      color: #78350f;
+      font-weight: 600;
+    }
+    .flashcard.flipped .fc-front,
+    .flashcard.flipped .fc-hint { display: none; }
+    .flashcard.flipped .fc-back { display: block; }
+
+    /* Story timeline box */
+    .story-box {
+      background: #fffdf7;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.94rem;
+    }
+    .story-part {
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8faf9;
+    }
+    .story-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Quiz Controls */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .stat-pill .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stat-pill .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #d9e6e1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+
+    .topic-chip {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .q-passage {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+      font-size: 0.96rem;
+      white-space: pre-line;
+    }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.94rem;
+    }
+    .explanation-box.show { display: block; }
+    .explanation-box.ok {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+    .explanation-box.err {
+      background: var(--danger-bg);
+      border: 1.5px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .q-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Number Navigator */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .num-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 7px 0;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s;
+    }
+    .num-btn:hover { border-color: var(--primary); }
+    .num-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.25);
+    }
+    .num-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .num-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .num-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Result Summary */
+    .result-banner {
+      background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+      border: 2px solid #6ee7b7;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .result-banner.show { display: block; }
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+    .topic-recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .recap-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+
+    /* All Questions Review Tab */
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .review-ans {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--success-bg);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #14532d;
+    }
+
+    @media print {
+      .tabs, .quiz-controls, .no-print { display: none !important; }
+      body { background: #fff; }
+      .section { display: block !important; }
+      #tab-kuis { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">Persiapan Ujian Semester Ganjil • MI / SD Kelas 5</div>
+    <h1>Akidah Akhlak: Pembahasan Materi & 40 Soal Interaktif</h1>
+    <p>Disusun lengkap sesuai Materi Buku & Asesmen Sumatif Semester Ganjil Kelas 5 (Bab 1–5)</p>
+  </header>
+
+  <main class="container">
+    <nav class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('materi', this)">📚 Pembahasan Materi (8 Kisi-Kisi)</button>
+      <button class="tab-btn" onclick="switchTab('kuis', this)">✏️ Latihan 40 Soal Interaktif</button>
+      <button class="tab-btn" onclick="switchTab('pembahasan', this)">📋 Semua Soal & Pembahasan</button>
+    </nav>
+
+    <!-- TAB 1: MATERI -->
+    <section id="tab-materi" class="section active">
+      <div class="materi-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">Ringkasan Materi 8 Kisi-Kisi Semester Ganjil</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Klik setiap topik untuk membuka penjelasan, dalil, dan kartu hafalan interaktif.</p>
+        </div>
+        <div class="control-group">
+          <button class="btn btn-outline" onclick="toggleAllMateri(true)">Buka Semua</button>
+          <button class="btn btn-outline" onclick="toggleAllMateri(false)">Tutup Semua</button>
+        </div>
+      </div>
+
+      <!-- Materi 1 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">1</span>Asmaul Husna: Al-Qawiyy & Al-Qayyum</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Asmaul Husna</strong> adalah 99 nama Allah Swt. yang baik dan indah. Pada semester ganjil kelas 5, kita mempelajari dua Asmaul Husna utama:</p>
+          <table>
+            <thead>
+              <tr><th>Asmaul Husna</th><th>Arab</th><th>Arti</th><th>Makna & Penjelasan</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Al-Qawiyy</strong></td>
+                <td style="font-size:1.25rem;text-align:center;">الْقَوِيُّ</td>
+                <td><strong>Maha Kuat</strong></td>
+                <td>Kekuatan Allah mutlak, sempurna, dan tidak terbatas. Tidak ada satu pun makhluk yang mampu menandingi-Nya.</td>
+              </tr>
+              <tr>
+                <td><strong>Al-Qayyum</strong></td>
+                <td style="font-size:1.25rem;text-align:center;">الْقَيُّومُ</td>
+                <td><strong>Maha Mandiri / Berdiri Sendiri</strong></td>
+                <td>Allah tidak membutuhkan bantuan siapa pun dan terus-menerus mengurus seluruh alam semesta.</td>
+              </tr>
+            </tbody>
+          </table>
+          <h4>Cara Meneladani:</h4>
+          <ul>
+            <li><strong>Meneladani Al-Qawiyy:</strong> Menjaga kesehatan tubuh & kekuatan iman, menolong orang lemah, serta tidak sombong karena kekuatan manusia bersifat sementara.</li>
+            <li><strong>Meneladani Al-Qayyum:</strong> Hidup mandiri, menyiapkan keperluan sekolah sendiri, mengerjakan tugas sendiri tanpa menyontek.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 2 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">2</span>Kalimat Thayyibah: Hauqalah</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <div class="arab-box">
+            <div class="arab-text">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ</div>
+            <div class="arab-latin">Laa haula wa laa quwwata illaa billaahil 'aliyyil 'azhiim</div>
+            <div style="font-size:0.92rem;margin-top:4px;">Artinya: <em>"Tiada daya dan upaya melainkan dengan kekuatan Allah Yang Maha Tinggi lagi Maha Agung."</em></div>
+          </div>
+          <h4>Waktu Mengucapkan Hauqalah:</h4>
+          <ul>
+            <li>Saat menjawab seruan azan <em>"Hayya 'alash shalah"</em> dan <em>"Hayya 'alal falah"</em>.</li>
+            <li>Saat menghadapi kesulitan, musibah, atau beban berat.</li>
+            <li>Saat merasa lemah, takut, dan memohon pertolongan kepada Allah Swt.</li>
+          </ul>
+          <div class="tip-box">
+            <strong>Hikmah:</strong> Menyadarkan manusia bahwa dirinya makhluk lemah, menghilangkan sifat sombong, menumbuhkan sikap <strong>tawakal</strong>, dan mendapat pahala besar (harta karun surga).
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 3 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">3</span>Iman kepada Hari Akhir & Nama-Namanya (Klik Kartu!)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Iman kepada Hari Akhir</strong> adalah <strong>Rukun Iman ke-5</strong>, yaitu meyakini sepenuh hati bahwa alam semesta akan hancur binasa dan manusia dibangkitkan untuk mempertanggungjawabkan seluruh amalnya.</p>
+          <div class="tip-box">
+            <strong>QS. Al-Qari'ah (101): 4–5:</strong> Pada hari kiamat, manusia bagaikan <strong>laron yang beterbangan</strong>, dan gunung-gunung bagaikan <strong>bulu yang dihambur-hamburkan</strong>.
+          </div>
+          <h4>Kartu Hafalan Nama-Nama Hari Akhir (Klik untuk Melihat Arti):</h4>
+          <div class="flashcard-grid">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Yaumul Qiyamah</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Hari Kiamat / Hari kehancuran alam semesta & kebangkitan</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Yaumul Ba'ats</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Hari Kebangkitan seluruh manusia dari alam kubur</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Yaumul Hasyr / Mahsyar</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Hari Berkumpulnya manusia di Padang Mahsyar</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Yaumul Hisab</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Hari Perhitungan seluruh amal perbuatan manusia</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Yaumul Mizan</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Hari Penimbangan amal baik dan amal buruk</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Yaumul Jaza' / Din</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Hari Pembalasan amal (surga atau neraka)</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Yaumul Fashl</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Hari Keputusan (pemisahan orang beriman & kafir)</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Yaumul Khulud</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Hari Kekekalan kehidupan di akhirat</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 4 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">4</span>Tanda-Tanda, Perilaku & Hikmah Iman kepada Hari Akhir</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <div class="warn-box">
+            <strong>Ingat!</strong> Kapan terjadinya Hari Kiamat bersifat gaib dan <strong>hanya Allah Swt.</strong> yang mengetahuinya.
+          </div>
+          <table>
+            <thead>
+              <tr><th>Tanda-Tanda Kecil</th><th>Tanda-Tanda Besar</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  • Ilmu agama diangkat & kebodohan merajalela<br />
+                  • Banyak fitnah & kemaksiatan<br />
+                  • Waktu terasa semakin singkat<br />
+                  • Banyak bencana alam & berlomba meninggikan bangunan
+                </td>
+                <td>
+                  • Matahari terbit dari sebelah barat<br />
+                  • Munculnya Dajjal & turunnya Nabi Isa A.S.<br />
+                  • Keluarnya kaum Ya'juj dan Ma'juj<br />
+                  • Munculnya binatang melata (<em>Dabbah</em>), asap tebal (<em>Dukhan</em>), & api dari Yaman
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <h4>Perilaku & Hikmah Beriman kepada Hari Akhir:</h4>
+          <ul>
+            <li>Rajin beribadah, memperbanyak amal saleh, berkata jujur, dan segera bertobat saat berbuat salah.</li>
+            <li>Menambah ketakwaan, menumbuhkan rasa tanggung jawab, menjauhi maksiat, dan membuat hidup lebih terarah.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 5 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">5</span>Perilaku Disiplin</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Disiplin</strong> adalah sikap patuh, taat, dan tertib terhadap peraturan, tata tertib, dan waktu yang telah ditetapkan dengan penuh kesadaran.</p>
+          <div class="tip-box">
+            <strong>Dalil Al-Qur'an:</strong><br />
+            • <strong>QS. An-Nisa (4): 59</strong> — Perintah taat kepada Allah, Rasul, dan <em>Ulil Amri</em> (pemimpin/aturan).<br />
+            • <strong>QS. Al-Asr (103): 1–3</strong> — Pentingnya menghargai waktu agar tidak termasuk orang yang merugi.
+          </div>
+          <h4>Bentuk-Bentuk Disiplin:</h4>
+          <ul>
+            <li><strong>Disiplin Waktu:</strong> Datang tepat waktu, tidak menunda pekerjaan, memiliki jadwal kegiatan harian.</li>
+            <li><strong>Disiplin Beribadah:</strong> Salat lima waktu tepat waktu, mengaji rutin, berpuasa Ramadan.</li>
+            <li><strong>Disiplin di Sekolah:</strong> Datang sebelum bel masuk, berseragam rapi sesuai jadwal, mengerjakan PR tepat waktu.</li>
+          </ul>
+          <p><strong>Manfaat:</strong> Hidup teratur, melatih tanggung jawab, menumbuhkan percaya diri, dan mudah meraih cita-cita.</p>
+        </div>
+      </div>
+
+      <!-- Materi 6 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">6</span>Perilaku Mandiri</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Mandiri</strong> adalah sikap tidak mudah bergantung kepada orang lain dalam menyelesaikan tugas dan memenuhi kebutuhan sehari-hari sesuai kemampuan sendiri.</p>
+          <div class="tip-box">
+            <strong>Hadis Nabi Saw.:</strong> <em>"Tangan di atas lebih baik daripada tangan di bawah."</em> (Memberi lebih mulia daripada meminta-minta). Nabi Muhammad Saw. sejak kecil hidup mandiri dengan menggembalakan kambing dan berdagang.
+          </div>
+          <h4>Contoh Perilaku Mandiri:</h4>
+          <ul>
+            <li>Merapikan tempat tidur dan kamar sendiri setelah bangun tidur.</li>
+            <li>Menyiapkan buku pelajaran dan seragam sekolah sendiri.</li>
+            <li>Mengerjakan PR dan ulangan dengan jujur tanpa menyontek.</li>
+            <li>Membantu pekerjaan orang tua di rumah dengan kesadaran sendiri.</li>
+          </ul>
+          <p><strong>Manfaat:</strong> Percaya diri, tangguh menghadapi masalah, bertanggung jawab, dan tidak merepotkan orang lain.</p>
+        </div>
+      </div>
+
+      <!-- Materi 7 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">7</span>Kisah Nabi Ibrahim A.S.</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <div class="story-box">
+            <div class="story-part"><span>Lahir di <strong>Babilonia (Irak)</strong> pada masa <strong>Raja Namrud</strong> yang zalim; ayah bernama <strong>Azar</strong> (pembuat patung).</span><span class="story-tag">1. Latar Belakang</span></div>
+            <div class="story-part"><span>Mengamati <strong>bintang, bulan, dan matahari</strong>. Karena semuanya terbenam, beliau yakin Tuhan sejati adalah <strong>Allah Swt.</strong> yang kekal.</span><span class="story-tag">2. Mencari Tuhan</span></div>
+            <div class="story-part"><span>Menghancurkan berhala kecuali yang paling besar, lalu menggantungkan kapak di lehernya untuk menyadarkan kaumnya.</span><span class="story-tag">3. Hancurkan Berhala</span></div>
+            <div class="story-part"><span>Dibakar Raja Namrud, namun atas izin Allah (<strong>QS. Al-Anbiya: 69</strong>) api menjadi <strong>dingin & menyelamatkan</strong>.</span><span class="story-tag">4. Mukjizat Api</span></div>
+            <div class="story-part"><span>Taat atas perintah menyembelih <strong>Nabi Ismail A.S.</strong>, lalu Allah menggantinya dengan <strong>domba besar</strong> (syariat Kurban / Idul Adha).</span><span class="story-tag">5. Ujian Kurban</span></div>
+            <div class="story-part"><span>Bersama Nabi Ismail A.S. membangun kembali <strong>Ka'bah (Baitullah)</strong> di Makkah.</span><span class="story-tag">6. Bangun Ka'bah</span></div>
+          </div>
+          <div class="tip-box">
+            <strong>Gelar Nabi Ibrahim A.S.:</strong> <strong>Khalilullah</strong> (Kekasih Allah), <strong>Abul Anbiya</strong> (Bapak Para Nabi), dan salah satu dari 5 Rasul <strong>Ulul Azmi</strong> (Nuh, Ibrahim, Musa, Isa, Muhammad).
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 8 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">8</span>Perilaku Meneladani Kisah Nabi Ibrahim A.S.</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Sikap mulia Nabi Ibrahim A.S. yang wajib kita teladani dalam kehidupan sehari-hari:</p>
+          <ul>
+            <li><strong>Teguh pendirian (Istiqamah):</strong> Tetap mempertahankan iman dan kebenaran walau diajak berbuat salah.</li>
+            <li><strong>Berani membela kebenaran:</strong> Tidak takut menyampaikan kebenaran secara bijak.</li>
+            <li><strong>Taat & ikhlas kepada Allah Swt.:</strong> Menjalankan perintah Allah dengan sepenuh hati.</li>
+            <li><strong>Sabar & tawakal:</strong> Tetap tenang dan berserah diri kepada Allah saat mendapat ujian.</li>
+            <li><strong>Santun kepada orang tua:</strong> Tetap berbicara lembut dan mendoakan orang tua meskipun berbeda pendapat.</li>
+            <li><strong>Cerdas & kritis:</strong> Menggunakan akal pikiran untuk membedakan yang benar dan yang salah.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KUIS INTERAKTIF -->
+    <section id="tab-kuis" class="section">
+      <div class="card">
+        <div class="quiz-controls">
+          <div class="control-group">
+            <label for="topicFilter" style="font-weight:700;font-size:0.9rem;">Topik:</label>
+            <select id="topicFilter" onchange="applyFilter()">
+              <option value="all">Semua Topik (40 Soal)</option>
+              <option value="1">1. Asmaul Husna Al-Qawiyy & Al-Qayyum (5 Soal)</option>
+              <option value="2">2. Kalimat Thayyibah Hauqalah (5 Soal)</option>
+              <option value="3">3. Iman kepada Hari Akhir & Nama-Namanya (5 Soal)</option>
+              <option value="4">4. Tanda, Perilaku & Hikmah Hari Akhir (5 Soal)</option>
+              <option value="5">5. Perilaku Disiplin (5 Soal)</option>
+              <option value="6">6. Perilaku Mandiri (5 Soal)</option>
+              <option value="7">7. Kisah Nabi Ibrahim A.S. (5 Soal)</option>
+              <option value="8">8. Meneladani Nabi Ibrahim A.S. (5 Soal)</option>
+            </select>
+
+            <label for="modeSelect" style="font-weight:700;font-size:0.9rem;">Mode:</label>
+            <select id="modeSelect" onchange="changeMode()">
+              <option value="belajar">Mode Belajar (Langsung Cek)</option>
+              <option value="ujian">Mode Ujian (Nilai di Akhir)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <button class="btn btn-outline" onclick="shuffleQuestions()">🔀 Acak Soal</button>
+            <button class="btn btn-outline" onclick="resetQuiz()">🔄 Reset</button>
+            <button class="btn btn-success" id="finishBtn" onclick="finishExam()">✅ Selesai & Lihat Nilai</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill"><div class="label">Soal</div><div class="val" id="statPos">1 / 40</div></div>
+        <div class="stat-pill"><div class="label">Terjawab</div><div class="val" id="statAnswered">0 / 40</div></div>
+        <div class="stat-pill"><div class="label">Benar</div><div class="val" id="statCorrect" style="color:var(--success)">0</div></div>
+        <div class="stat-pill"><div class="label">Nilai Sementara</div><div class="val" id="statScore">0</div></div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="result-banner" id="resultBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-weight:700;color:var(--primary-dark);">Hasil Latihan Ujian Akidah Akhlak Kamu</div>
+            <div class="score-big" id="finalScoreText">0 / 100</div>
+            <div id="finalGradeMsg" style="font-weight:600;margin-top:4px;"></div>
+          </div>
+          <button class="btn btn-primary" onclick="resetQuiz()">Coba Latihan Lagi</button>
+        </div>
+        <div class="topic-recap-grid" id="topicRecapGrid"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card" id="questionCard">
+          <div class="topic-chip" id="qTopic"></div>
+          <div id="qPassageWrap"></div>
+          <p class="q-text" id="qText"></p>
+          <div class="options-list" id="optionsList"></div>
+          <div class="explanation-box" id="explanationBox"></div>
+          <div class="q-nav-footer">
+            <button class="btn btn-outline" id="prevBtn" onclick="moveQuestion(-1)">← Sebelumnya</button>
+            <span id="qCounterFooter" style="font-weight:700;color:var(--muted);font-size:0.9rem;"></span>
+            <button class="btn btn-primary" id="nextBtn" onclick="moveQuestion(1)">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div style="font-weight:800;font-size:0.98rem;">Navigasi Nomor Soal</div>
+          <div class="num-grid" id="numGrid"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1;"></i> Belum</span>
+            <span><i class="dot" style="background:var(--primary-soft);border:1px solid var(--primary);"></i> Dijawab</span>
+            <span><i class="dot" style="background:var(--success-bg);border:1px solid var(--success);"></i> Benar</span>
+            <span><i class="dot" style="background:var(--danger-bg);border:1px solid var(--danger);"></i> Salah</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: SEMUA SOAL & PEMBAHASAN -->
+    <section id="tab-pembahasan" class="section">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;">Daftar Lengkap 40 Soal & Pembahasan</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Cocok untuk dibaca ulang bersama orang tua atau dicetak sebagai bahan belajar.</p>
+        </div>
+        <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      </div>
+      <div id="allReviewContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = {
+      1: "1. Asmaul Husna Al-Qawiyy & Al-Qayyum",
+      2: "2. Kalimat Thayyibah Hauqalah",
+      3: "3. Iman kepada Hari Akhir & Nama-Namanya",
+      4: "4. Tanda, Perilaku & Hikmah Hari Akhir",
+      5: "5. Perilaku Disiplin",
+      6: "6. Perilaku Mandiri",
+      7: "7. Kisah Nabi Ibrahim A.S.",
+      8: "8. Meneladani Nabi Ibrahim A.S."
+    };
+
+    const QUESTIONS = [
+      // Topik 1: Asmaul Husna Al-Qawiyy & Al-Qayyum (1-5)
+      {
+        id: 1, topic: 1, passage: "",
+        question: "Arti dari Asmaul Husna Al-Qawiyy adalah ...",
+        options: [
+          "Allah Maha Mandiri",
+          "Allah Maha Kuat",
+          "Allah Maha Mengetahui",
+          "Allah Maha Penyayang"
+        ],
+        answer: 1,
+        explanation: "Al-Qawiyy (الْقَوِيُّ) berarti Allah Maha Kuat. Kekuatan Allah Swt. bersifat mutlak, sempurna, dan tidak terbatas oleh apa pun."
+      },
+      {
+        id: 2, topic: 1, passage: "",
+        question: "Allah Swt. menciptakan dan mengurus seluruh alam semesta tanpa membutuhkan bantuan dari makhluk mana pun. Hal tersebut membuktikan bahwa Allah memiliki sifat ...",
+        options: [
+          "Al-Qayyum",
+          "Al-Muhyi",
+          "Al-Mumit",
+          "Al-Ba'its"
+        ],
+        answer: 0,
+        explanation: "Al-Qayyum (الْقَيُّومُ) artinya Allah Maha Mandiri / Maha Berdiri Sendiri dan terus-menerus mengurus seluruh makhluk-Nya tanpa bantuan siapa pun."
+      },
+      {
+        id: 3, topic: 1, passage: "",
+        question: "Salah satu contoh perilaku meneladani Asmaul Husna Al-Qawiyy dalam kehidupan sehari-hari adalah ...",
+        options: [
+          "Menggunakan tenaga untuk menindas teman yang lebih kecil",
+          "Merasa sombong karena menjadi juara lomba lari",
+          "Membantu teman yang kesulitan dengan tulus dan menjaga kesehatan tubuh",
+          "Membiarkan teman yang jatuh di halaman sekolah"
+        ],
+        answer: 2,
+        explanation: "Meneladani Al-Qawiyy dilakukan dengan menjaga kesehatan fisik, menguatkan iman, tidak sombong, serta menggunakan kekuatan untuk menolong sesama."
+      },
+      {
+        id: 4, topic: 1, passage: "",
+        question: "Pernyataan berikut yang menunjukkan perilaku meneladani Asmaul Husna Al-Qayyum adalah ...",
+        options: [
+          "Ahmad selalu meminta ibunya menyiapkan buku pelajaran setiap malam",
+          "Siti merapikan kamar tidur dan menyiapkan seragam sekolahnya sendiri",
+          "Budi menyontek jawaban temannya saat ulangan harian",
+          "Rina selalu menunggu disuruh terlebih dahulu sebelum belajar"
+        ],
+        answer: 1,
+        explanation: "Al-Qayyum berarti Maha Mandiri. Meneladaninya berarti membiasakan diri melakukan pekerjaan sendiri tanpa bergantung kepada orang lain, seperti yang dilakukan Siti."
+      },
+      {
+        id: 5, topic: 1, passage: "",
+        question: "Kekuatan yang dimiliki oleh manusia berbeda dengan kekuatan Allah Swt. karena kekuatan manusia bersifat ...",
+        options: [
+          "Kekal dan tidak terbatas",
+          "Mutlak dan abadi",
+          "Sementara dan terbatas",
+          "Berdiri sendiri tanpa bantuan"
+        ],
+        answer: 2,
+        explanation: "Hanya Allah Swt. (Al-Qawiyy) yang memiliki kekuatan mutlak dan kekal. Kekuatan manusia hanyalah titipan yang bersifat sementara dan terbatas."
+      },
+
+      // Topik 2: Kalimat Thayyibah Hauqalah (6-10)
+      {
+        id: 6, topic: 2, passage: "",
+        question: "Bacaan kalimat thayyibah Hauqalah yang tepat adalah ...",
+        options: [
+          "Subhanallahi wa bihamdihi",
+          "Astaghfirullahal 'azhiim",
+          "Laa haula wa laa quwwata illaa billaahil 'aliyyil 'azhiim",
+          "Innaa lillaahi wa innaa ilaihi raaji'uun"
+        ],
+        answer: 2,
+        explanation: "Kalimat Hauqalah berbunyi 'Laa haula wa laa quwwata illaa billaahil 'aliyyil 'azhiim'."
+      },
+      {
+        id: 7, topic: 2, passage: "",
+        question: "Arti dari kalimat thayyibah Hauqalah adalah ...",
+        options: [
+          "Segala puji bagi Allah Tuhan semesta alam",
+          "Tiada daya dan upaya melainkan dengan kekuatan Allah Yang Maha Tinggi lagi Maha Agung",
+          "Aku memohon ampun kepada Allah Yang Maha Agung",
+          "Maha Suci Allah dari segala sifat kekurangan"
+        ],
+        answer: 1,
+        explanation: "Laa haula wa laa quwwata illaa billaahil 'aliyyil 'azhiim berarti tiada daya dan upaya (kekuatan) melainkan dengan pertolongan Allah Yang Maha Tinggi lagi Maha Agung."
+      },
+      {
+        id: 8, topic: 2, passage: "",
+        question: "Ketika muazin mengumandangkan lafal \"Hayya 'alash shalah\" dan \"Hayya 'alal falah\" dalam azan, jawaban yang dianjurkan bagi pendengarnya adalah membaca kalimat ...",
+        options: ["Tahmid", "Tasbih", "Takbir", "Hauqalah"],
+        answer: 3,
+        explanation: "Saat mendengar seruan azan 'Hayya 'alash shalah' dan 'Hayya 'alal falah', kita dianjurkan menjawab dengan kalimat Hauqalah ('Laa haula wa laa quwwata illaa billaah')."
+      },
+      {
+        id: 9, topic: 2, passage: "",
+        question: "Berikut ini waktu yang tepat untuk mengucapkan kalimat Hauqalah, KECUALI ...",
+        options: [
+          "Saat menghadapi ujian atau kesulitan hidup",
+          "Saat merasa lemah dan membutuhkan pertolongan Allah",
+          "Saat mendengar seruan \"Hayya 'alal falah\" pada azan",
+          "Saat hendak menyombongkan keberhasilan diri di depan teman"
+        ],
+        answer: 3,
+        explanation: "Kalimat Hauqalah justru mengajarkan kerendahan hati bahwa manusia tidak memiliki daya tanpa Allah Swt., sehingga tidak pantas diucapkan untuk menyombongkan diri."
+      },
+      {
+        id: 10, topic: 2, passage: "",
+        question: "Salah satu hikmah membiasakan diri membaca kalimat thayyibah Hauqalah adalah ...",
+        options: [
+          "Menumbuhkan rasa sombong karena merasa paling kuat",
+          "Menyadarkan diri bahwa manusia lemah dan menumbuhkan sikap tawakal kepada Allah Swt.",
+          "Membuat seseorang malas berusaha dan hanya berdiam diri",
+          "Menghilangkan kewajiban beribadah kepada Allah Swt."
+        ],
+        answer: 1,
+        explanation: "Membaca Hauqalah menyadarkan kita bahwa semua kekuatan berasal dari Allah Swt., sehingga hati menjadi tenang, terhindar dari sombong, dan semakin bertawakal."
+      },
+
+      // Topik 3: Iman kepada Hari Akhir & Nama-Namanya (11-15)
+      {
+        id: 11, topic: 3, passage: "",
+        question: "Meyakini dengan sepenuh hati bahwa alam semesta akan hancur dan manusia akan mempertanggungjawabkan amalnya merupakan Rukun Iman yang ke- ...",
+        options: ["Tiga", "Empat", "Lima", "Enam"],
+        answer: 2,
+        explanation: "Rukun Iman ada 6: (1) Allah, (2) Malaikat, (3) Kitab, (4) Rasul, (5) Hari Akhir, (6) Qada dan Qadar. Jadi Iman kepada Hari Akhir adalah Rukun Iman ke-5."
+      },
+      {
+        id: 12, topic: 3, passage: "",
+        question: "Dalam QS. Al-Qari'ah ayat 4–5, Allah Swt. menggambarkan keadaan manusia dan gunung-gunung pada hari kiamat bagaikan ...",
+        options: [
+          "Burung yang terbang dan air yang mengalir",
+          "Laron yang beterbangan dan bulu yang dihambur-hamburkan",
+          "Semut yang berbaris dan pasir di pantai",
+          "Daun yang berguguran dan batu yang tenggelam"
+        ],
+        answer: 1,
+        explanation: "QS. Al-Qari'ah ayat 4 menggambarkan manusia seperti laron yang beterbangan, dan ayat 5 menggambarkan gunung-gunung seperti bulu yang dihambur-hamburkan."
+      },
+      {
+        id: 13, topic: 3, passage: "",
+        question: "Hari Akhir disebut juga Yaumul Ba'ats, yang artinya ...",
+        options: [
+          "Hari perhitungan amal manusia",
+          "Hari berkumpulnya manusia di Padang Mahsyar",
+          "Hari dibangkitkannya manusia dari alam kubur",
+          "Hari penimbangan amal baik dan buruk"
+        ],
+        answer: 2,
+        explanation: "Yaumul Ba'ats artinya hari kebangkitan, yaitu hari ketika seluruh manusia dibangkitkan kembali dari alam kubur setelah tiupan sangkakala kedua."
+      },
+      {
+        id: 14, topic: 3, passage: "",
+        question: "Setelah dibangkitkan dari kubur, seluruh manusia akan dikumpulkan di suatu tempat yang sangat luas bernama Padang Mahsyar. Peristiwa tersebut dinamakan ...",
+        options: [
+          "Yaumul Hasyr",
+          "Yaumul Mizan",
+          "Yaumul Hisab",
+          "Yaumul Jaza'"
+        ],
+        answer: 0,
+        explanation: "Yaumul Hasyr (atau Yaumul Mahsyar) artinya hari berkumpul, yaitu hari dikumpulkannya seluruh umat manusia di Padang Mahsyar."
+      },
+      {
+        id: 15, topic: 3, passage: "",
+        question: "Pasangan nama lain Hari Akhir dan artinya yang TEPAT adalah ...",
+        options: [
+          "Yaumul Hisab = hari kebangkitan dari kubur",
+          "Yaumul Mizan = hari penimbangan amal baik dan buruk",
+          "Yaumul Jaza' = hari berkumpul di Padang Mahsyar",
+          "Yaumul Fashl = hari kekekalan di surga"
+        ],
+        answer: 1,
+        explanation: "Yaumul Mizan berarti hari penimbangan amal. Adapun Yaumul Hisab = hari perhitungan, Yaumul Jaza' = hari pembalasan, dan Yaumul Fashl = hari keputusan."
+      },
+
+      // Topik 4: Tanda, Perilaku & Hikmah Hari Akhir (16-20)
+      {
+        id: 16, topic: 4, passage: "",
+        question: "Kapan terjadinya Hari Kiamat (Kiamat Kubra) hanya diketahui oleh ...",
+        options: [
+          "Nabi Muhammad Saw.",
+          "Malaikat Israfil",
+          "Para ulama besar",
+          "Allah Swt. semata"
+        ],
+        answer: 3,
+        explanation: "Waktu terjadinya Hari Akhir adalah perkara gaib yang hanya diketahui oleh Allah Swt. Tidak ada malaikat maupun nabi yang mengetahui waktu pastinya."
+      },
+      {
+        id: 17, topic: 4,
+        passage: "Perhatikan pernyataan berikut!\n(1) Matahari terbit dari sebelah barat\n(2) Ilmu agama mulai diangkat dan kebodohan merajalela\n(3) Munculnya Dajjal\n(4) Turunnya Nabi Isa A.S.",
+        question: "Yang termasuk tanda-tanda besar Hari Akhir ditunjukkan oleh nomor ...",
+        options: [
+          "(1), (2), dan (3)",
+          "(1), (3), dan (4)",
+          "(2), (3), dan (4)",
+          "(1) dan (2) saja"
+        ],
+        answer: 1,
+        explanation: "Matahari terbit dari barat (1), munculnya Dajjal (3), dan turunnya Nabi Isa A.S. (4) adalah tanda-tanda besar Hari Akhir. Sedangkan (2) termasuk tanda kecil."
+      },
+      {
+        id: 18, topic: 4, passage: "",
+        question: "Berikut ini yang termasuk tanda-tanda kecil menjelang datangnya Hari Akhir adalah ...",
+        options: [
+          "Munculnya binatang melata (Dabbah) yang dapat berbicara",
+          "Keluarnya api besar dari negeri Yaman",
+          "Banyak terjadi fitnah, kemaksiatan, dan waktu terasa sangat singkat",
+          "Keluarnya kaum Ya'juj dan Ma'juj"
+        ],
+        answer: 2,
+        explanation: "Banyaknya fitnah, kemaksiatan, dan waktu yang terasa semakin singkat merupakan tanda-tanda kecil Hari Akhir. Pilihan A, B, dan D adalah tanda-tanda besar."
+      },
+      {
+        id: 19, topic: 4,
+        passage: "Ahmad adalah siswa kelas 5 yang meyakini adanya Hari Akhir.",
+        question: "Perilaku Ahmad yang mencerminkan keimanan kepada Hari Akhir adalah ...",
+        options: [
+          "Rajin salat, berkata jujur, dan segera bertobat jika berbuat salah",
+          "Hanya beribadah saat sedang dilihat oleh guru dan orang tua",
+          "Menunda-nunda salat karena merasa usianya masih muda",
+          "Suka mengejek teman dan tidak mau meminta maaf"
+        ],
+        answer: 0,
+        explanation: "Orang yang beriman kepada Hari Akhir selalu berhati-hati dalam bersikap, rajin beribadah, berkata jujur, dan segera bertobat karena yakin semua perbuatan akan dihisab."
+      },
+      {
+        id: 20, topic: 4, passage: "",
+        question: "Salah satu hikmah beriman kepada Hari Akhir bagi seorang pelajar adalah ...",
+        options: [
+          "Menjadi takut belajar dan tidak mau bersekolah",
+          "Mendorong diri untuk rajin beramal saleh dan bertanggung jawab",
+          "Menjadi sombong karena merasa sudah banyak beribadah",
+          "Hanya memikirkan permainan dan melupakan kewajiban"
+        ],
+        answer: 1,
+        explanation: "Hikmah beriman kepada Hari Akhir antara lain meningkatkan ketakwaan, mendorong gemar beramal saleh, menumbuhkan tanggung jawab, dan menjauhi perbuatan dosa."
+      },
+
+      // Topik 5: Perilaku Disiplin (21-25)
+      {
+        id: 21, topic: 5, passage: "",
+        question: "Sikap patuh dan taat terhadap peraturan, tata tertib, serta memanfaatkan waktu dengan sebaik-baiknya disebut ...",
+        options: ["Tawakal", "Disiplin", "Dermawan", "Qana'ah"],
+        answer: 1,
+        explanation: "Disiplin adalah ketaatan dan kepatuhan terhadap aturan, tata tertib, dan waktu yang telah ditetapkan dengan penuh kesadaran."
+      },
+      {
+        id: 22, topic: 5, passage: "",
+        question: "Surah dalam Al-Qur'an yang mengingatkan manusia agar menghargai waktu sehingga tidak termasuk orang yang merugi adalah ...",
+        options: ["QS. Al-Fil", "QS. Al-Kautsar", "QS. Al-Asr", "QS. Al-Ikhlas"],
+        answer: 2,
+        explanation: "QS. Al-Asr (103): 1–3 diawali sumpah Allah 'Wal-'asr' (Demi masa/waktu), menegaskan pentingnya disiplin menggunakan waktu untuk iman dan amal saleh."
+      },
+      {
+        id: 23, topic: 5, passage: "",
+        question: "Contoh perilaku disiplin beribadah yang dapat dilakukan oleh siswa kelas 5 adalah ...",
+        options: [
+          "Mengerjakan salat Zuhur segera setelah mendengar azan",
+          "Memakai seragam olahraga pada hari yang ditentukan",
+          "Datang ke sekolah 15 menit sebelum bel masuk berbunyi",
+          "Mengumpulkan tugas PR tepat waktu kepada guru"
+        ],
+        answer: 0,
+        explanation: "Melaksanakan salat tepat waktu merupakan contoh disiplin beribadah. Pilihan B, C, dan D adalah contoh disiplin di sekolah/belajar."
+      },
+      {
+        id: 24, topic: 5,
+        passage: "Perhatikan beberapa sikap berikut!\n(1) Datang ke sekolah sebelum bel masuk berbunyi\n(2) Menunda-nunda mengerjakan PR hingga pagi hari\n(3) Membuang sampah di tempat yang telah disediakan\n(4) Memakai seragam sekolah dengan rapi sesuai jadwal",
+        question: "Perilaku disiplin di lingkungan sekolah ditunjukkan oleh nomor ...",
+        options: [
+          "(1), (2), dan (3)",
+          "(1), (2), dan (4)",
+          "(1), (3), dan (4)",
+          "(2), (3), dan (4)"
+        ],
+        answer: 2,
+        explanation: "Datang tepat waktu (1), membuang sampah pada tempatnya (3), dan berseragam rapi sesuai jadwal (4) adalah perilaku disiplin di sekolah. Menunda PR (2) adalah perilaku tidak disiplin."
+      },
+      {
+        id: 25, topic: 5, passage: "",
+        question: "Manfaat utama yang akan kita peroleh jika membiasakan hidup disiplin sejak kecil adalah ...",
+        options: [
+          "Hidup menjadi teratur, bertanggung jawab, dan lebih mudah meraih cita-cita",
+          "Pekerjaan menjadi semakin menumpuk dan tergesa-gesa",
+          "Dijauhi oleh teman-teman di sekolah",
+          "Membuat waktu istirahat menjadi hilang seluruhnya"
+        ],
+        answer: 0,
+        explanation: "Kebiasaan disiplin membuat hidup teratur, melatih tanggung jawab, menumbuhkan kepercayaan diri, dan memudahkan kita meraih prestasi serta cita-cita."
+      },
+
+      // Topik 6: Perilaku Mandiri (26-30)
+      {
+        id: 26, topic: 6, passage: "",
+        question: "Sikap tidak mudah bergantung kepada orang lain dalam menyelesaikan tugas dan memenuhi kebutuhan sendiri sesuai kemampuan disebut ...",
+        options: ["Sombong", "Mandiri", "Kikir", "Pemalu"],
+        answer: 1,
+        explanation: "Mandiri artinya mampu melakukan pekerjaan atau tanggung jawab sendiri tanpa selalu bergantung pada bantuan orang lain."
+      },
+      {
+        id: 27, topic: 6,
+        passage: "Rasulullah Saw. bersabda: \"Tangan di atas lebih baik daripada tangan di bawah.\"",
+        question: "Makna hadis tersebut mendorong umat Islam agar ...",
+        options: [
+          "Gemar meminta-minta bantuan kepada orang lain",
+          "Bekerja keras dan hidup mandiri sehingga mampu memberi, bukan meminta",
+          "Menolak semua bentuk kerja sama dengan teman",
+          "Menyimpan seluruh harta untuk diri sendiri saja"
+        ],
+        answer: 1,
+        explanation: "'Tangan di atas' berarti orang yang memberi, sedangkan 'tangan di bawah' berarti orang yang meminta-minta. Hadis ini memotivasi kita untuk mandiri dan berusaha keras."
+      },
+      {
+        id: 28, topic: 6, passage: "",
+        question: "Sejak masih kecil, Nabi Muhammad Saw. sudah menunjukkan teladan perilaku mandiri dengan cara ...",
+        options: [
+          "Menggembalakan kambing dan belajar berdagang dengan jujur",
+          "Selalu meminta pamannya menanggung semua kebutuhannya tanpa bekerja",
+          "Bermain sepanjang hari bersama anak-anak di Makkah",
+          "Menunggu kiriman makanan dari penduduk kota"
+        ],
+        answer: 0,
+        explanation: "Nabi Muhammad Saw. sejak usia muda sudah bekerja menggembalakan kambing penduduk Makkah dan ikut berdagang bersama pamannya, Abu Thalib, untuk melatih kemandirian."
+      },
+      {
+        id: 29, topic: 6,
+        passage: "Saat ulangan Akidah Akhlak berlangsung, Farhan merasa ada satu soal yang sulit.",
+        question: "Sikap Farhan yang mencerminkan perilaku mandiri adalah ...",
+        options: [
+          "Melirik buku catatan yang disimpan di laci meja",
+          "Bertanya jawabannya kepada teman yang duduk di sebelahnya",
+          "Berusaha mengingat materi pelajaran dan menjawab dengan kemampuan sendiri",
+          "Meninggalkan soal tersebut tanpa mencoba memikirkannya"
+        ],
+        answer: 2,
+        explanation: "Siswa yang mandiri percaya pada kemampuan dirinya sendiri dan mengerjakan ulangan dengan jujur tanpa menyontek."
+      },
+      {
+        id: 30, topic: 6, passage: "",
+        question: "Berikut ini yang merupakan manfaat dari membiasakan perilaku mandiri adalah ...",
+        options: [
+          "Selalu bergantung pada keputusan orang lain",
+          "Menumbuhkan rasa percaya diri, tangguh, dan tidak merepotkan orang lain",
+          "Membuat seseorang tidak mau berteman dengan siapa pun",
+          "Menjadikan tugas terasa semakin sulit diselesaikan"
+        ],
+        answer: 1,
+        explanation: "Perilaku mandiri melatih rasa percaya diri, ketangguhan dalam memecahkan masalah, tanggung jawab, serta tidak membebani orang tua atau orang lain."
+      },
+
+      // Topik 7: Kisah Nabi Ibrahim A.S. (31-35)
+      {
+        id: 31, topic: 7, passage: "",
+        question: "Nabi Ibrahim A.S. dilahirkan di negeri Babilonia pada masa kekuasaan seorang raja yang sangat zalim dan mengaku dirinya Tuhan, yaitu ...",
+        options: ["Raja Fir'aun", "Raja Abrahah", "Raja Namrud", "Raja Jalut"],
+        answer: 2,
+        explanation: "Nabi Ibrahim A.S. hidup pada zaman Raja Namrud di Babilonia (Irak) yang menyembah berhala dan mengaku sebagai Tuhan."
+      },
+      {
+        id: 32, topic: 7, passage: "",
+        question: "Ayah Nabi Ibrahim A.S. bernama Azar yang bekerja sebagai ...",
+        options: [
+          "Pedagang kain sutra",
+          "Pembuat dan penjual patung berhala",
+          "Petani gandum di Babilonia",
+          "Penasihat kerajaan"
+        ],
+        answer: 1,
+        explanation: "Ayah Nabi Ibrahim A.S. bernama Azar. Ia adalah seorang pemahat, pembuat, dan penjual patung berhala yang disembah kaum Babilonia."
+      },
+      {
+        id: 33, topic: 7, passage: "",
+        question: "Nabi Ibrahim A.S. mengamati bintang, bulan, dan matahari untuk mencari Tuhan yang sebenarnya. Akhirnya beliau menyimpulkan bahwa benda-benda langit itu bukanlah Tuhan karena ...",
+        options: [
+          "Ukurannya terlalu kecil untuk dilihat manusia",
+          "Semuanya dapat terbenam, berubah, dan menghilang",
+          "Warnanya tidak cukup terang pada siang hari",
+          "Dibuat oleh para pemahat di negeri Babilonia"
+        ],
+        answer: 1,
+        explanation: "Nabi Ibrahim A.S. menggunakan akalnya dan menyadari bahwa bintang, bulan, dan matahari semuanya terbenam (tidak kekal), sehingga mustahil menjadi Tuhan. Tuhan sejati adalah Allah Swt. yang kekal."
+      },
+      {
+        id: 34, topic: 7, passage: "",
+        question: "Ketika Raja Namrud membakar Nabi Ibrahim A.S. di dalam kobaran api yang sangat besar, mukjizat yang diberikan Allah Swt. kepada beliau adalah ...",
+        options: [
+          "Turunnya hujan badai yang menenggelamkan istana Raja Namrud",
+          "Api menjadi dingin dan menyelamatkan Nabi Ibrahim A.S.",
+          "Burung-burung membawa batu panas dari langit",
+          "Tongkat Nabi Ibrahim berubah menjadi ular besar"
+        ],
+        answer: 1,
+        explanation: "Sesuai QS. Al-Anbiya ayat 69, Allah Swt. berfirman kepada api: 'Wahai api, jadilah kamu dingin dan penyelamat bagi Ibrahim.' Nabi Ibrahim pun keluar dari api dalam keadaan selamat."
+      },
+      {
+        id: 35, topic: 7, passage: "",
+        question: "Atas ketaatan dan keikhlasan Nabi Ibrahim A.S. bersama putranya Nabi Ismail A.S. saat menjalankan perintah Allah untuk berkurban, Allah Swt. mengganti Nabi Ismail A.S. dengan ...",
+        options: [
+          "Seekor unta putih",
+          "Seekor sapi betina",
+          "Seekor domba/kambing besar dari surga",
+          "Emas dan perak yang melimpah"
+        ],
+        answer: 2,
+        explanation: "Ketika Nabi Ibrahim A.S. dan Nabi Ismail A.S. telah menunjukkan ketulusan dan ketaatan penuh, Allah Swt. mengganti Nabi Ismail dengan seekor domba/kambing besar yang menjadi asal syariat ibadah Kurban (Idul Adha)."
+      },
+
+      // Topik 8: Meneladani Nabi Ibrahim A.S. (36-40)
+      {
+        id: 36, topic: 8, passage: "",
+        question: "Nabi Ibrahim A.S. mendapat gelar Khalilullah yang artinya ...",
+        options: [
+          "Bapak Para Nabi",
+          "Kekasih Allah Swt.",
+          "Penutup Para Nabi",
+          "Singa Padang Pasir"
+        ],
+        answer: 1,
+        explanation: "Khalilullah artinya Kekasih Allah Swt. Adapun gelar Bapak Para Nabi adalah Abul Anbiya."
+      },
+      {
+        id: 37, topic: 8, passage: "",
+        question: "Bersama putranya Nabi Ismail A.S., Nabi Ibrahim A.S. membangun kembali bangunan suci yang menjadi kiblat umat Islam di seluruh dunia, yaitu ...",
+        options: [
+          "Masjidil Aqsa",
+          "Masjid Nabawi",
+          "Ka'bah (Baitullah)",
+          "Masjid Quba"
+        ],
+        answer: 2,
+        explanation: "Nabi Ibrahim A.S. bersama Nabi Ismail A.S. membangun kembali Ka'bah (Baitullah) di Makkah sebagai pusat ibadah dan kiblat umat Islam."
+      },
+      {
+        id: 38, topic: 8, passage: "",
+        question: "Nabi Ibrahim A.S. termasuk salah satu dari lima Rasul Ulul Azmi, yaitu rasul-rasul yang memiliki ...",
+        options: [
+          "Harta kekayaan yang paling banyak",
+          "Keteguhan hati, kesabaran, dan ketabahan yang luar biasa",
+          "Kerajaan yang sangat luas di dunia",
+          "Umur yang paling singkat di antara para nabi"
+        ],
+        answer: 1,
+        explanation: "Rasul Ulul Azmi (Nabi Nuh, Ibrahim, Musa, Isa, dan Muhammad Saw.) adalah lima rasul pilihan yang memiliki keteguhan hati, kesabaran, dan ketabahan luar biasa dalam menghadapi ujian dakwah."
+      },
+      {
+        id: 39, topic: 8,
+        passage: "Meskipun ayahnya (Azar) tetap menyembah berhala dan memarahinya, Nabi Ibrahim A.S. tetap berbicara dengan bahasa yang lembut dan mendoakannya.",
+        question: "Sikap yang dapat kita teladani dari kisah tersebut adalah ...",
+        options: [
+          "Membalas kemarahan orang tua dengan suara keras",
+          "Tetap menghormati dan bersikap santun kepada orang tua",
+          "Mengikuti semua perbuatan salah agar tidak dimarahi",
+          "Meninggalkan orang tua tanpa pernah mendoakannya"
+        ],
+        answer: 1,
+        explanation: "Nabi Ibrahim A.S. mencontohkan adab mulia: tetap tegas menolak kemusyrikan, tetapi selalu bertutur kata lembut, santun, dan menghormati orang tua."
+      },
+      {
+        id: 40, topic: 8,
+        passage: "Di kelas, Zahra melihat beberapa temannya mengajak untuk menyontek bersama saat guru keluar sebentar. Zahra menolak ajakan tersebut dengan tegas dan sopan karena yakin Allah Swt. selalu melihat perbuatannya.",
+        question: "Sikap Zahra mencerminkan keteladanan dari Nabi Ibrahim A.S., yaitu ...",
+        options: [
+          "Teguh pendirian dan berani membela kebenaran",
+          "Mudah terpengaruh oleh lingkungan sekitar",
+          "Suka mencari perhatian teman-temannya",
+          "Tidak mau bergaul dengan teman sekelas"
+        ],
+        answer: 0,
+        explanation: "Menolak ajakan berbuat curang/salah dengan tegas dan sopan menunjukkan keteguhan pendirian dan keberanian membela kebenaran, sebagaimana keteladanan Nabi Ibrahim A.S."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let mode = "belajar";
+    let examFinished = false;
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+      if (tabName === "kuis") renderQuiz();
+    }
+
+    function toggleMateri(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    function toggleAllMateri(open) {
+      document.querySelectorAll(".materi-item").forEach(item => {
+        item.classList.toggle("open", open);
+      });
+    }
+
+    function applyFilter() {
+      const val = document.getElementById("topicFilter").value;
+      if (val === "all") {
+        filteredQuestions = [...QUESTIONS];
+      } else {
+        const t = parseInt(val, 10);
+        filteredQuestions = QUESTIONS.filter(q => q.topic === t);
+      }
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function changeMode() {
+      mode = document.getElementById("modeSelect").value;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function shuffleQuestions() {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      filteredQuestions.forEach(q => delete userAnswers[q.id]);
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      saveState();
+      renderQuiz();
+    }
+
+    function selectOption(optIdx) {
+      const q = filteredQuestions[currentIndex];
+      if (mode === "belajar" && userAnswers[q.id] !== undefined) return;
+      if (mode === "ujian" && examFinished) return;
+
+      userAnswers[q.id] = optIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function moveQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < filteredQuestions.length) {
+        currentIndex = next;
+        renderQuiz();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      renderQuiz();
+    }
+
+    function finishExam() {
+      examFinished = true;
+      const total = filteredQuestions.length;
+      let correct = 0;
+      const byTopic = {};
+
+      filteredQuestions.forEach(q => {
+        if (!byTopic[q.topic]) byTopic[q.topic] = { total: 0, correct: 0 };
+        byTopic[q.topic].total++;
+        if (userAnswers[q.id] === q.answer) {
+          correct++;
+          byTopic[q.topic].correct++;
+        }
+      });
+
+      const score = Math.round((correct / total) * 100);
+      document.getElementById("finalScoreText").textContent = `${score} / 100 (${correct} dari ${total} benar)`;
+
+      let msg = "";
+      if (score >= 90) msg = "🌟 Masya Allah, luar biasa! Kamu sudah sangat siap menghadapi ujian!";
+      else if (score >= 75) msg = "👍 Bagus sekali! Tinggal mengulang sedikit topik yang masih salah.";
+      else if (score >= 60) msg = "💪 Cukup baik! Yuk pelajari lagi pembahasan materi di Tab 1.";
+      else msg = "📖 Tetap semangat! Baca lagi ringkasan materi lalu coba latihan ulang ya.";
+      document.getElementById("finalGradeMsg").textContent = msg;
+
+      const recapGrid = document.getElementById("topicRecapGrid");
+      recapGrid.innerHTML = "";
+      Object.keys(byTopic).forEach(tKey => {
+        const item = byTopic[tKey];
+        const ok = item.correct === item.total;
+        const div = document.createElement("div");
+        div.className = "recap-item";
+        div.innerHTML = `<span>${TOPICS[tKey]}</span><strong style="color:${ok ? 'var(--success)' : 'var(--warning)'}">${item.correct}/${item.total}</strong>`;
+        recapGrid.appendChild(div);
+      });
+
+      document.getElementById("resultBanner").classList.add("show");
+      renderQuiz();
+      document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderQuiz() {
+      const total = filteredQuestions.length;
+      const q = filteredQuestions[currentIndex];
+      const chosen = userAnswers[q.id];
+      const reveal = (mode === "belajar" && chosen !== undefined) || examFinished;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      filteredQuestions.forEach(item => {
+        if (userAnswers[item.id] !== undefined) {
+          answeredCount++;
+          if (userAnswers[item.id] === item.answer) correctCount++;
+        }
+      });
+
+      document.getElementById("statPos").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("statAnswered").textContent = `${answeredCount} / ${total}`;
+      document.getElementById("statCorrect").textContent = (mode === "belajar" || examFinished) ? correctCount : "-";
+      const scoreNow = Math.round((correctCount / total) * 100);
+      document.getElementById("statScore").textContent = (mode === "belajar" || examFinished) ? scoreNow : "-";
+      document.getElementById("progressFill").style.width = `${(answeredCount / total) * 100}%`;
+
+      document.getElementById("qTopic").textContent = `Soal #${q.id} • ${TOPICS[q.topic]}`;
+      const passageWrap = document.getElementById("qPassageWrap");
+      passageWrap.innerHTML = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+      document.getElementById("qText").textContent = `${currentIndex + 1}. ${q.question}`;
+
+      const optsEl = document.getElementById("optionsList");
+      optsEl.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (reveal) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add("correct");
+          else if (idx === chosen && chosen !== q.answer) btn.classList.add("wrong");
+        } else if (idx === chosen) {
+          btn.classList.add("selected");
+        }
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optsEl.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanationBox");
+      if (reveal) {
+        const isCorrect = chosen === q.answer;
+        expBox.className = `explanation-box show ${isCorrect ? "ok" : "err"}`;
+        const statusText = chosen === undefined
+          ? `Belum dijawab • Kunci Jawaban: ${LETTERS[q.answer]}`
+          : (isCorrect ? `✅ Benar! (Jawaban: ${LETTERS[q.answer]})` : `❌ Kurang tepat. Kunci Jawaban: ${LETTERS[q.answer]}`);
+        expBox.innerHTML = `<strong>${statusText}</strong><div style="margin-top:6px;"><strong>Pembahasan:</strong> ${q.explanation}</div>`;
+      } else {
+        expBox.className = "explanation-box";
+        expBox.innerHTML = "";
+      }
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === total - 1;
+      document.getElementById("qCounterFooter").textContent = `Soal ${currentIndex + 1} dari ${total}`;
+
+      const grid = document.getElementById("numGrid");
+      grid.innerHTML = "";
+      filteredQuestions.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.className = "num-btn";
+        b.textContent = i + 1;
+        if (i === currentIndex) b.classList.add("current");
+        const ans = userAnswers[item.id];
+        if (ans !== undefined) {
+          if (mode === "belajar" || examFinished) {
+            b.classList.add(ans === item.answer ? "correct" : "wrong");
+          } else {
+            b.classList.add("answered");
+          }
+        }
+        b.onclick = () => jumpTo(i);
+        grid.appendChild(b);
+      });
+    }
+
+    function renderAllReview() {
+      const container = document.getElementById("allReviewContainer");
+      container.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+        const passageHtml = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+        const optsHtml = q.options.map((o, i) => {
+          const bold = i === q.answer ? "font-weight:700;color:var(--success);" : "";
+          return `<div style="${bold}">${LETTERS[i]}. ${o}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div class="topic-chip">${TOPICS[q.topic]}</div>
+          ${passageHtml}
+          <div style="font-weight:700;margin-bottom:8px;">${idx + 1}. ${q.question}</div>
+          <div style="padding-left:6px;font-size:0.94rem;">${optsHtml}</div>
+          <div class="review-ans">
+            <strong>Kunci Jawaban: ${LETTERS[q.answer]}</strong><br />
+            <strong>Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("aa_kls5_answers", JSON.stringify(userAnswers));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("aa_kls5_answers");
+        if (saved) userAnswers = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    loadState();
+    renderAllReview();
+    renderQuiz();
+  </script>
+</body>
+</html>
