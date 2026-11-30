@@ -625,14 +625,14 @@
 <body>
   <header class="hero">
     <div class="badge">Persiapan Ujian Semester Ganjil • SD Kelas 5</div>
-    <h1>Matematika: Pembahasan Materi & 40 Soal Interaktif</h1>
-    <p>Disusun lengkap sesuai 5 Kisi-Kisi Ujian Matematika Kelas 5 (KPK, FPB, Faktorisasi Prima, Penilaian & Pembilangan Uang)</p>
+    <h1>Matematika: Pembahasan Materi & 48 Soal Interaktif</h1>
+    <p>Disusun lengkap sesuai 6 Kisi-Kisi Ujian Matematika Kelas 5 (KPK, FPB, Faktorisasi Prima, Penilaian & Pembilangan Uang, Perkalian & Pembagian)</p>
   </header>
 
   <main class="container">
     <nav class="tabs no-print">
-      <button class="tab-btn active" onclick="switchTab('materi', this)">📚 Pembahasan Materi (5 Kisi-Kisi)</button>
-      <button class="tab-btn" onclick="switchTab('kuis', this)">✏️ Latihan 40 Soal Interaktif</button>
+      <button class="tab-btn active" onclick="switchTab('materi', this)">📚 Pembahasan Materi (6 Kisi-Kisi)</button>
+      <button class="tab-btn" onclick="switchTab('kuis', this)">✏️ Latihan 48 Soal Interaktif</button>
       <button class="tab-btn" onclick="switchTab('pembahasan', this)">📋 Semua Soal & Pembahasan</button>
     </nav>
 
@@ -640,7 +640,7 @@
     <section id="tab-materi" class="section active">
       <div class="materi-toolbar">
         <div>
-          <h2 style="margin:0;font-size:1.25rem;">Ringkasan Materi 5 Kisi-Kisi</h2>
+          <h2 style="margin:0;font-size:1.25rem;">Ringkasan Materi 6 Kisi-Kisi</h2>
           <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Klik setiap topik untuk membuka penjelasan, rumus cepat, dan contohnya.</p>
         </div>
         <div class="control-group">
@@ -785,6 +785,70 @@
           </div>
         </div>
       </div>
+
+      <!-- Materi 6: Perkalian dan Pembagian -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">6</span>Perkalian dan Pembagian</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <h4>A. Perkalian (×)</h4>
+          <p><strong>Perkalian</strong> adalah penjumlahan berulang dari bilangan yang sama.</p>
+          <ul>
+            <li><strong>Perkalian Bersusun:</strong> Kalikan mulai dari satuan (kanan) ke kiri. Untuk pengali 2 angka (contoh <code>36 × 24</code>), hitung <code>36 × 4 = 144</code> dan <code>36 × 20 = 720</code>, lalu jumlahkan → <strong>864</strong>.</li>
+            <li><strong>Trik Cepat Angka Nol:</strong> Kalikan angka selain nol dulu, lalu tambahkan seluruh angka nol di belakangnya.<br />
+            Contoh: <code>450 × 20</code> → <code>45 × 2 = 90</code> + dua nol = <strong>9.000</strong>.</li>
+            <li><strong>Sifat Penting:</strong> Komutatif (<code>a × b = b × a</code>), identitas (<code>a × 1 = a</code>), dan sifat nol (<code>a × 0 = 0</code>).</li>
+          </ul>
+
+          <h4>B. Pembagian (÷)</h4>
+          <p><strong>Pembagian</strong> adalah pengurangan berulang sampai habis atau kebalikan dari perkalian (<code>a ÷ b = c</code> artinya <code>b × c = a</code>).</p>
+          <ul>
+            <li><strong>Pembagian Bersusun (Porogapit):</strong> Bagi mulai dari angka paling kiri, kalikan hasil dengan pembagi, kurangkan, lalu turunkan angka berikutnya.<br />
+            Contoh: <code>756 ÷ 6</code> → <code>7 ÷ 6 = 1</code> (sisa 1) → <code>15 ÷ 6 = 2</code> (sisa 3) → <code>36 ÷ 6 = 6</code> → <strong>126</strong>.</li>
+            <li><strong>Pembagian Bersisa:</strong> Cek dengan rumus <code>Bilangan yang dibagi = (Pembagi × Hasil) + Sisa</code>.</li>
+          </ul>
+
+          <table>
+            <thead>
+              <tr><th>Operasi</th><th>Kata Kunci Soal Cerita</th><th>Contoh</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Perkalian (×)</strong></td><td><em>masing-masing berisi ..., setiap kotak ada ..., seluruhnya</em></td><td>18 kardus × 25 buku = <strong>450 buku</strong></td></tr>
+              <tr><td><strong>Pembagian (÷)</strong></td><td><em>dibagi sama rata, dimasukkan sama banyak ke ... wadah, tiap keranjang</em></td><td>648 mangga ÷ 9 keranjang = <strong>72 buah</strong></td></tr>
+            </tbody>
+          </table>
+
+          <div class="warn-box">
+            <strong>Tips Soal Cerita Pembagian Bersisa:</strong> Jika soal menanyakan jumlah kendaraan/wadah minimal (misal minibus untuk mengangkut semua siswa) dan hasil bagi masih memiliki sisa, <strong>tambahkan 1 wadah lagi</strong> agar semua terangkut!
+          </div>
+
+          <h4>Kartu Latihan Cepat Perkalian & Pembagian (Klik Kartu!):</h4>
+          <div class="flashcard-grid">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">248 × 6 = ?</div>
+              <div class="fc-hint">Klik untuk lihat hasil</div>
+              <div class="fc-back">1.488 (1.200 + 240 + 48)</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">450 × 20 = ?</div>
+              <div class="fc-hint">Klik untuk lihat hasil</div>
+              <div class="fc-back">9.000 (45 × 2 = 90 + "00")</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">756 ÷ 6 = ?</div>
+              <div class="fc-hint">Klik untuk lihat hasil</div>
+              <div class="fc-back">126 (cek: 126 × 6 = 756)</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">1.440 ÷ 12 = ?</div>
+              <div class="fc-hint">Klik untuk lihat hasil</div>
+              <div class="fc-back">120 (144 ÷ 12 = 12 + "0")</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 2: KUIS INTERAKTIF -->
@@ -794,12 +858,13 @@
           <div class="control-group">
             <label for="topicFilter" style="font-weight:700;font-size:0.9rem;">Topik:</label>
             <select id="topicFilter" onchange="applyFilter()">
-              <option value="all">Semua Topik (40 Soal)</option>
+              <option value="all">Semua Topik (48 Soal)</option>
               <option value="1">1. KPK (8 Soal)</option>
               <option value="2">2. FPB (8 Soal)</option>
               <option value="3">3. Faktorisasi Prima (8 Soal)</option>
               <option value="4">4. Penilaian Uang (8 Soal)</option>
               <option value="5">5. Pembilangan Uang (8 Soal)</option>
+              <option value="6">6. Perkalian dan Pembagian (8 Soal)</option>
             </select>
 
             <label for="modeSelect" style="font-weight:700;font-size:0.9rem;">Mode:</label>
@@ -817,8 +882,8 @@
       </div>
 
       <div class="stats-bar">
-        <div class="stat-pill"><div class="label">Soal</div><div class="val" id="statPos">1 / 40</div></div>
-        <div class="stat-pill"><div class="label">Terjawab</div><div class="val" id="statAnswered">0 / 40</div></div>
+        <div class="stat-pill"><div class="label">Soal</div><div class="val" id="statPos">1 / 48</div></div>
+        <div class="stat-pill"><div class="label">Terjawab</div><div class="val" id="statAnswered">0 / 48</div></div>
         <div class="stat-pill"><div class="label">Benar</div><div class="val" id="statCorrect" style="color:var(--success)">0</div></div>
         <div class="stat-pill"><div class="label">Nilai Sementara</div><div class="val" id="statScore">0</div></div>
       </div>
@@ -868,7 +933,7 @@
     <section id="tab-pembahasan" class="section">
       <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <h2 style="margin:0;font-size:1.2rem;">Daftar Lengkap 40 Soal & Pembahasan</h2>
+          <h2 style="margin:0;font-size:1.2rem;">Daftar Lengkap 48 Soal & Pembahasan</h2>
           <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Cocok untuk dibaca ulang bersama orang tua atau dicetak.</p>
         </div>
         <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
@@ -883,7 +948,8 @@
       2: "2. FPB",
       3: "3. Faktorisasi Prima",
       4: "4. Penilaian Uang",
-      5: "5. Pembilangan Uang"
+      5: "5. Pembilangan Uang",
+      6: "6. Perkalian dan Pembagian"
     };
 
     const QUESTIONS = [
@@ -1260,6 +1326,72 @@
         ],
         answer: 1,
         explanation: "Total belanja = (2 × Rp14.500,00) + Rp17.000,00 = Rp29.000,00 + Rp17.000,00 = Rp46.000,00 → Empat puluh enam ribu rupiah."
+      },
+
+      // 6. Perkalian dan Pembagian (41-48)
+      {
+        id: 41, topic: 6,
+        passage: "",
+        question: "Hasil dari 248 × 6 adalah ...",
+        options: ["1.448", "1.488", "1.528", "1.588"],
+        answer: 1,
+        explanation: "(200 × 6) + (40 × 6) + (8 × 6) = 1.200 + 240 + 48 = 1.488."
+      },
+      {
+        id: 42, topic: 6,
+        passage: "",
+        question: "Hasil dari 36 × 24 adalah ...",
+        options: ["764", "844", "864", "884"],
+        answer: 2,
+        explanation: "Dengan perkalian bersusun: (36 × 20) + (36 × 4) = 720 + 144 = 864."
+      },
+      {
+        id: 43, topic: 6,
+        passage: "",
+        question: "Hasil dari 450 × 20 adalah ...",
+        options: ["900", "9.000", "90.000", "9.500"],
+        answer: 1,
+        explanation: "Kalikan angka selain nol terlebih dahulu: 45 × 2 = 90, lalu tambahkan dua angka nol di belakangnya → 9.000."
+      },
+      {
+        id: 44, topic: 6,
+        passage: "Sebuah toko buku menerima kiriman 18 kardus buku cerita. Setiap kardus berisi 25 buku.",
+        question: "Jumlah seluruh buku cerita yang diterima toko tersebut adalah ...",
+        options: ["425 buku", "440 buku", "450 buku", "475 buku"],
+        answer: 2,
+        explanation: "Jumlah seluruh buku = 18 × 25 = (18 × 20) + (18 × 5) = 360 + 90 = 450 buku."
+      },
+      {
+        id: 45, topic: 6,
+        passage: "",
+        question: "Hasil dari 756 ÷ 6 adalah ...",
+        options: ["126", "116", "124", "136"],
+        answer: 0,
+        explanation: "Dengan pembagian bersusun (porogapit): 7 ÷ 6 = 1 (sisa 1) → 15 ÷ 6 = 2 (sisa 3) → 36 ÷ 6 = 6. Jadi hasilnya 126 (cek: 126 × 6 = 756)."
+      },
+      {
+        id: 46, topic: 6,
+        passage: "",
+        question: "Hasil dari 1.440 ÷ 12 adalah ...",
+        options: ["12", "102", "112", "120"],
+        answer: 3,
+        explanation: "144 ÷ 12 = 12, lalu tambahkan satu angka nol di belakangnya → 120 (cek: 120 × 12 = 1.440)."
+      },
+      {
+        id: 47, topic: 6,
+        passage: "Pak Budi memanen 648 buah mangga. Semua mangga tersebut akan dimasukkan ke dalam 9 keranjang dengan isi yang sama banyak.",
+        question: "Banyak mangga pada setiap keranjang adalah ...",
+        options: ["68 buah", "72 buah", "74 buah", "76 buah"],
+        answer: 1,
+        explanation: "Banyak mangga per keranjang = 648 ÷ 9 = 72 buah (cek: 72 × 9 = 648)."
+      },
+      {
+        id: 48, topic: 6,
+        passage: "Sebanyak 135 siswa kelas 5 akan mengikuti karyawisata menggunakan minibus. Setiap minibus maksimal memuat 20 siswa.",
+        question: "Banyak minibus yang paling sedikit harus disewa adalah ...",
+        options: ["6 minibus", "7 minibus", "8 minibus", "9 minibus"],
+        answer: 1,
+        explanation: "135 ÷ 20 = 6 sisa 15 siswa. Karena masih ada 15 siswa yang belum mendapat tempat, dibutuhkan 1 minibus tambahan sehingga total 6 + 1 = 7 minibus."
       }
     ];
 
