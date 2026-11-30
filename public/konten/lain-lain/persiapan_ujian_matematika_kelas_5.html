@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persiapan Ujian Semester Ganjil — Matematika Kelas 5</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(29, 78, 216, 0.2);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    /* Materi Accordion */
+    .materi-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .materi-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      width: 100%;
+      background: var(--surface);
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .materi-header:hover { background: var(--primary-soft); }
+    .materi-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+    .materi-title-wrap {
+      display: flex;
+      align-items: center;
+    }
+    .materi-chevron {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .materi-item.open .materi-chevron { transform: rotate(180deg); }
+    .materi-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .materi-item.open .materi-body { display: block; }
+    .materi-body h4 {
+      margin: 14px 0 6px;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+    .materi-body ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    .materi-body li { margin-bottom: 4px; }
+
+    .tip-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .flashcard {
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flashcard:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12);
+    }
+    .flashcard.flipped {
+      background: linear-gradient(135deg, #dcfce7, #ecfdf5);
+      border-color: #86efac;
+    }
+    .flashcard .fc-front {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .flashcard .fc-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .flashcard .fc-back {
+      display: none;
+      font-size: 0.92rem;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .flashcard.flipped .fc-front,
+    .flashcard.flipped .fc-hint { display: none; }
+    .flashcard.flipped .fc-back { display: block; }
+
+    /* Kuitansi visual */
+    .kuitansi-box {
+      background: #fffdf7;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.94rem;
+    }
+    .kuitansi-part {
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+    }
+    .kuitansi-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Quiz Controls */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .stat-pill .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stat-pill .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+
+    .topic-chip {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .q-passage {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+      font-size: 0.96rem;
+      white-space: pre-line;
+    }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.94rem;
+    }
+    .explanation-box.show { display: block; }
+    .explanation-box.ok {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+    .explanation-box.err {
+      background: var(--danger-bg);
+      border: 1.5px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .q-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Number Navigator */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .num-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 7px 0;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s;
+    }
+    .num-btn:hover { border-color: var(--primary); }
+    .num-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+    .num-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .num-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .num-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Result Summary */
+    .result-banner {
+      background: linear-gradient(135deg, #eff6ff, #ecfeff);
+      border: 2px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .result-banner.show { display: block; }
+    .score-big {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+    .topic-recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .recap-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+
+    /* All Questions Review Tab */
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .review-ans {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--success-bg);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #14532d;
+    }
+
+    @media print {
+      .tabs, .quiz-controls, .no-print { display: none !important; }
+      body { background: #fff; }
+      .section { display: block !important; }
+      #tab-kuis { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">Persiapan Ujian Semester Ganjil • SD Kelas 5</div>
+    <h1>Matematika: Pembahasan Materi & 40 Soal Interaktif</h1>
+    <p>Disusun lengkap sesuai 5 Kisi-Kisi Ujian Matematika Kelas 5 (KPK, FPB, Faktorisasi Prima, Penilaian & Pembilangan Uang)</p>
+  </header>
+
+  <main class="container">
+    <nav class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('materi', this)">📚 Pembahasan Materi (5 Kisi-Kisi)</button>
+      <button class="tab-btn" onclick="switchTab('kuis', this)">✏️ Latihan 40 Soal Interaktif</button>
+      <button class="tab-btn" onclick="switchTab('pembahasan', this)">📋 Semua Soal & Pembahasan</button>
+    </nav>
+
+    <!-- TAB 1: MATERI -->
+    <section id="tab-materi" class="section active">
+      <div class="materi-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">Ringkasan Materi 5 Kisi-Kisi</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Klik setiap topik untuk membuka penjelasan, rumus cepat, dan contohnya.</p>
+        </div>
+        <div class="control-group">
+          <button class="btn btn-outline" onclick="toggleAllMateri(true)">Buka Semua</button>
+          <button class="btn btn-outline" onclick="toggleAllMateri(false)">Tutup Semua</button>
+        </div>
+      </div>
+
+      <!-- Materi 1: KPK -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">1</span>KPK (Kelipatan Persekutuan Terkecil)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>KPK</strong> adalah bilangan kelipatan terkecil yang sama dari dua bilangan atau lebih.</p>
+          <h4>Cara Mencari KPK:</h4>
+          <ul>
+            <li><strong>Mendaftar kelipatan:</strong> Kelipatan 6 = 6, 12, 18, <strong>24</strong>, ...; Kelipatan 8 = 8, 16, <strong>24</strong>, ... → KPK(6, 8) = <strong>24</strong>.</li>
+            <li><strong>Faktorisasi prima (Pohon Faktor):</strong> Kalikan <strong>semua faktor prima</strong> yang muncul; jika ada faktor yang sama, pilih <strong>pangkat terbesar</strong>.<br />
+            Contoh: 12 = 2² × 3 dan 18 = 2 × 3² → KPK = 2² × 3² = 4 × 9 = <strong>36</strong>.</li>
+          </ul>
+          <div class="tip-box">
+            <strong>Kata Kunci Soal Cerita KPK:</strong> <em>"bersama-sama lagi", "serentak", "setiap ... hari/detik sekali", "pada hari/tanggal/pukul berapa bertemu lagi"</em>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 2: FPB -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">2</span>FPB (Faktor Persekutuan Terbesar)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>FPB</strong> adalah faktor pembagi terbesar yang sama dari dua bilangan atau lebih.</p>
+          <h4>Cara Mencari FPB:</h4>
+          <ul>
+            <li><strong>Mendaftar faktor:</strong> Faktor 12 = 1, 2, 3, 4, <strong>6</strong>, 12; Faktor 18 = 1, 2, 3, <strong>6</strong>, 9, 18 → FPB(12, 18) = <strong>6</strong>.</li>
+            <li><strong>Faktorisasi prima (Pohon Faktor):</strong> Kalikan <strong>hanya faktor prima yang sama</strong>, lalu pilih <strong>pangkat terkecil</strong>.<br />
+            Contoh: 24 = 2³ × 3 dan 36 = 2² × 3² → FPB = 2² × 3 = 4 × 3 = <strong>12</strong>.</li>
+          </ul>
+          <div class="warn-box">
+            <strong>Hati-Hati pada Soal Cerita FPB:</strong><br />
+            • Jika ditanya <em>"jumlah paket/kantong/siswa terbanyak"</em> → jawabannya adalah <strong>FPB</strong>.<br />
+            • Jika ditanya <em>"banyak isi per paket"</em> (misal banyak apel tiap kantong) → <strong>Jumlah barang ÷ FPB</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 3: Faktorisasi Prima -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">3</span>Faktorisasi Prima</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Bilangan prima</strong> adalah bilangan lebih dari 1 yang hanya habis dibagi 1 dan dirinya sendiri: <strong>2, 3, 5, 7, 11, 13, 17, 19, 23, 29, ...</strong></p>
+          <table>
+            <thead>
+              <tr><th>Istilah</th><th>Pengertian</th><th>Contoh (Bilangan 60)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Faktor Prima</strong></td><td>Faktor pembagi yang berupa bilangan prima</td><td>2, 3, dan 5</td></tr>
+              <tr><td><strong>Faktorisasi Prima</strong></td><td>Perkalian semua faktor prima (dalam bentuk pangkat)</td><td>2² × 3 × 5</td></tr>
+            </tbody>
+          </table>
+          <div class="tip-box">
+            <strong>Ingat selalu:</strong> Angka <strong>1 bukan bilangan prima</strong>, dan <strong>2 adalah satu-satunya bilangan prima yang genap</strong>!
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 4: Penilaian Uang -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">4</span>Penilaian Uang (Nilai & Kesetaraan Rupiah)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Mata uang resmi Indonesia adalah <strong>Rupiah (Rp)</strong> yang terdiri dari uang logam dan uang kertas.</p>
+          <table>
+            <thead>
+              <tr><th>Jenis Uang</th><th>Pecahan yang Berlaku</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Uang Logam</strong></td><td>Rp100,00 • Rp200,00 • Rp500,00 • Rp1.000,00</td></tr>
+              <tr><td><strong>Uang Kertas</strong></td><td>Rp1.000,00 • Rp2.000,00 • Rp5.000,00 • Rp10.000,00 • Rp20.000,00 • Rp50.000,00 • Rp100.000,00</td></tr>
+            </tbody>
+          </table>
+          <h4>Rumus Penting:</h4>
+          <ul>
+            <li><strong>Total Nilai Uang:</strong> Kalikan jumlah lembar/keping dengan nilai masing-masing pecahan, lalu jumlahkan.</li>
+            <li><strong>Penukaran / Kesetaraan:</strong> Nilai uang besar ÷ nilai pecahan kecil (contoh: Rp50.000,00 ÷ Rp2.000,00 = <strong>25 lembar</strong>).</li>
+            <li><strong>Uang Kembalian:</strong> Uang yang dibayarkan − Total harga belanja.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 5: Pembilangan Uang -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">5</span>Pembilangan Uang & Kartu Latihan Cepat (Klik Kartu!)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Pembilangan uang</strong> adalah aturan menulis dan membaca nilai uang Rupiah dengan benar sesuai kaidah Bahasa Indonesia.</p>
+          <div class="kuitansi-box">
+            <div class="kuitansi-part"><span><strong>Rp</strong> ditulis tanpa titik dan <strong>tanpa spasi</strong> sebelum angka</span><span class="kuitansi-tag">Aturan 1</span></div>
+            <div class="kuitansi-part"><span>Gunakan <strong>titik (.)</strong> sebagai pemisah ribuan (setiap 3 digit dari kanan)</span><span class="kuitansi-tag">Aturan 2</span></div>
+            <div class="kuitansi-part"><span>Akhiri dengan <strong>,00</strong> (koma nol nol) untuk menyatakan nilai sen</span><span class="kuitansi-tag">Aturan 3</span></div>
+            <div class="kuitansi-part"><span>Contoh Benar: <strong>Rp78.200,00</strong> — <em>Tujuh puluh delapan ribu dua ratus rupiah</em></span><span class="kuitansi-tag">Contoh Baku</span></div>
+          </div>
+
+          <h4>Kartu Latihan Cepat — Klik Kartu untuk Melihat Jawaban:</h4>
+          <div class="flashcard-grid">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Aturan KPK (Faktorisasi)</div>
+              <div class="fc-hint">Klik untuk lihat rumus</div>
+              <div class="fc-back">Semua faktor prima, pilih pangkat TERBESAR</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Aturan FPB (Faktorisasi)</div>
+              <div class="fc-hint">Klik untuk lihat rumus</div>
+              <div class="fc-back">Hanya faktor prima yang SAMA, pilih pangkat TERKECIL</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Bilangan Prima &lt; 20</div>
+              <div class="fc-hint">Klik untuk lihat daftar</div>
+              <div class="fc-back">2, 3, 5, 7, 11, 13, 17, 19</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Rp105.050,00</div>
+              <div class="fc-hint">Klik untuk cara baca</div>
+              <div class="fc-back">Seratus lima ribu lima puluh rupiah</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Rp1.250.000,00</div>
+              <div class="fc-hint">Klik untuk cara baca</div>
+              <div class="fc-back">Satu juta dua ratus lima puluh ribu rupiah</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KUIS INTERAKTIF -->
+    <section id="tab-kuis" class="section">
+      <div class="card">
+        <div class="quiz-controls">
+          <div class="control-group">
+            <label for="topicFilter" style="font-weight:700;font-size:0.9rem;">Topik:</label>
+            <select id="topicFilter" onchange="applyFilter()">
+              <option value="all">Semua Topik (40 Soal)</option>
+              <option value="1">1. KPK (8 Soal)</option>
+              <option value="2">2. FPB (8 Soal)</option>
+              <option value="3">3. Faktorisasi Prima (8 Soal)</option>
+              <option value="4">4. Penilaian Uang (8 Soal)</option>
+              <option value="5">5. Pembilangan Uang (8 Soal)</option>
+            </select>
+
+            <label for="modeSelect" style="font-weight:700;font-size:0.9rem;">Mode:</label>
+            <select id="modeSelect" onchange="changeMode()">
+              <option value="belajar">Mode Belajar (Langsung Cek)</option>
+              <option value="ujian">Mode Ujian (Nilai di Akhir)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <button class="btn btn-outline" onclick="shuffleQuestions()">🔀 Acak Soal</button>
+            <button class="btn btn-outline" onclick="resetQuiz()">🔄 Reset</button>
+            <button class="btn btn-success" id="finishBtn" onclick="finishExam()">✅ Selesai & Lihat Nilai</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill"><div class="label">Soal</div><div class="val" id="statPos">1 / 40</div></div>
+        <div class="stat-pill"><div class="label">Terjawab</div><div class="val" id="statAnswered">0 / 40</div></div>
+        <div class="stat-pill"><div class="label">Benar</div><div class="val" id="statCorrect" style="color:var(--success)">0</div></div>
+        <div class="stat-pill"><div class="label">Nilai Sementara</div><div class="val" id="statScore">0</div></div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="result-banner" id="resultBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-weight:700;color:var(--primary-dark);">Hasil Latihan Ujian Kamu</div>
+            <div class="score-big" id="finalScoreText">0 / 100</div>
+            <div id="finalGradeMsg" style="font-weight:600;margin-top:4px;"></div>
+          </div>
+          <button class="btn btn-primary" onclick="resetQuiz()">Coba Latihan Lagi</button>
+        </div>
+        <div class="topic-recap-grid" id="topicRecapGrid"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card" id="questionCard">
+          <div class="topic-chip" id="qTopic"></div>
+          <div id="qPassageWrap"></div>
+          <p class="q-text" id="qText"></p>
+          <div class="options-list" id="optionsList"></div>
+          <div class="explanation-box" id="explanationBox"></div>
+          <div class="q-nav-footer">
+            <button class="btn btn-outline" id="prevBtn" onclick="moveQuestion(-1)">← Sebelumnya</button>
+            <span id="qCounterFooter" style="font-weight:700;color:var(--muted);font-size:0.9rem;"></span>
+            <button class="btn btn-primary" id="nextBtn" onclick="moveQuestion(1)">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div style="font-weight:800;font-size:0.98rem;">Navigasi Nomor Soal</div>
+          <div class="num-grid" id="numGrid"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1;"></i> Belum</span>
+            <span><i class="dot" style="background:var(--primary-soft);border:1px solid var(--primary);"></i> Dijawab</span>
+            <span><i class="dot" style="background:var(--success-bg);border:1px solid var(--success);"></i> Benar</span>
+            <span><i class="dot" style="background:var(--danger-bg);border:1px solid var(--danger);"></i> Salah</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: SEMUA SOAL & PEMBAHASAN -->
+    <section id="tab-pembahasan" class="section">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;">Daftar Lengkap 40 Soal & Pembahasan</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Cocok untuk dibaca ulang bersama orang tua atau dicetak.</p>
+        </div>
+        <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      </div>
+      <div id="allReviewContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = {
+      1: "1. KPK",
+      2: "2. FPB",
+      3: "3. Faktorisasi Prima",
+      4: "4. Penilaian Uang",
+      5: "5. Pembilangan Uang"
+    };
+
+    const QUESTIONS = [
+      // 1. KPK (1-8)
+      {
+        id: 1, topic: 1,
+        passage: "",
+        question: "Kelipatan persekutuan terkecil (KPK) dari 6 dan 8 adalah ...",
+        options: ["24", "12", "18", "48"],
+        answer: 0,
+        explanation: "Kelipatan 6 = 6, 12, 18, 24, 30, ... dan kelipatan 8 = 8, 16, 24, 32, ... Kelipatan persekutuan terkecilnya adalah 24."
+      },
+      {
+        id: 2, topic: 1,
+        passage: "",
+        question: "KPK dari 12 dan 18 adalah ...",
+        options: ["6", "36", "24", "72"],
+        answer: 1,
+        explanation: "Faktorisasi prima: 12 = 2² × 3 dan 18 = 2 × 3². KPK mengambil semua faktor prima dengan pangkat terbesar: 2² × 3² = 4 × 9 = 36."
+      },
+      {
+        id: 3, topic: 1,
+        passage: "",
+        question: "KPK dari 15 dan 20 adalah ...",
+        options: ["30", "45", "60", "120"],
+        answer: 2,
+        explanation: "15 = 3 × 5 dan 20 = 2² × 5. Maka KPK(15, 20) = 2² × 3 × 5 = 4 × 3 × 5 = 60."
+      },
+      {
+        id: 4, topic: 1,
+        passage: "",
+        question: "KPK dari tiga bilangan 4, 6, dan 9 adalah ...",
+        options: ["18", "24", "36", "72"],
+        answer: 2,
+        explanation: "4 = 2², 6 = 2 × 3, dan 9 = 3². Maka KPK(4, 6, 9) = 2² × 3² = 4 × 9 = 36."
+      },
+      {
+        id: 5, topic: 1,
+        passage: "Diketahui faktorisasi prima dua bilangan:\nP = 2³ × 3\nQ = 2² × 3² × 5",
+        question: "KPK dari P dan Q adalah ...",
+        options: ["2² × 3", "2³ × 3²", "2² × 3 × 5", "2³ × 3² × 5"],
+        answer: 3,
+        explanation: "Untuk mencari KPK dari faktorisasi prima, kalikan semua faktor prima yang ada dengan pangkat terbesar, yaitu 2³ × 3² × 5."
+      },
+      {
+        id: 6, topic: 1,
+        passage: "Budi berenang setiap 4 hari sekali, sedangkan Andi berenang setiap 6 hari sekali. Hari ini mereka berenang bersama pada hari Senin.",
+        question: "Mereka akan berenang bersama lagi pada hari ...",
+        options: ["Kamis", "Sabtu", "Jumat", "Minggu"],
+        answer: 1,
+        explanation: "KPK(4, 6) = 12 hari. Karena 1 minggu = 7 hari, maka 12 hari = 1 minggu sisa 5 hari. Lima hari setelah hari Senin adalah hari Sabtu."
+      },
+      {
+        id: 7, topic: 1,
+        passage: "Lampu merah menyala setiap 8 detik sekali dan lampu hijau menyala setiap 12 detik sekali. Pada pukul 07.00.00 kedua lampu menyala bersamaan.",
+        question: "Kedua lampu akan menyala bersamaan lagi pada pukul ...",
+        options: ["07.00.24", "07.00.16", "07.00.20", "07.00.48"],
+        answer: 0,
+        explanation: "KPK(8, 12) = 24 detik. Jadi kedua lampu menyala bersamaan lagi pada pukul 07.00.00 + 24 detik = 07.00.24."
+      },
+      {
+        id: 8, topic: 1,
+        passage: "Bus A berangkat dari terminal setiap 5 hari sekali, dan Bus B berangkat setiap 7 hari sekali. Keduanya berangkat bersama pada tanggal 3 November.",
+        question: "Kedua bus akan berangkat bersama lagi pada tanggal ...",
+        options: ["5 Desember", "7 Desember", "8 Desember", "9 Desember"],
+        answer: 2,
+        explanation: "KPK(5, 7) = 35 hari. Bulan November memiliki 30 hari. 3 + 35 = 38; 38 − 30 = 8 Desember."
+      },
+
+      // 2. FPB (9-16)
+      {
+        id: 9, topic: 2,
+        passage: "",
+        question: "Faktor persekutuan terbesar (FPB) dari 12 dan 18 adalah ...",
+        options: ["3", "6", "9", "12"],
+        answer: 1,
+        explanation: "Faktor 12 = 1, 2, 3, 4, 6, 12 dan faktor 18 = 1, 2, 3, 6, 9, 18. Faktor persekutuan terbesarnya adalah 6."
+      },
+      {
+        id: 10, topic: 2,
+        passage: "",
+        question: "FPB dari 24 dan 36 adalah ...",
+        options: ["12", "6", "18", "24"],
+        answer: 0,
+        explanation: "24 = 2³ × 3 dan 36 = 2² × 3². FPB mengambil faktor prima yang sama dengan pangkat terkecil: 2² × 3 = 4 × 3 = 12."
+      },
+      {
+        id: 11, topic: 2,
+        passage: "",
+        question: "FPB dari 30, 45, dan 60 adalah ...",
+        options: ["5", "10", "15", "30"],
+        answer: 2,
+        explanation: "30 = 2 × 3 × 5, 45 = 3² × 5, dan 60 = 2² × 3 × 5. Faktor prima yang sama dengan pangkat terkecil adalah 3 × 5 = 15."
+      },
+      {
+        id: 12, topic: 2,
+        passage: "Diketahui faktorisasi prima dua bilangan:\nA = 2³ × 3² × 5\nB = 2² × 3³ × 7",
+        question: "FPB dari A dan B adalah ...",
+        options: ["2² × 3²", "2³ × 3³", "2² × 3² × 5 × 7", "2 × 3"],
+        answer: 0,
+        explanation: "FPB hanya mengambil faktor prima yang sama (2 dan 3) dengan pangkat terkecil, yaitu 2² × 3²."
+      },
+      {
+        id: 13, topic: 2,
+        passage: "Ibu memiliki 24 buah apel dan 32 buah jeruk. Buah-buahan tersebut akan dimasukkan ke dalam beberapa kantong plastik dengan jumlah apel dan jeruk sama banyak di setiap kantong.",
+        question: "Jumlah kantong plastik terbanyak yang dibutuhkan Ibu adalah ...",
+        options: ["4 kantong", "6 kantong", "8 kantong", "12 kantong"],
+        answer: 2,
+        explanation: "24 = 2³ × 3 dan 32 = 2⁵. FPB(24, 32) = 2³ = 8. Jadi jumlah kantong plastik terbanyak adalah 8 kantong."
+      },
+      {
+        id: 14, topic: 2,
+        passage: "Pak Guru menyiapkan 36 buku tulis dan 48 pensil untuk dibagikan kepada siswa berprestasi dengan jumlah yang sama banyak.",
+        question: "Banyak buku tulis yang diterima setiap siswa adalah ...",
+        options: ["3 buah", "4 buah", "6 buah", "12 buah"],
+        answer: 0,
+        explanation: "Jumlah siswa terbanyak = FPB(36, 48) = 12 siswa. Maka banyak buku tulis per siswa = 36 ÷ 12 = 3 buah."
+      },
+      {
+        id: 15, topic: 2,
+        passage: "Panitia bakti sosial memiliki 40 kg beras, 60 bungkus mi instan, dan 80 botol minyak goreng. Ketiga barang tersebut akan dikemas ke dalam paket sembako dengan isi sama banyak.",
+        question: "Jumlah paket sembako terbanyak yang dapat dibuat adalah ...",
+        options: ["10 paket", "15 paket", "20 paket", "25 paket"],
+        answer: 2,
+        explanation: "40 = 2³ × 5, 60 = 2² × 3 × 5, dan 80 = 2⁴ × 5. FPB = 2² × 5 = 20 paket."
+      },
+      {
+        id: 16, topic: 2,
+        passage: "",
+        question: "Ciri utama soal cerita yang diselesaikan dengan menggunakan FPB adalah ...",
+        options: [
+          "Menanyakan kapan dua kegiatan terjadi bersamaan lagi",
+          "Menanyakan jumlah kelompok atau paket terbanyak yang dibagi sama rata",
+          "Menanyakan kelipatan waktu tercepat",
+          "Menanyakan selisih antara dua bilangan"
+        ],
+        answer: 1,
+        explanation: "Soal cerita FPB biasanya mengandung kata kunci 'paling banyak', 'sama banyak', atau 'dibagi sama rata' ke dalam beberapa wadah/kelompok."
+      },
+
+      // 3. Faktorisasi Prima (17-24)
+      {
+        id: 17, topic: 3,
+        passage: "",
+        question: "Kelompok bilangan berikut yang SEMUANYA merupakan bilangan prima adalah ...",
+        options: ["1, 2, 3, 5", "2, 3, 5, 9", "2, 3, 5, 7, 11", "3, 5, 7, 15"],
+        answer: 2,
+        explanation: "Bilangan prima hanya habis dibagi 1 dan dirinya sendiri. Angka 1 bukan prima, 9 habis dibagi 3, dan 15 habis dibagi 3 dan 5. Jadi yang benar adalah 2, 3, 5, 7, 11."
+      },
+      {
+        id: 18, topic: 3,
+        passage: "",
+        question: "Faktor prima dari bilangan 30 adalah ...",
+        options: ["2, 3, dan 5", "1, 2, 3, dan 5", "2, 5, dan 6", "3, 5, dan 10"],
+        answer: 0,
+        explanation: "30 = 2 × 3 × 5. Maka faktor-faktor primanya adalah 2, 3, dan 5 (ingat, 1 bukan bilangan prima)."
+      },
+      {
+        id: 19, topic: 3,
+        passage: "",
+        question: "Faktorisasi prima dari 24 adalah ...",
+        options: ["2² × 3", "2³ × 3", "2 × 3²", "2² × 3²"],
+        answer: 1,
+        explanation: "Dengan pohon faktor: 24 = 2 × 12 = 2 × 2 × 6 = 2 × 2 × 2 × 3 = 2³ × 3."
+      },
+      {
+        id: 20, topic: 3,
+        passage: "",
+        question: "Faktorisasi prima dari 60 adalah ...",
+        options: ["2 × 3 × 5", "2² × 3 × 5", "2³ × 3 × 5", "2 × 3² × 5"],
+        answer: 1,
+        explanation: "60 = 2 × 30 = 2 × 2 × 15 = 2 × 2 × 3 × 5 = 2² × 3 × 5."
+      },
+      {
+        id: 21, topic: 3,
+        passage: "",
+        question: "Faktorisasi prima dari 72 adalah ...",
+        options: ["2² × 3³", "2³ × 3", "2³ × 3²", "2⁴ × 3"],
+        answer: 2,
+        explanation: "72 = 8 × 9 = (2 × 2 × 2) × (3 × 3) = 2³ × 3²."
+      },
+      {
+        id: 22, topic: 3,
+        passage: "",
+        question: "Bilangan yang memiliki faktorisasi prima 2² × 3 × 7 adalah ...",
+        options: ["42", "56", "72", "84"],
+        answer: 3,
+        explanation: "2² × 3 × 7 = 4 × 3 × 7 = 12 × 7 = 84."
+      },
+      {
+        id: 23, topic: 3,
+        passage: "Langkah pohon faktor bilangan 90:\n• 90 ÷ 2 = 45\n• 45 ÷ 3 = 15\n• 15 ÷ 3 = 5",
+        question: "Bentuk faktorisasi prima dari 90 adalah ...",
+        options: ["2 × 3 × 5", "2² × 3 × 5", "2 × 3² × 5", "2 × 3 × 5²"],
+        answer: 2,
+        explanation: "Semua bilangan prima pembagi dan hasil akhir adalah 2, 3, 3, dan 5 sehingga 90 = 2 × 3² × 5."
+      },
+      {
+        id: 24, topic: 3,
+        passage: "",
+        question: "Bilangan prima yang terletak di antara 20 dan 30 adalah ...",
+        options: ["21 dan 23", "23 dan 27", "23 dan 29", "25 dan 29"],
+        answer: 2,
+        explanation: "Antara 20 dan 30: 21 (3×7), 25 (5×5), 27 (3×9), dan bilangan genap bukan prima. Jadi bilangan primanya hanya 23 dan 29."
+      },
+
+      // 4. Penilaian Uang (25-32)
+      {
+        id: 25, topic: 4,
+        passage: "Rani memiliki:\n• 2 lembar uang Rp20.000,00\n• 3 lembar uang Rp5.000,00\n• 4 keping uang Rp500,00",
+        question: "Jumlah seluruh uang Rani adalah ...",
+        options: ["Rp55.000,00", "Rp57.000,00", "Rp58.500,00", "Rp62.000,00"],
+        answer: 1,
+        explanation: "(2 × Rp20.000,00) + (3 × Rp5.000,00) + (4 × Rp500,00) = Rp40.000,00 + Rp15.000,00 + Rp2.000,00 = Rp57.000,00."
+      },
+      {
+        id: 26, topic: 4,
+        passage: "",
+        question: "Satu lembar uang Rp50.000,00 dapat ditukar dengan uang pecahan Rp2.000,00 sebanyak ...",
+        options: ["10 lembar", "20 lembar", "25 lembar", "50 lembar"],
+        answer: 2,
+        explanation: "Rp50.000,00 ÷ Rp2.000,00 = 25 lembar."
+      },
+      {
+        id: 27, topic: 4,
+        passage: "",
+        question: "Kelompok pecahan uang berikut yang nilainya SETARA dengan 1 lembar uang Rp100.000,00 adalah ...",
+        options: [
+          "1 lembar Rp50.000,00 + 2 lembar Rp20.000,00 + 1 lembar Rp10.000,00",
+          "1 lembar Rp50.000,00 + 3 lembar Rp10.000,00 + 2 lembar Rp5.000,00",
+          "4 lembar Rp20.000,00 + 3 lembar Rp5.000,00",
+          "2 lembar Rp50.000,00 + 1 lembar Rp10.000,00"
+        ],
+        answer: 0,
+        explanation: "Pilihan A = 50.000 + 40.000 + 10.000 = Rp100.000,00. (B = Rp90.000, C = Rp95.000, D = Rp110.000)."
+      },
+      {
+        id: 28, topic: 4,
+        passage: "• Sinta mempunyai 3 lembar uang Rp10.000,00 dan 1 lembar uang Rp5.000,00.\n• Dimas mempunyai 1 lembar uang Rp20.000,00 dan 8 lembar uang Rp2.000,00.",
+        question: "Pernyataan yang benar berdasarkan data di atas adalah ...",
+        options: [
+          "Uang Sinta lebih banyak Rp1.000,00 dari uang Dimas",
+          "Uang Dimas lebih banyak Rp1.000,00 dari uang Sinta",
+          "Uang Sinta dan Dimas sama banyaknya",
+          "Uang Dimas lebih banyak Rp2.000,00 dari uang Sinta"
+        ],
+        answer: 1,
+        explanation: "Uang Sinta = 30.000 + 5.000 = Rp35.000,00. Uang Dimas = 20.000 + 16.000 = Rp36.000,00. Jadi uang Dimas lebih banyak Rp1.000,00."
+      },
+      {
+        id: 29, topic: 4,
+        passage: "Budi membeli 3 buah buku tulis seharga Rp4.500,00 per buah dan 2 buah pulpen seharga Rp3.000,00 per buah. Budi membayar dengan 1 lembar uang Rp50.000,00.",
+        question: "Uang kembalian yang diterima Budi adalah ...",
+        options: ["Rp29.500,00", "Rp30.500,00", "Rp31.500,00", "Rp32.500,00"],
+        answer: 1,
+        explanation: "Total belanja = (3 × 4.500) + (2 × 3.000) = 13.500 + 6.000 = Rp19.500,00. Kembalian = 50.000 − 19.500 = Rp30.500,00."
+      },
+      {
+        id: 30, topic: 4,
+        passage: "Jumlah uang empat anak:\n• Ani: 1 lembar Rp20.000,00 + 2 lembar Rp2.000,00\n• Bayu: 2 lembar Rp10.000,00 + 1 lembar Rp5.000,00\n• Citra: 4 lembar Rp5.000,00 + 3 keping Rp1.000,00\n• Dodi: 1 lembar Rp20.000,00 + 1 lembar Rp5.000,00 + 1 lembar Rp1.000,00",
+        question: "Urutan anak dari yang memiliki uang PALING SEDIKIT hingga PALING BANYAK adalah ...",
+        options: [
+          "Ani, Bayu, Citra, Dodi",
+          "Citra, Ani, Bayu, Dodi",
+          "Citra, Bayu, Ani, Dodi",
+          "Dodi, Bayu, Ani, Citra"
+        ],
+        answer: 1,
+        explanation: "Citra = Rp23.000,00; Ani = Rp24.000,00; Bayu = Rp25.000,00; Dodi = Rp26.000,00. Urutan terkecil ke terbesar: Citra, Ani, Bayu, Dodi."
+      },
+      {
+        id: 31, topic: 4,
+        passage: "Harga sebuah tas sekolah adalah Rp87.500,00.",
+        question: "Kombinasi pecahan uang berikut yang tepat untuk membayar pas adalah ...",
+        options: [
+          "1 lembar Rp50.000,00 + 1 lembar Rp20.000,00 + 1 lembar Rp10.000,00 + 1 lembar Rp5.000,00 + 1 lembar Rp2.000,00 + 1 keping Rp500,00",
+          "1 lembar Rp50.000,00 + 2 lembar Rp20.000,00 + 1 lembar Rp5.000,00 + 1 keping Rp500,00",
+          "4 lembar Rp20.000,00 + 1 lembar Rp5.000,00 + 1 lembar Rp2.000,00",
+          "1 lembar Rp50.000,00 + 3 lembar Rp10.000,00 + 1 lembar Rp5.000,00 + 1 keping Rp500,00"
+        ],
+        answer: 0,
+        explanation: "50.000 + 20.000 + 10.000 + 5.000 + 2.000 + 500 = Rp87.500,00."
+      },
+      {
+        id: 32, topic: 4,
+        passage: "Setiap hari Senin sampai Jumat (5 hari dalam seminggu), Laila menabung sebesar Rp3.500,00 per hari.",
+        question: "Setelah 4 minggu, jumlah tabungan Laila adalah ...",
+        options: ["Rp56.000,00", "Rp65.000,00", "Rp70.000,00", "Rp75.000,00"],
+        answer: 2,
+        explanation: "Tabungan 1 minggu = 5 × Rp3.500,00 = Rp17.500,00. Dalam 4 minggu = 4 × Rp17.500,00 = Rp70.000,00."
+      },
+
+      // 5. Pembilangan Uang (33-40)
+      {
+        id: 33, topic: 5,
+        passage: "",
+        question: "Lambang nilai uang Rp45.750,00 dibaca ...",
+        options: [
+          "Empat puluh lima ribu tujuh ratus lima rupiah",
+          "Empat puluh lima ribu tujuh ratus lima puluh rupiah",
+          "Empat ratus lima puluh tujuh ribu lima puluh rupiah",
+          "Empat puluh lima ribu lima ratus tujuh puluh rupiah"
+        ],
+        answer: 1,
+        explanation: "45.750 terdiri dari 45 ribu (empat puluh lima ribu) dan 750 (tujuh ratus lima puluh), diikuti satuan rupiah."
+      },
+      {
+        id: 34, topic: 5,
+        passage: "",
+        question: "Penulisan nilai uang 'tujuh puluh delapan ribu dua ratus rupiah' yang benar sesuai kaidah Bahasa Indonesia adalah ...",
+        options: ["Rp. 78.200,00", "Rp 78.200,00", "Rp78.200,00", "Rp78,200.00"],
+        answer: 2,
+        explanation: "Penulisan baku Rupiah: 'Rp' tanpa titik dan tanpa spasi sebelum angka, pemisah ribuan menggunakan titik (.), dan diakhiri ',00' → Rp78.200,00."
+      },
+      {
+        id: 35, topic: 5,
+        passage: "",
+        question: "'Seratus lima ribu lima puluh rupiah' jika ditulis dalam bentuk lambang mata uang menjadi ...",
+        options: ["Rp105.500,00", "Rp105.050,00", "Rp150.050,00", "Rp100.550,00"],
+        answer: 1,
+        explanation: "Seratus lima ribu = 105.000 dan lima puluh = 50 (nilai ratusannya 0). Maka ditulis Rp105.050,00."
+      },
+      {
+        id: 36, topic: 5,
+        passage: "Pada label harga sepasang sepatu tertulis Rp235.900,00.",
+        question: "Cara membaca harga sepatu tersebut adalah ...",
+        options: [
+          "Dua ratus tiga puluh lima ribu sembilan puluh rupiah",
+          "Dua ratus lima puluh tiga ribu sembilan ratus rupiah",
+          "Dua ratus tiga puluh lima ribu sembilan ratus rupiah",
+          "Dua juta tiga ratus lima puluh sembilan ribu rupiah"
+        ],
+        answer: 2,
+        explanation: "235 ribu (dua ratus tiga puluh lima ribu) + 900 (sembilan ratus) + rupiah."
+      },
+      {
+        id: 37, topic: 5,
+        passage: "",
+        question: "Manakah penulisan nilai uang Rupiah berikut yang PALING BENAR sesuai aturan EYD/PUEBI?",
+        options: ["Rp. 25.000,-", "Rp 25.000,00", "Rp25.000,00", "Rp.25.000,00"],
+        answer: 2,
+        explanation: "Penulisan yang baku tidak memakai tanda titik setelah 'Rp', tidak memakai spasi sebelum angka, memakai titik pemisah ribuan, dan diakhiri ',00'."
+      },
+      {
+        id: 38, topic: 5,
+        passage: "Pada sebuah kuitansi pembayaran tertulis angka Rp1.250.000,00.",
+        question: "Pada kolom 'Terbilang' seharusnya ditulis ...",
+        options: [
+          "Satu juta dua puluh lima ribu rupiah",
+          "Satu juta dua ratus lima puluh ribu rupiah",
+          "Dua belas juta lima ratus ribu rupiah",
+          "Seratus dua puluh lima ribu rupiah"
+        ],
+        answer: 1,
+        explanation: "1.250.000 terdiri dari 1 juta dan 250 ribu, sehingga dibaca 'Satu juta dua ratus lima puluh ribu rupiah'."
+      },
+      {
+        id: 39, topic: 5,
+        passage: "Pada sebuah kuitansi tertulis terbilang: 'Tiga ratus empat puluh ribu delapan ratus rupiah'.",
+        question: "Penulisan angka yang tepat pada kuitansi tersebut adalah ...",
+        options: ["Rp340.800,00", "Rp304.800,00", "Rp348.000,00", "Rp340.080,00"],
+        answer: 0,
+        explanation: "Tiga ratus empat puluh ribu = 340.000; delapan ratus = 800 → Rp340.800,00."
+      },
+      {
+        id: 40, topic: 5,
+        passage: "Ibu membeli 2 kg beras seharga Rp14.500,00 per kg dan 1 liter minyak goreng seharga Rp17.000,00.",
+        question: "Total belanja Ibu jika ditulis dengan kata-kata (pembilangan uang) adalah ...",
+        options: [
+          "Empat puluh lima ribu rupiah",
+          "Empat puluh enam ribu rupiah",
+          "Empat puluh tujuh ribu rupiah",
+          "Empat puluh enam ribu lima ratus rupiah"
+        ],
+        answer: 1,
+        explanation: "Total belanja = (2 × Rp14.500,00) + Rp17.000,00 = Rp29.000,00 + Rp17.000,00 = Rp46.000,00 → Empat puluh enam ribu rupiah."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let mode = "belajar";
+    let examFinished = false;
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+      if (tabName === "kuis") renderQuiz();
+    }
+
+    function toggleMateri(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    function toggleAllMateri(open) {
+      document.querySelectorAll(".materi-item").forEach(item => {
+        item.classList.toggle("open", open);
+      });
+    }
+
+    function applyFilter() {
+      const val = document.getElementById("topicFilter").value;
+      if (val === "all") {
+        filteredQuestions = [...QUESTIONS];
+      } else {
+        const t = parseInt(val, 10);
+        filteredQuestions = QUESTIONS.filter(q => q.topic === t);
+      }
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function changeMode() {
+      mode = document.getElementById("modeSelect").value;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function shuffleQuestions() {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      filteredQuestions.forEach(q => delete userAnswers[q.id]);
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      saveState();
+      renderQuiz();
+    }
+
+    function selectOption(optIdx) {
+      const q = filteredQuestions[currentIndex];
+      if (mode === "belajar" && userAnswers[q.id] !== undefined) return;
+      if (mode === "ujian" && examFinished) return;
+
+      userAnswers[q.id] = optIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function moveQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < filteredQuestions.length) {
+        currentIndex = next;
+        renderQuiz();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      renderQuiz();
+    }
+
+    function finishExam() {
+      examFinished = true;
+      const total = filteredQuestions.length;
+      let correct = 0;
+      const byTopic = {};
+
+      filteredQuestions.forEach(q => {
+        if (!byTopic[q.topic]) byTopic[q.topic] = { total: 0, correct: 0 };
+        byTopic[q.topic].total++;
+        if (userAnswers[q.id] === q.answer) {
+          correct++;
+          byTopic[q.topic].correct++;
+        }
+      });
+
+      const score = Math.round((correct / total) * 100);
+      document.getElementById("finalScoreText").textContent = `${score} / 100 (${correct} dari ${total} benar)`;
+
+      let msg = "";
+      if (score >= 90) msg = "🌟 Luar biasa! Kamu sudah sangat siap menghadapi ujian Matematika!";
+      else if (score >= 75) msg = "👍 Bagus sekali! Tinggal mengulang sedikit topik yang masih salah.";
+      else if (score >= 60) msg = "💪 Cukup baik! Yuk pelajari lagi pembahasan materi di Tab 1.";
+      else msg = "📖 Tetap semangat! Baca lagi ringkasan materi lalu coba latihan ulang ya.";
+      document.getElementById("finalGradeMsg").textContent = msg;
+
+      const recapGrid = document.getElementById("topicRecapGrid");
+      recapGrid.innerHTML = "";
+      Object.keys(byTopic).forEach(tKey => {
+        const item = byTopic[tKey];
+        const ok = item.correct === item.total;
+        const div = document.createElement("div");
+        div.className = "recap-item";
+        div.innerHTML = `<span>${TOPICS[tKey]}</span><strong style="color:${ok ? 'var(--success)' : 'var(--warning)'}">${item.correct}/${item.total}</strong>`;
+        recapGrid.appendChild(div);
+      });
+
+      document.getElementById("resultBanner").classList.add("show");
+      renderQuiz();
+      document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderQuiz() {
+      const total = filteredQuestions.length;
+      const q = filteredQuestions[currentIndex];
+      const chosen = userAnswers[q.id];
+      const reveal = (mode === "belajar" && chosen !== undefined) || examFinished;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      filteredQuestions.forEach(item => {
+        if (userAnswers[item.id] !== undefined) {
+          answeredCount++;
+          if (userAnswers[item.id] === item.answer) correctCount++;
+        }
+      });
+
+      document.getElementById("statPos").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("statAnswered").textContent = `${answeredCount} / ${total}`;
+      document.getElementById("statCorrect").textContent = (mode === "belajar" || examFinished) ? correctCount : "-";
+      const scoreNow = Math.round((correctCount / total) * 100);
+      document.getElementById("statScore").textContent = (mode === "belajar" || examFinished) ? scoreNow : "-";
+      document.getElementById("progressFill").style.width = `${(answeredCount / total) * 100}%`;
+
+      document.getElementById("qTopic").textContent = `Soal #${q.id} • ${TOPICS[q.topic]}`;
+      const passageWrap = document.getElementById("qPassageWrap");
+      passageWrap.innerHTML = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+      document.getElementById("qText").textContent = `${currentIndex + 1}. ${q.question}`;
+
+      const optsEl = document.getElementById("optionsList");
+      optsEl.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (reveal) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add("correct");
+          else if (idx === chosen && chosen !== q.answer) btn.classList.add("wrong");
+        } else if (idx === chosen) {
+          btn.classList.add("selected");
+        }
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optsEl.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanationBox");
+      if (reveal) {
+        const isCorrect = chosen === q.answer;
+        expBox.className = `explanation-box show ${isCorrect ? "ok" : "err"}`;
+        const statusText = chosen === undefined
+          ? `Belum dijawab • Kunci Jawaban: ${LETTERS[q.answer]}`
+          : (isCorrect ? `✅ Benar! (Jawaban: ${LETTERS[q.answer]})` : `❌ Kurang tepat. Kunci Jawaban: ${LETTERS[q.answer]}`);
+        expBox.innerHTML = `<strong>${statusText}</strong><div style="margin-top:6px;"><strong>Pembahasan:</strong> ${q.explanation}</div>`;
+      } else {
+        expBox.className = "explanation-box";
+        expBox.innerHTML = "";
+      }
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === total - 1;
+      document.getElementById("qCounterFooter").textContent = `Soal ${currentIndex + 1} dari ${total}`;
+
+      const grid = document.getElementById("numGrid");
+      grid.innerHTML = "";
+      filteredQuestions.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.className = "num-btn";
+        b.textContent = i + 1;
+        if (i === currentIndex) b.classList.add("current");
+        const ans = userAnswers[item.id];
+        if (ans !== undefined) {
+          if (mode === "belajar" || examFinished) {
+            b.classList.add(ans === item.answer ? "correct" : "wrong");
+          } else {
+            b.classList.add("answered");
+          }
+        }
+        b.onclick = () => jumpTo(i);
+        grid.appendChild(b);
+      });
+    }
+
+    function renderAllReview() {
+      const container = document.getElementById("allReviewContainer");
+      container.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+        const passageHtml = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+        const optsHtml = q.options.map((o, i) => {
+          const bold = i === q.answer ? "font-weight:700;color:var(--success);" : "";
+          return `<div style="${bold}">${LETTERS[i]}. ${o}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div class="topic-chip">${TOPICS[q.topic]}</div>
+          ${passageHtml}
+          <div style="font-weight:700;margin-bottom:8px;">${idx + 1}. ${q.question}</div>
+          <div style="padding-left:6px;font-size:0.94rem;">${optsHtml}</div>
+          <div class="review-ans">
+            <strong>Kunci Jawaban: ${LETTERS[q.answer]}</strong><br />
+            <strong>Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("mtk_kls5_answers", JSON.stringify(userAnswers));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("mtk_kls5_answers");
+        if (saved) userAnswers = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    loadState();
+    renderAllReview();
+    renderQuiz();
+  </script>
+</body>
+</html>
