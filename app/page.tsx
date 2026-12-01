@@ -3,6 +3,16 @@ import MateriBrowser from "@/components/MateriBrowser";
 import ThemeToggle from "@/components/ThemeToggle";
 import { materiList } from "@/lib/materi-data";
 
+const SEMANGAT = [
+  "Progres kecil setiap hari tetap menghasilkan lompatan besar.",
+  "Tidak harus sempurna, yang penting selesai dan paham.",
+  "Lelah itu wajar, berhenti jangan.",
+  "Rasa sakit karena disiplin jauh lebih ringan daripada rasa sakit karena penyesalan.",
+  "Bukan soal seberapa cepat, tapi seberapa konsisten.",
+];
+
+const WARNA_SEMANGAT = ["indigo", "emerald", "amber", "rose", "violet"];
+
 export default function Home() {
   const kelas = Array.from(
     new Map(materiList.map((m) => [m.kelasSlug, m])).values(),
@@ -49,11 +59,32 @@ export default function Home() {
 
       <MateriBrowser items={materiList} />
 
-      <p className="footer">
-        Tambah materi baru: simpan file <code>.html</code> ke folder{" "}
-        <code>public/konten/&lt;kelas&gt;/&lt;kelompok&gt;/&lt;mata-pelajaran&gt;/</code>,
-        lalu deploy ulang — otomatis muncul di daftar ini.
-      </p>
+      <section className="semangat" aria-labelledby="judul-semangat">
+        <div className="semangat-judul">
+          <span className="semangat-ikon" aria-hidden="true">
+            🎯
+          </span>
+          <h2 id="judul-semangat">Fokus pada Proses &amp; Konsistensi</h2>
+        </div>
+        <ul className="semangat-list">
+          {SEMANGAT.map((kata, i) => (
+            <li
+              key={kata}
+              style={
+                {
+                  "--tone": `var(--tone-${WARNA_SEMANGAT[i % WARNA_SEMANGAT.length]})`,
+                  "--tone-bg": `var(--tone-${WARNA_SEMANGAT[i % WARNA_SEMANGAT.length]}-bg)`,
+                } as React.CSSProperties
+              }
+            >
+              <span className="semangat-kutip" aria-hidden="true">
+                ”
+              </span>
+              <p>{kata}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }
