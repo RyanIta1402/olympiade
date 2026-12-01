@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persiapan Ujian Semester Ganjil — Al-Qur'an dan Hadis Kelas 5 (Surah At-Tin &amp; Hadis Anak Yatim)</title>
+  <style>
+    :root {
+      --bg: #f4f8f6;
+      --surface: #ffffff;
+      --surface-soft: #f8faf9;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-soft: #ecfdf5;
+      --accent: #0d9488;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Arabic Typography */
+    .arab {
+      font-family: "Traditional Arabic", "Amiri", "Scheherazade New", "Arabic Typesetting", serif;
+      font-size: 1.55rem;
+      line-height: 2;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .arab-inline {
+      font-family: "Traditional Arabic", "Amiri", "Scheherazade New", serif;
+      font-size: 1.32rem;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-weight: 700;
+      color: #064e3b;
+      padding: 0 3px;
+    }
+    .ayat-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 8px 0;
+    }
+    .ayat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .ayat-row:last-child { border-bottom: none; }
+    .ayat-arab {
+      text-align: right;
+      font-family: "Traditional Arabic", "Amiri", "Scheherazade New", serif;
+      font-size: 1.5rem;
+      line-height: 1.9;
+      direction: rtl;
+      color: #064e3b;
+    }
+    .ayat-arti {
+      font-size: 0.9rem;
+      color: #334155;
+    }
+    .ayat-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #047857 0%, #0d9488 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(4, 120, 87, 0.22);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    /* Materi Accordion */
+    .materi-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .materi-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      width: 100%;
+      background: var(--surface);
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .materi-header:hover { background: var(--primary-soft); }
+    .materi-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+    .materi-title-wrap {
+      display: flex;
+      align-items: center;
+    }
+    .materi-chevron {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .materi-item.open .materi-chevron { transform: rotate(180deg); }
+    .materi-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .materi-item.open .materi-body { display: block; }
+    .materi-body h4 {
+      margin: 14px 0 6px;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+    .materi-body ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    .materi-body li { margin-bottom: 4px; }
+
+    .tip-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .flashcard {
+      background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+      border: 2px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flashcard:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.14);
+    }
+    .flashcard.flipped {
+      background: linear-gradient(135deg, #fef3c7, #fffbeb);
+      border-color: #fcd34d;
+    }
+    .flashcard .fc-front {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .flashcard .fc-arab {
+      font-family: "Traditional Arabic", "Amiri", serif;
+      font-size: 1.45rem;
+      color: #064e3b;
+      direction: rtl;
+      margin-bottom: 2px;
+    }
+    .flashcard .fc-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .flashcard .fc-back {
+      display: none;
+      font-size: 0.92rem;
+      color: #78350f;
+      font-weight: 600;
+    }
+    .flashcard.flipped .fc-front,
+    .flashcard.flipped .fc-arab,
+    .flashcard.flipped .fc-hint { display: none; }
+    .flashcard.flipped .fc-back { display: block; }
+
+    /* Info Chips */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+    .info-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .info-pill .lbl { font-size: 0.76rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .info-pill .v { font-size: 0.98rem; font-weight: 800; color: var(--primary-dark); }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Quiz Controls */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .stat-pill .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stat-pill .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+
+    .topic-chip {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .q-passage {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+      font-size: 0.98rem;
+      white-space: pre-line;
+    }
+    .q-passage.arab-passage {
+      text-align: right;
+      direction: rtl;
+      font-family: "Traditional Arabic", "Amiri", "Scheherazade New", serif;
+      font-size: 1.65rem;
+      line-height: 2;
+      border-left: none;
+      border-right: 4px solid var(--primary);
+      background: #f0fdf4;
+      color: #064e3b;
+    }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.94rem;
+    }
+    .explanation-box.show { display: block; }
+    .explanation-box.ok {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+    .explanation-box.err {
+      background: var(--danger-bg);
+      border: 1.5px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .q-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Number Navigator */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .num-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 7px 0;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s;
+    }
+    .num-btn:hover { border-color: var(--primary); }
+    .num-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.25);
+    }
+    .num-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .num-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .num-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Result Summary */
+    .result-banner {
+      background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+      border: 2px solid #6ee7b7;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .result-banner.show { display: block; }
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+    .topic-recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .recap-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+
+    /* All Questions Review Tab */
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .review-ans {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--success-bg);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #14532d;
+    }
+
+    @media print {
+      .tabs, .quiz-controls, .no-print { display: none !important; }
+      body { background: #fff; }
+      .section { display: block !important; }
+      #tab-kuis { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">Persiapan Ujian Semester Ganjil • MI / SD Kelas 5</div>
+    <h1>Al-Qur'an dan Hadis: Surah At-Tin &amp; Hadis Anak Yatim</h1>
+    <p>Pembahasan Kisi-Kisi Lengkap &amp; 40 Soal Latihan Interaktif — Surah At-Tin, Sumpah &amp; Pesan Allah, Hadis &amp; Hukum Menyayangi Anak Yatim</p>
+  </header>
+
+  <main class="container">
+    <nav class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('materi', this)">📚 Pembahasan Materi (4 Bagian)</button>
+      <button class="tab-btn" onclick="switchTab('kuis', this)">✏️ Latihan 40 Soal Interaktif</button>
+      <button class="tab-btn" onclick="switchTab('pembahasan', this)">📋 Semua Soal &amp; Pembahasan</button>
+    </nav>
+
+    <!-- TAB 1: MATERI -->
+    <section id="tab-materi" class="section active">
+      <div class="materi-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">Ringkasan Materi Sesuai Kisi-Kisi Ujian</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Klik setiap bagian untuk membuka rangkuman, teks Arab, terjemahan, hukum, dan kartu hafalan.</p>
+        </div>
+        <div class="control-group">
+          <button class="btn btn-outline" onclick="toggleAllMateri(true)">Buka Semua</button>
+          <button class="btn btn-outline" onclick="toggleAllMateri(false)">Tutup Semua</button>
+        </div>
+      </div>
+
+      <!-- Bagian 1: Mengenal Surah At-Tin -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">1</span>Mengenal Surah At-Tin (<span class="arab-inline">التِّينِ</span>): Arti, Urutan &amp; Teks Ayat</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <div class="info-grid">
+            <div class="info-pill"><div class="lbl">Arti Nama Surah</div><div class="v">Buah Tin</div></div>
+            <div class="info-pill"><div class="lbl">Urutan Al-Qur'an</div><div class="v">Surah ke-95 (Juz 30)</div></div>
+            <div class="info-pill"><div class="lbl">Jumlah Ayat</div><div class="v">8 Ayat</div></div>
+            <div class="info-pill"><div class="lbl">Golongan Surah</div><div class="v">Makkiyah (Makkah)</div></div>
+          </div>
+
+          <h4>Teks Arab &amp; Terjemahan Surah At-Tin (Ayat 1–8):</h4>
+          <div class="ayat-box">
+            <div class="ayat-row"><div class="ayat-arab">وَالتِّينِ وَالزَّيْتُونِ ﴿١﴾</div><div class="ayat-arti"><span class="ayat-num">1</span>Demi (buah) Tin dan (buah) Zaitun,</div></div>
+            <div class="ayat-row"><div class="ayat-arab">وَطُورِ سِينِينَ ﴿٢﴾</div><div class="ayat-arti"><span class="ayat-num">2</span>demi Gunung Sinai,</div></div>
+            <div class="ayat-row"><div class="ayat-arab">وَهَذَا الْبَلَدِ الْأَمِينِ ﴿٣﴾</div><div class="ayat-arti"><span class="ayat-num">3</span>dan demi negeri (Makkah) yang aman ini.</div></div>
+            <div class="ayat-row"><div class="ayat-arab">لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي أَحْسَنِ تَقْوِيمٍ ﴿٤﴾</div><div class="ayat-arti"><span class="ayat-num">4</span>Sungguh, Kami telah menciptakan manusia dalam bentuk yang sebaik-baiknya,</div></div>
+            <div class="ayat-row"><div class="ayat-arab">ثُمَّ رَدَدْنَاهُ أَسْفَلَ سَافِلِينَ ﴿٥﴾</div><div class="ayat-arti"><span class="ayat-num">5</span>kemudian Kami kembalikan dia ke tempat yang serendah-rendahnya,</div></div>
+            <div class="ayat-row"><div class="ayat-arab">إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ ﴿٦﴾</div><div class="ayat-arti"><span class="ayat-num">6</span>kecuali orang-orang yang beriman dan mengerjakan kebajikan; maka mereka akan mendapat pahala yang tidak ada putus-putusnya.</div></div>
+            <div class="ayat-row"><div class="ayat-arab">فَمَا يُكَذِّبُكَ بَعْدُ بِالدِّينِ ﴿٧﴾</div><div class="ayat-arti"><span class="ayat-num">7</span>Maka apa yang menyebabkan (mereka) mendustakanmu (tentang) hari pembalasan setelah itu?</div></div>
+            <div class="ayat-row"><div class="ayat-arab">أَلَيْسَ اللَّهُ بِأَحْكَمِ الْحَاكِمِينَ ﴿٨﴾</div><div class="ayat-arti"><span class="ayat-num">8</span>Bukankah Allah Hakim yang paling adil?</div></div>
+          </div>
+
+          <div class="tip-box">
+            <strong>Ingat Urutannya:</strong> Surah At-Tin adalah surah ke-<strong>95</strong> di <strong>Juz 30</strong>, terletak setelah Surah Al-Insyirah (ke-94) dan sebelum Surah Al-'Alaq (ke-96).
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian 2: Sumpah Allah, Pesan & Kandungan Surah At-Tin -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">2</span>Sumpah Allah, Pesan &amp; Isi Kandungan Surah At-Tin</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <h4>A. Empat Sumpah Allah Swt. dalam Surah At-Tin (Ayat 1–3):</h4>
+          <table>
+            <thead>
+              <tr><th>No</th><th>Sumpah Allah</th><th>Lafal Arab</th><th>Makna &amp; Kaitan Sejarah</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><strong>Buah Tin</strong></td>
+                <td><span class="arab-inline">وَالتِّينِ</span></td>
+                <td>Buah penuh manfaat; simbol negeri Syam/Palestina (tempat diutusnya para nabi termasuk Nabi Isa a.s.).</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><strong>Buah Zaitun</strong></td>
+                <td><span class="arab-inline">وَالزَّيْتُونِ</span></td>
+                <td>Buah penuh berkah yang banyak tumbuh di Baitul Maqdis (Yerusalem/Palestina).</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><strong>Gunung Sinai</strong></td>
+                <td><span class="arab-inline">وَطُورِ سِينِينَ</span></td>
+                <td>Gunung di Mesir tempat <strong>Nabi Musa a.s.</strong> bermunajat dan menerima wahyu (Kitab Taurat).</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><strong>Negeri yang Aman</strong></td>
+                <td><span class="arab-inline">وَهَذَا الْبَلَدِ الْأَمِينِ</span></td>
+                <td><strong>Kota Makkah</strong>, tempat kelahiran Nabi Muhammad saw. dan berdirinya Ka'bah.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4>B. Pesan Allah &amp; Isi Kandungan Surah At-Tin (Ayat 4–8):</h4>
+          <ul>
+            <li><strong>Kemuliaan Manusia (Ayat 4):</strong> Manusia diciptakan dalam bentuk sebaik-baiknya (<strong>fi ahsani taqwim</strong>) karena diberi akal pikiran, hati nurani, dan tubuh yang sempurna.</li>
+            <li><strong>Ancaman Derajat Terendah (Ayat 5):</strong> Manusia akan dikembalikan ke tempat serendah-rendahnya (<strong>asfala safilin</strong> / neraka) apabila tidak beriman dan durhaka kepada Allah.</li>
+            <li><strong>Kunci Keselamatan (Ayat 6):</strong> Hanya orang yang <strong>beriman</strong> dan <strong>beramal saleh</strong> yang selamat serta mendapat <strong>pahala tiada putus-putusnya</strong> (<em>ajrun ghairu mamnun</em>).</li>
+            <li><strong>Hari Pembalasan (Ayat 7):</strong> Peringatan keras agar manusia tidak mendustakan Hari Pembalasan (<em>ad-din</em>).</li>
+            <li><strong>Keadilan Allah (Ayat 8):</strong> Allah Swt. adalah <strong>Hakim yang paling adil</strong> (<em>ahkamul hakimin</em>) dalam membalas setiap amal manusia.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bagian 3: Hadis tentang Anak Yatim & Gambaran Rasulullah -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">3</span>Hadis tentang Anak Yatim &amp; Gambaran Rasulullah saw. di Surga</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <div class="ayat-box">
+            <div class="ayat-arab" style="font-size:1.55rem;">
+              عَنْ سَهْلِ بْنِ سَعْدٍ رَضِيَ اللهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هَكَذَا، وَأَشَارَ بِالسَّبَّابَةِ وَالْوُسْطَى وَفَرَّجَ بَيْنَهُمَا شَيْئًا. (رواه البخاري)
+            </div>
+            <div class="ayat-arti" style="margin-top:8px;">
+              <strong>Artinya:</strong> <em>"Dari Sahl bin Sa'ad r.a., ia berkata: Rasulullah saw. bersabda, 'Aku dan orang yang menanggung (memelihara) anak yatim di surga seperti ini.' Beliau mengisyaratkan dengan jari telunjuk dan jari tengah serta merenggangkan sedikit di antara keduanya."</em> <strong>(HR. Bukhari)</strong>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-pill"><div class="lbl">Sahabat Perawi</div><div class="v">Sahl bin Sa'ad r.a.</div></div>
+            <div class="info-pill"><div class="lbl">Imam Perawi</div><div class="v">Imam Bukhari</div></div>
+            <div class="info-pill"><div class="lbl">Isyarat Jari</div><div class="v">Jari Telunjuk &amp; Jari Tengah</div></div>
+            <div class="info-pill"><div class="lbl">Balasan Utama</div><div class="v">Sangat Dekat dengan Nabi di Surga</div></div>
+          </div>
+
+          <h4>Gambaran Rasulullah saw. dengan Penyayang Anak Yatim:</h4>
+          <ul>
+            <li>Rasulullah saw. mengisyaratkan kedekatan beliau dengan orang yang memelihara dan menyayangi anak yatim di surga seperti <strong>jari telunjuk (<span class="arab-inline">السَّبَّابَةِ</span>)</strong> dan <strong>jari tengah (<span class="arab-inline">الْوُسْطَى</span>)</strong> yang hanya sedikit direnggangkan (<span class="arab-inline">وَفَرَّجَ بَيْنَهُمَا شَيْئًا</span>).</li>
+            <li>Maknanya: Orang yang dengan <strong>ikhlas</strong> merawat, mendidik, dan menyayangi anak yatim akan mendapat kedudukan yang sangat mulia dan dekat sekali dengan Rasulullah saw. di surga kelak.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bagian 4: Hukum & Pengamalan Menyayangi Anak Yatim -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">4</span>Hukum Memelihara, Merawat, Menyantuni &amp; Menyayangi Anak Yatim</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <h4>A. Perbedaan Istilah Yatim, Piatu, dan Yatim Piatu:</h4>
+          <ul>
+            <li><strong>Anak Yatim:</strong> Anak yang ditinggal wafat oleh <strong>ayahnya</strong> sebelum mencapai usia balig.</li>
+            <li><strong>Anak Piatu:</strong> Anak yang ditinggal wafat oleh <strong>ibunya</strong> sebelum mencapai usia balig.</li>
+            <li><strong>Anak Yatim Piatu:</strong> Anak yang ditinggal wafat oleh <strong>ayah dan ibunya</strong> sebelum mencapai usia balig.</li>
+          </ul>
+
+          <h4>B. Hukum dalam Ajaran Islam:</h4>
+          <table>
+            <thead>
+              <tr><th>Perbuatan</th><th>Hukum</th><th>Keterangan</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Memelihara &amp; merawat anak yatim terlantar</strong></td>
+                <td><strong>Fardu Kifayah</strong></td>
+                <td>Kewajiban bersama umat Islam; jika sudah ada yang menanggungnya, gugurlah dosa yang lain.</td>
+              </tr>
+              <tr>
+                <td><strong>Menyantuni, mengasihi &amp; menyayangi anak yatim</strong></td>
+                <td><strong>Sunah Muakkadah</strong></td>
+                <td>Sangat dianjurkan dan berpahala sangat besar (dekat dengan Rasulullah saw. di surga).</td>
+              </tr>
+              <tr>
+                <td><strong>Menjaga harta warisan anak yatim</strong></td>
+                <td><strong>Wajib</strong></td>
+                <td>Harus dijaga secara amanah dan diserahkan kembali saat ia dewasa/mampu mengelola.</td>
+              </tr>
+              <tr>
+                <td><strong>Memakan harta / menghardik anak yatim</strong></td>
+                <td><strong>Haram (Dosa Besar)</strong></td>
+                <td>Dalam QS. Al-Ma'un: 1–2, orang yang menghardik anak yatim disebut <strong>pendusta agama</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="tip-box">
+            <strong>Pengamalan Sehari-hari:</strong> Menghibur teman yang yatim, berteman akrab, bertutur kata lembut, berbagi rezeki/bekal, membantu biaya pendidikan, dan mengusap kepalanya dengan kasih sayang (melembutkan hati).
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Hafalan Mufrodat & Istilah Penting -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">★</span>Kartu Hafalan Kosakata Arab &amp; Istilah Wajib — Klik untuk Melihat Arti!</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Klik setiap kartu di bawah ini untuk melatih hafalan mufrodat (kosakata Arab) Surah At-Tin dan Hadis Anak Yatim:</p>
+          <div class="flashcard-grid">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-arab">وَطُورِ سِينِينَ</div>
+              <div class="fc-front">Wa Turi Sinin (At-Tin: 2)</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Demi Gunung Sinai (tempat Nabi Musa a.s. menerima wahyu)</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-arab">الْبَلَدِ الْأَمِينِ</div>
+              <div class="fc-front">Al-Baladil Amin (At-Tin: 3)</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Negeri yang aman (Kota Makkah)</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-arab">فِي أَحْسَنِ تَقْوِيمٍ</div>
+              <div class="fc-front">Fi Ahsani Taqwim (At-Tin: 4)</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Dalam bentuk yang sebaik-baiknya</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-arab">أَسْفَلَ سَافِلِينَ</div>
+              <div class="fc-front">Asfala Safilin (At-Tin: 5)</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Tempat yang serendah-rendahnya (neraka)</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-arab">أَجْرٌ غَيْرُ مَمْنُونٍ</div>
+              <div class="fc-front">Ajrun Ghairu Mamnun (At-Tin: 6)</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Pahala yang tiada putus-putusnya</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-arab">أَحْكَمِ الْحَاكِمِينَ</div>
+              <div class="fc-front">Ahkamul Hakimin (At-Tin: 8)</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Hakim yang paling adil</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-arab">كَافِلُ الْيَتِيمِ</div>
+              <div class="fc-front">Kafilul Yatim (Hadis)</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Orang yang menanggung / memelihara anak yatim</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-arab">السَّبَّابَةِ وَالْوُسْطَى</div>
+              <div class="fc-front">As-Sabbabah wal Wustha</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Jari telunjuk dan jari tengah</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KUIS INTERAKTIF -->
+    <section id="tab-kuis" class="section">
+      <div class="card">
+        <div class="quiz-controls">
+          <div class="control-group">
+            <label for="topicFilter" style="font-weight:700;font-size:0.9rem;">Topik:</label>
+            <select id="topicFilter" onchange="applyFilter()">
+              <option value="all">Semua Topik (40 Soal)</option>
+              <option value="1">1. At-Tin: Pengenalan, Arti &amp; Urutan (5 Soal)</option>
+              <option value="2">2. At-Tin: Sumpah Allah (5 Soal)</option>
+              <option value="3">3. At-Tin: Lafal &amp; Arti Ayat (5 Soal)</option>
+              <option value="4">4. At-Tin: Pesan, Kandungan &amp; Pengamalan (5 Soal)</option>
+              <option value="5">5. Hadis Yatim: Teks, Perawi &amp; Arti (5 Soal)</option>
+              <option value="6">6. Hadis Yatim: Gambaran Rasulullah di Surga (5 Soal)</option>
+              <option value="7">7. Hukum Memelihara &amp; Menyantuni Yatim (5 Soal)</option>
+              <option value="8">8. Pengamalan Menyayangi Anak Yatim (5 Soal)</option>
+            </select>
+
+            <label for="modeSelect" style="font-weight:700;font-size:0.9rem;">Mode:</label>
+            <select id="modeSelect" onchange="changeMode()">
+              <option value="belajar">Mode Belajar (Langsung Cek)</option>
+              <option value="ujian">Mode Ujian (Nilai di Akhir)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <button class="btn btn-outline" onclick="shuffleQuestions()">🔀 Acak Soal</button>
+            <button class="btn btn-outline" onclick="resetQuiz()">🔄 Reset</button>
+            <button class="btn btn-success" id="finishBtn" onclick="finishExam()">✅ Selesai &amp; Lihat Nilai</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill"><div class="label">Soal</div><div class="val" id="statPos">1 / 40</div></div>
+        <div class="stat-pill"><div class="label">Terjawab</div><div class="val" id="statAnswered">0 / 40</div></div>
+        <div class="stat-pill"><div class="label">Benar</div><div class="val" id="statCorrect" style="color:var(--success)">0</div></div>
+        <div class="stat-pill"><div class="label">Nilai Sementara</div><div class="val" id="statScore">0</div></div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="result-banner" id="resultBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-weight:700;color:var(--primary-dark);">Hasil Latihan Ujian Kamu</div>
+            <div class="score-big" id="finalScoreText">0 / 100</div>
+            <div id="finalGradeMsg" style="font-weight:600;margin-top:4px;"></div>
+          </div>
+          <button class="btn btn-primary" onclick="resetQuiz()">Coba Latihan Lagi</button>
+        </div>
+        <div class="topic-recap-grid" id="topicRecapGrid"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card" id="questionCard">
+          <div class="topic-chip" id="qTopic"></div>
+          <div id="qPassageWrap"></div>
+          <p class="q-text" id="qText"></p>
+          <div class="options-list" id="optionsList"></div>
+          <div class="explanation-box" id="explanationBox"></div>
+          <div class="q-nav-footer">
+            <button class="btn btn-outline" id="prevBtn" onclick="moveQuestion(-1)">← Sebelumnya</button>
+            <span id="qCounterFooter" style="font-weight:700;color:var(--muted);font-size:0.9rem;"></span>
+            <button class="btn btn-primary" id="nextBtn" onclick="moveQuestion(1)">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div style="font-weight:800;font-size:0.98rem;">Navigasi Nomor Soal</div>
+          <div class="num-grid" id="numGrid"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1;"></i> Belum</span>
+            <span><i class="dot" style="background:var(--primary-soft);border:1px solid var(--primary);"></i> Dijawab</span>
+            <span><i class="dot" style="background:var(--success-bg);border:1px solid var(--success);"></i> Benar</span>
+            <span><i class="dot" style="background:var(--danger-bg);border:1px solid var(--danger);"></i> Salah</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: SEMUA SOAL & PEMBAHASAN -->
+    <section id="tab-pembahasan" class="section">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;">Daftar Lengkap 40 Soal &amp; Pembahasan</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Cocok untuk dibaca ulang bersama orang tua atau dicetak sebagai bahan belajar.</p>
+        </div>
+        <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      </div>
+      <div id="allReviewContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = {
+      1: "1. At-Tin: Pengenalan, Arti & Urutan",
+      2: "2. At-Tin: Sumpah Allah",
+      3: "3. At-Tin: Lafal & Arti Ayat",
+      4: "4. At-Tin: Pesan & Kandungan",
+      5: "5. Hadis Yatim: Teks, Perawi & Arti",
+      6: "6. Hadis Yatim: Gambaran Rasulullah",
+      7: "7. Hukum Memelihara & Menyantuni Yatim",
+      8: "8. Pengamalan Menyayangi Anak Yatim"
+    };
+
+    const QUESTIONS = [
+      // Topik 1: Surah At-Tin — Pengenalan, Arti & Urutan (1-5)
+      {
+        id: 1, topic: 1, isArabPassage: false, passage: "",
+        question: "Arti nama Surah At-Tin adalah ...",
+        options: ["Buah Zaitun", "Buah Tin", "Gunung Sinai", "Negeri yang Aman"],
+        answer: 1,
+        explanation: "Kata At-Tin (التِّينِ) artinya Buah Tin, diambil dari kata pertama pada ayat ke-1 Surah At-Tin."
+      },
+      {
+        id: 2, topic: 1, isArabPassage: false, passage: "",
+        question: "Dalam urutan mushaf Al-Qur'an, Surah At-Tin adalah surah yang ke- ...",
+        options: ["93", "94", "95", "96"],
+        answer: 2,
+        explanation: "Surah At-Tin merupakan surah ke-95 dalam Al-Qur'an, terletak di Juz 30 (setelah Surah Al-Insyirah ke-94 dan sebelum Surah Al-'Alaq ke-96)."
+      },
+      {
+        id: 3, topic: 1, isArabPassage: false, passage: "",
+        question: "Surah At-Tin terdiri atas ... ayat.",
+        options: ["6", "7", "8", "9"],
+        answer: 2,
+        explanation: "Surah At-Tin terdiri atas 8 ayat, diawali dengan Wat-tini waz-zaitun dan diakhiri dengan Alaisallahu bi-ahkamil hakimin."
+      },
+      {
+        id: 4, topic: 1, isArabPassage: false, passage: "",
+        question: "Surah At-Tin termasuk golongan surah Makkiyah karena diturunkan di Kota ...",
+        options: ["Madinah", "Makkah", "Palestina", "Mesir"],
+        answer: 1,
+        explanation: "Surah Makkiyah adalah surah yang diturunkan di Kota Makkah sebelum Nabi Muhammad saw. hijrah ke Madinah. Surah At-Tin termasuk golongan Makkiyah."
+      },
+      {
+        id: 5, topic: 1, isArabPassage: false, passage: "",
+        question: "Dalam Al-Qur'an, Surah At-Tin terletak di Juz ke- ...",
+        options: ["27", "28", "29", "30"],
+        answer: 3,
+        explanation: "Surah At-Tin berada di Juz 30 (Juz 'Amma), yakni kumpulan surah-surah pendek di bagian akhir Al-Qur'an."
+      },
+
+      // Topik 2: Surah At-Tin — Sumpah Allah (6-10)
+      {
+        id: 6, topic: 2, isArabPassage: false, passage: "",
+        question: "Pada ayat 1 sampai 3 Surah At-Tin, Allah Swt. bersumpah dengan menyebutkan ... hal.",
+        options: ["2", "3", "4", "5"],
+        answer: 2,
+        explanation: "Allah Swt. bersumpah dengan 4 hal, yaitu: (1) Buah Tin, (2) Buah Zaitun, (3) Gunung Sinai, dan (4) Negeri yang aman (Kota Makkah)."
+      },
+      {
+        id: 7, topic: 2, isArabPassage: true, passage: "وَالتِّينِ وَالزَّيْتُونِ",
+        question: "Dua buah yang dijadikan sumpah Allah Swt. pada ayat ke-1 Surah At-Tin di atas adalah ...",
+        options: ["Kurma dan anggur", "Tin dan zaitun", "Delima dan kurma", "Zaitun dan anggur"],
+        answer: 1,
+        explanation: "Wat-tini waz-zaitun artinya 'Demi (buah) Tin dan (buah) Zaitun'. Kedua buah ini memiliki banyak manfaat dan tumbuh di tanah suci para nabi."
+      },
+      {
+        id: 8, topic: 2, isArabPassage: true, passage: "وَطُورِ سِينِينَ",
+        question: "Arti dari sumpah Allah Swt. pada ayat ke-2 Surah At-Tin di atas adalah ...",
+        options: ["Demi buah Tin", "Demi buah Zaitun", "Demi Gunung Sinai", "Demi negeri yang aman"],
+        answer: 2,
+        explanation: "Wa turi sinin (وَطُورِ سِينِينَ) artinya 'Demi Gunung/Bukit Sinai'."
+      },
+      {
+        id: 9, topic: 2, isArabPassage: false, passage: "",
+        question: "Gunung Sinai (Turi Sinin) dimuliakan dalam sumpah Allah karena merupakan tempat Nabi ... menerima wahyu.",
+        options: ["Ibrahim a.s.", "Musa a.s.", "Isa a.s.", "Daud a.s."],
+        answer: 1,
+        explanation: "Gunung Sinai di Mesir adalah tempat Nabi Musa a.s. bermunajat dan menerima wahyu Kitab Taurat dari Allah Swt."
+      },
+      {
+        id: 10, topic: 2, isArabPassage: true, passage: "وَهَذَا الْبَلَدِ الْأَمِينِ",
+        question: "Yang dimaksud dengan 'negeri yang aman' (Al-Baladil Amin) pada Surah At-Tin ayat 3 di atas adalah Kota ...",
+        options: ["Makkah", "Madinah", "Damaskus", "Kairo"],
+        answer: 0,
+        explanation: "Al-Baladil Amin artinya negeri yang aman, yaitu Kota Makkah tempat berdirinya Ka'bah dan kelahiran Nabi Muhammad saw."
+      },
+
+      // Topik 3: Surah At-Tin — Lafal & Arti Ayat (11-15)
+      {
+        id: 11, topic: 3, isArabPassage: true, passage: "لَقَدْ خَلَقْنَا الْإِنْسَانَ ...",
+        question: "Lanjutan yang tepat untuk melengkapi Surah At-Tin ayat 4 di atas adalah ...",
+        options: [
+          "أَسْفَلَ سَافِلِينَ",
+          "فِي أَحْسَنِ تَقْوِيمٍ",
+          "غَيْرُ مَمْنُونٍ",
+          "بِأَحْكَمِ الْحَاكِمِينَ"
+        ],
+        answer: 1,
+        explanation: "Bunyi lengkap ayat ke-4 adalah لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي أَحْسَنِ تَقْوِيمٍ ('Sungguh, Kami telah menciptakan manusia dalam bentuk yang sebaik-baiknya')."
+      },
+      {
+        id: 12, topic: 3, isArabPassage: true, passage: "ثُمَّ رَدَدْنَاهُ أَسْفَلَ سَافِلِينَ",
+        question: "Arti dari lafal أَسْفَلَ سَافِلِينَ (asfala safilin) pada Surah At-Tin ayat 5 di atas adalah ...",
+        options: [
+          "Bentuk yang sebaik-baiknya",
+          "Pahala yang tiada putusnya",
+          "Tempat yang serendah-rendahnya",
+          "Hakim yang paling adil"
+        ],
+        answer: 2,
+        explanation: "Ayat 5: Tsumma radadnahu asfala safilin artinya 'Kemudian Kami kembalikan dia ke tempat yang serendah-rendahnya (neraka)'."
+      },
+      {
+        id: 13, topic: 3, isArabPassage: true, passage: "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ",
+        question: "Arti lafal أَجْرٌ غَيْرُ مَمْنُونٍ pada Surah At-Tin ayat 6 di atas adalah ...",
+        options: [
+          "Siksaan yang sangat pedih",
+          "Pahala yang tidak ada putus-putusnya",
+          "Rezeki yang melimpah di dunia",
+          "Ampunan dari segala dosa"
+        ],
+        answer: 1,
+        explanation: "Ajrun ghairu mamnun (أَجْرٌ غَيْرُ مَمْنُونٍ) artinya pahala yang tidak ada putus-putusnya bagi orang yang beriman dan beramal saleh."
+      },
+      {
+        id: 14, topic: 3, isArabPassage: true, passage: "فَمَا يُكَذِّبُكَ بَعْدُ بِالدِّينِ",
+        question: "Pada Surah At-Tin ayat 7 di atas, kata بِالدِّينِ (bid-din) bermakna ...",
+        options: ["Kitab suci", "Para malaikat", "Hari pembalasan", "Kehidupan dunia"],
+        answer: 2,
+        explanation: "Ayat ke-7 artinya 'Maka apa yang menyebabkan (mereka) mendustakanmu tentang hari pembalasan setelah itu?' Kata ad-din di sini bermakna hari pembalasan."
+      },
+      {
+        id: 15, topic: 3, isArabPassage: false, passage: "",
+        question: "Bunyi ayat terakhir (ayat ke-8) Surah At-Tin adalah ...",
+        options: [
+          "وَهَذَا الْبَلَدِ الْأَمِينِ",
+          "ثُمَّ رَدَدْنَاهُ أَسْفَلَ سَافِلِينَ",
+          "فَمَا يُكَذِّبُكَ بَعْدُ بِالدِّينِ",
+          "أَلَيْسَ اللَّهُ بِأَحْكَمِ الْحَاكِمِينَ"
+        ],
+        answer: 3,
+        explanation: "Ayat ke-8 (terakhir) Surah At-Tin adalah أَلَيْسَ اللَّهُ بِأَحْكَمِ الْحَاكِمِينَ ('Bukankah Allah Hakim yang paling adil?')."
+      },
+
+      // Topik 4: Surah At-Tin — Pesan Allah, Kandungan & Pengamalan (16-20)
+      {
+        id: 16, topic: 4, isArabPassage: false, passage: "",
+        question: "Pesan Allah Swt. pada Surah At-Tin ayat 4 menegaskan bahwa manusia diciptakan lebih mulia daripada makhluk lain karena diberi ...",
+        options: [
+          "Kekuatan fisik melebihi semua binatang",
+          "Akal pikiran, hati nurani, dan bentuk tubuh yang sempurna",
+          "Kemampuan terbang dan hidup abadi",
+          "Harta benda yang banyak sejak lahir"
+        ],
+        answer: 1,
+        explanation: "Manusia diciptakan fi ahsani taqwim (dalam bentuk sebaik-baiknya) karena dianugerahi akal pikiran, hati nurani, serta jasmani yang sempurna untuk beribadah kepada Allah."
+      },
+      {
+        id: 17, topic: 4, isArabPassage: false, passage: "",
+        question: "Menurut isi kandungan Surah At-Tin ayat 5, penyebab manusia dikembalikan ke tempat yang serendah-rendahnya (asfala safilin) adalah ...",
+        options: [
+          "Tidak memiliki harta yang banyak",
+          "Tidak mempunyai jabatan tinggi",
+          "Tidak beriman dan durhaka kepada perintah Allah Swt.",
+          "Sering mengalami kesulitan hidup"
+        ],
+        answer: 2,
+        explanation: "Meskipun diciptakan dalam bentuk terbaik, manusia akan jatuh ke derajat serendah-rendahnya (neraka) apabila tidak beriman dan melanggar aturan Allah."
+      },
+      {
+        id: 18, topic: 4, isArabPassage: false, passage: "",
+        question: "Dua syarat utama agar manusia tetap mulia dan mendapat pahala yang tiada putusnya menurut Surah At-Tin ayat 6 adalah ...",
+        options: [
+          "Kaya raya dan terkenal",
+          "Beriman dan beramal saleh",
+          "Cerdas dan berwibawa",
+          "Kuat dan pemberani"
+        ],
+        answer: 1,
+        explanation: "Surah At-Tin ayat 6 menyebutkan alladzina amanu wa 'amilush shalihat, yaitu orang-orang yang beriman dan mengerjakan kebajikan (amal saleh)."
+      },
+      {
+        id: 19, topic: 4, isArabPassage: true, passage: "أَلَيْسَ اللَّهُ بِأَحْكَمِ الْحَاكِمِينَ",
+        question: "Kandungan pesan dari Surah At-Tin ayat 8 di atas adalah ...",
+        options: [
+          "Allah Maha Pemberi Rezeki bagi semua makhluk",
+          "Allah Maha Pencipta langit dan bumi",
+          "Allah adalah Hakim yang paling adil dalam membalas setiap amal manusia",
+          "Allah Maha Pengampun bagi orang yang bertaubat"
+        ],
+        answer: 2,
+        explanation: "Ahkamul hakimin berarti Hakim yang paling adil. Setiap amal baik dan buruk manusia akan diadili Allah dengan seadil-adilnya pada Hari Pembalasan."
+      },
+      {
+        id: 20, topic: 4, isArabPassage: false, passage: "",
+        question: "Contoh pengamalan isi kandungan Surah At-Tin dalam kehidupan sehari-hari bagi siswa kelas 5 adalah ...",
+        options: [
+          "Merasa sombong karena memiliki wajah yang rupawan",
+          "Bersyukur atas kesempurnaan tubuh dengan rajin beribadah, belajar, dan berbuat baik",
+          "Malas mengerjakan tugas sekolah karena merasa sudah pintar",
+          "Mengejek teman yang memiliki kekurangan fisik"
+        ],
+        answer: 1,
+        explanation: "Pengamalan Surah At-Tin adalah mensyukuri nikmat penciptaan terbaik dengan menjaga iman, rajin beribadah, giat belajar, serta beramal saleh kepada sesama."
+      },
+
+      // Topik 5: Hadis Anak Yatim — Teks, Perawi & Arti (21-25)
+      {
+        id: 21, topic: 5, isArabPassage: false, passage: "",
+        question: "Hadis tentang keutamaan memelihara anak yatim (Ana wa kafilul yatimi fil jannati hakadza...) diriwayatkan oleh Imam ...",
+        options: ["Bukhari", "Abu Dawud", "Tirmidzi", "Ibnu Majah"],
+        answer: 0,
+        explanation: "Hadis masyhur tentang kedekatan pengasuh anak yatim dengan Rasulullah saw. di surga diriwayatkan oleh Imam Bukhari dari sahabat Sahl bin Sa'ad r.a."
+      },
+      {
+        id: 22, topic: 5, isArabPassage: false, passage: "",
+        question: "Sahabat Nabi yang meriwayatkan hadis tentang menyayangi anak yatim tersebut adalah ...",
+        options: ["Abu Hurairah r.a.", "Anas bin Malik r.a.", "Sahl bin Sa'ad r.a.", "Abdullah bin Umar r.a."],
+        answer: 2,
+        explanation: "Pada awal hadis disebutkan 'An Sahli bni Sa'din radhiyallahu 'anhu — yakni dari sahabat Sahl bin Sa'ad r.a."
+      },
+      {
+        id: 23, topic: 5, isArabPassage: true, passage: "أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هَكَذَا",
+        question: "Arti lafal كَافِلُ الْيَتِيمِ (kafilul yatim) pada potongan hadis di atas adalah ...",
+        options: [
+          "Anak yatim yang saleh",
+          "Orang yang menanggung / memelihara anak yatim",
+          "Orang yang menghardik anak yatim",
+          "Sahabat dekat anak yatim"
+        ],
+        answer: 1,
+        explanation: "Kafilul yatim (كَافِلُ الْيَتِيمِ) berarti orang yang menanggung, memelihara, atau mengasuh anak yatim."
+      },
+      {
+        id: 24, topic: 5, isArabPassage: true, passage: "فِي الْجَنَّةِ هَكَذَا",
+        question: "Terjemahan yang tepat untuk potongan hadis di atas adalah ...",
+        options: [
+          "Di dunia seperti ini",
+          "Di akhirat bersama-sama",
+          "Di dalam surga seperti ini",
+          "Di surga yang paling tinggi"
+        ],
+        answer: 2,
+        explanation: "Fil jannati artinya di dalam surga, dan hakadza artinya seperti ini. Jadi artinya 'di dalam surga seperti ini'."
+      },
+      {
+        id: 25, topic: 5, isArabPassage: false, passage: "",
+        question: "Dalam teks hadis tentang anak yatim, kata السَّبَّابَةِ (as-sabbabah) artinya ...",
+        options: ["Ibu jari", "Jari telunjuk", "Jari tengah", "Jari manis"],
+        answer: 1,
+        explanation: "As-sabbabah (السَّبَّابَةِ) artinya jari telunjuk, sedangkan al-wustha (الْوُسْطَى) artinya jari tengah."
+      },
+
+      // Topik 6: Hadis Anak Yatim — Gambaran Rasulullah saw. di Surga (26-30)
+      {
+        id: 26, topic: 6, isArabPassage: false, passage: "",
+        question: "Saat menyampaikan hadis tentang keutamaan menyayangi anak yatim, Rasulullah saw. memberikan isyarat dengan dua jari, yaitu ...",
+        options: [
+          "Ibu jari dan jari telunjuk",
+          "Jari telunjuk dan jari tengah",
+          "Jari tengah dan jari manis",
+          "Jari manis dan jari kelingking"
+        ],
+        answer: 1,
+        explanation: "Dalam hadis disebutkan wa asyara bis-sabbabati wal-wustha, artinya beliau mengisyaratkan dengan jari telunjuk dan jari tengah."
+      },
+      {
+        id: 27, topic: 6, isArabPassage: true, passage: "وَأَشَارَ بِالسَّبَّابَةِ وَالْوُسْطَى وَفَرَّجَ بَيْنَهُمَا شَيْئًا",
+        question: "Selain merapatkan jari telunjuk dan jari tengah, tindakan yang dilakukan Rasulullah saw. pada kedua jari tersebut adalah ...",
+        options: [
+          "Mengepalkannya erat-erat",
+          "Melipat keduanya ke telapak tangan",
+          "Merenggangkan sedikit di antara keduanya",
+          "Mengangkat jari telunjuk lebih tinggi"
+        ],
+        answer: 2,
+        explanation: "Lafal وَفَرَّجَ بَيْنَهُمَا شَيْئًا (wa farraja bainahuma syai'a) artinya 'dan beliau merenggangkan sedikit di antara keduanya'."
+      },
+      {
+        id: 28, topic: 6, isArabPassage: false, passage: "",
+        question: "Gambaran isyarat jari telunjuk dan jari tengah yang dilakukan Rasulullah saw. bermakna bahwa orang yang memelihara anak yatim akan ...",
+        options: [
+          "Mendapat kekayaan berlipat ganda di dunia",
+          "Memiliki kedudukan yang sangat dekat dengan Rasulullah saw. di surga",
+          "Menjadi pemimpin di negeri yang aman",
+          "Diberi umur yang sangat panjang"
+        ],
+        answer: 1,
+        explanation: "Jarak jari telunjuk dan jari tengah sangat berdekatan. Itu menggambarkan betapa dekatnya kedudukan orang yang menyayangi anak yatim dengan Rasulullah saw. di surga."
+      },
+      {
+        id: 29, topic: 6, isArabPassage: false, passage: "",
+        question: "Lafal hadis yang berarti 'jari tengah' adalah ...",
+        options: ["الْيَتِيمِ", "السَّبَّابَةِ", "الْوُسْطَى", "الْجَنَّةِ"],
+        answer: 2,
+        explanation: "الْوُسْطَى (al-wustha) artinya jari tengah."
+      },
+      {
+        id: 30, topic: 6, isArabPassage: false, passage: "",
+        question: "Syarat utama agar orang yang memelihara anak yatim memperoleh kedudukan dekat dengan Rasulullah saw. di surga adalah melakukannya dengan niat ...",
+        options: [
+          "Agar dipuji tetangga dan teman",
+          "Untuk menguasai harta warisan anak yatim",
+          "Ikhlas semata-mata mengharap rida Allah Swt.",
+          "Supaya terkenal sebagai orang dermawan"
+        ],
+        answer: 2,
+        explanation: "Setiap amal saleh, termasuk menyantuni anak yatim, akan diterima dan dibalas surga oleh Allah apabila dikerjakan dengan ikhlas karena Allah Swt., bukan karena riya."
+      },
+
+      // Topik 7: Hukum Memelihara, Merawat & Menyantuni Anak Yatim (31-35)
+      {
+        id: 31, topic: 7, isArabPassage: false, passage: "",
+        question: "Dalam ajaran Islam, hukum memelihara dan mencukupi kebutuhan hidup anak yatim yang terlantar adalah fardu kifayah, yang artinya ...",
+        options: [
+          "Boleh dikerjakan dan boleh ditinggalkan",
+          "Kewajiban bersama umat Islam; jika sudah ada yang menanggungnya, gugurlah dosa yang lain",
+          "Wajib dikerjakan oleh anak yatim sendiri",
+          "Hanya wajib bagi orang yang sudah tua"
+        ],
+        answer: 1,
+        explanation: "Memelihara anak yatim yang tidak ada penanggungnya hukumnya fardu kifayah (kewajiban kolektif umat Islam). Jika tidak ada satu pun yang peduli, seluruh masyarakat di sekitarnya berdosa."
+      },
+      {
+        id: 32, topic: 7, isArabPassage: false, passage: "",
+        question: "Secara umum, hukum menyantuni, mengasihi, dan menyayangi anak yatim bagi setiap muslim yang mampu adalah ...",
+        options: [
+          "Makruh",
+          "Mubah",
+          "Sangat dianjurkan (sunah muakkadah) dan berpahala sangat besar",
+          "Haram"
+        ],
+        answer: 2,
+        explanation: "Menyantuni dan menyayangi anak yatim adalah amalan mulia yang sangat dianjurkan (sunah muakkadah) oleh Al-Qur'an dan hadis, bahkan dijanjikan kedekatan dengan Nabi di surga."
+      },
+      {
+        id: 33, topic: 7, isArabPassage: false, passage: "",
+        question: "Hukum memakan atau mengambil harta milik anak yatim secara zalim dalam ajaran Islam adalah ...",
+        options: [
+          "Mubah jika untuk kebutuhan sehari-hari",
+          "Makruh",
+          "Haram dan termasuk dosa besar",
+          "Sunah"
+        ],
+        answer: 2,
+        explanation: "Islam melarang keras (haram) memakan harta anak yatim secara zalim. Harta anak yatim wajib dijaga dengan amanah dan diserahkan kembali saat ia dewasa."
+      },
+      {
+        id: 34, topic: 7, isArabPassage: false, passage: "",
+        question: "Menurut QS. Al-Ma'un ayat 1–2, orang yang suka menghardik (membentak/menyakiti) anak yatim disebut sebagai ...",
+        options: [
+          "Orang yang sabar",
+          "Orang yang mendustakan agama",
+          "Orang yang bertaqwa",
+          "Orang yang beruntung"
+        ],
+        answer: 1,
+        explanation: "QS. Al-Ma'un ayat 1–2 menegaskan: 'Tahukah kamu (orang) yang mendustakan agama? Itulah orang yang menghardik anak yatim.'"
+      },
+      {
+        id: 35, topic: 7, isArabPassage: false, passage: "",
+        question: "Anak yang disebut anak yatim dalam hukum Islam adalah anak yang ditinggal wafat oleh ... sebelum mencapai usia balig.",
+        options: ["Ayahnya", "Ibunya", "Kakaknya", "Pamannya"],
+        answer: 0,
+        explanation: "Anak yatim = ditinggal wafat ayahnya sebelum balig; anak piatu = ditinggal wafat ibunya; anak yatim piatu = ditinggal wafat ayah dan ibunya."
+      },
+
+      // Topik 8: Pengamalan Menyayangi Anak Yatim Sehari-hari (36-40)
+      {
+        id: 36, topic: 8, isArabPassage: false, passage: "",
+        question: "Jika seorang anak yang belum balig ditinggal wafat oleh ayah dan ibunya sekaligus, maka ia disebut ...",
+        options: ["Anak yatim", "Anak piatu", "Anak yatim piatu", "Anak angkat"],
+        answer: 2,
+        explanation: "Anak yang kehilangan ayah disebut yatim, kehilangan ibu disebut piatu, dan kehilangan keduanya (ayah dan ibu) disebut anak yatim piatu."
+      },
+      {
+        id: 37, topic: 8, isArabPassage: false, passage: "Di sekolah, ada teman baru bernama Raka yang baru saja ditinggal wafat ayahnya.",
+        question: "Sikap yang paling tepat sesuai ajaran hadis menyayangi anak yatim adalah ...",
+        options: [
+          "Menjauhinya agar tidak ikut sedih",
+          "Mengejeknya saat jam istirahat",
+          "Menghiburnya, berteman akrab, dan bersikap lembut kepadanya",
+          "Membiarkannya duduk sendirian setiap hari"
+        ],
+        answer: 2,
+        explanation: "Bentuk kasih sayang seorang siswa kepada teman yang yatim adalah menghibur, berteman akrab, bertutur kata lembut, dan tidak menyakiti perasaannya."
+      },
+      {
+        id: 38, topic: 8, isArabPassage: false, passage: "",
+        question: "Berikut ini yang merupakan contoh perilaku memelihara dan menyantuni anak yatim adalah ...",
+        options: [
+          "Menyuruh anak yatim bekerja keras tanpa diberi upah",
+          "Membantu biaya sekolah, menyediakan makanan, dan mendidiknya dengan penuh kasih sayang",
+          "Mengambil uang saku milik anak yatim",
+          "Membeda-bedakan perlakuan antara anak kandung dan anak yatim"
+        ],
+        answer: 1,
+        explanation: "Memelihara dan menyantuni anak yatim meliputi mencukupi kebutuhan pangan, sandang, papan, pendidikan, serta memberikan bimbingan dan kasih sayang."
+      },
+      {
+        id: 39, topic: 8, isArabPassage: false, passage: "",
+        question: "Salah satu manfaat rohani bagi seseorang yang gemar menyayangi dan mengusap kepala anak yatim dengan penuh kasih sayang adalah ...",
+        options: [
+          "Menjadi sombong di hadapan orang lain",
+          "Hatinya menjadi lembut dan memperoleh rida Allah Swt.",
+          "Tidak perlu lagi melaksanakan salat",
+          "Terbebas dari kewajiban belajar"
+        ],
+        answer: 1,
+        explanation: "Dalam ajaran Rasulullah saw., menyayangi anak yatim dan mengusap kepalanya dapat melembutkan hati yang keras serta mendatangkan rahmat dan rida Allah Swt."
+      },
+      {
+        id: 40, topic: 8, isArabPassage: false, passage: "",
+        question: "Berikut ini yang BUKAN merupakan bentuk pengamalan hadis menyayangi anak yatim adalah ...",
+        options: [
+          "Berbagi sebagian uang jajan atau rezeki kepada anak yatim",
+          "Menjaga amanah harta warisan anak yatim hingga ia dewasa",
+          "Bertutur kata sopan dan lemah lembut kepada anak yatim",
+          "Membentak dan merendahkan anak yatim di depan teman-temannya"
+        ],
+        answer: 3,
+        explanation: "Membentak atau menghardik anak yatim sangat dilarang dalam Islam (termasuk ciri pendusta agama dalam QS. Al-Ma'un), sehingga bukan merupakan pengamalan hadis menyayangi anak yatim."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let userAnswers = {}; // key: question.id, value: option index
+    let mode = "belajar"; // 'belajar' | 'ujian'
+    let examFinished = false;
+
+    function isArabicOnly(str) {
+      return /[\u0600-\u06FF]/.test(str) && !/[a-zA-Z]/.test(str);
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+      if (tabName === "kuis") renderQuiz();
+    }
+
+    function toggleMateri(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    function toggleAllMateri(open) {
+      document.querySelectorAll(".materi-item").forEach(item => {
+        item.classList.toggle("open", open);
+      });
+    }
+
+    function applyFilter() {
+      const val = document.getElementById("topicFilter").value;
+      if (val === "all") {
+        filteredQuestions = [...QUESTIONS];
+      } else {
+        const t = parseInt(val, 10);
+        filteredQuestions = QUESTIONS.filter(q => q.topic === t);
+      }
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function changeMode() {
+      mode = document.getElementById("modeSelect").value;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function shuffleQuestions() {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      filteredQuestions.forEach(q => delete userAnswers[q.id]);
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      saveState();
+      renderQuiz();
+    }
+
+    function selectOption(optIdx) {
+      const q = filteredQuestions[currentIndex];
+      if (mode === "belajar" && userAnswers[q.id] !== undefined) return;
+      if (mode === "ujian" && examFinished) return;
+
+      userAnswers[q.id] = optIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function moveQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < filteredQuestions.length) {
+        currentIndex = next;
+        renderQuiz();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      renderQuiz();
+    }
+
+    function finishExam() {
+      examFinished = true;
+      const total = filteredQuestions.length;
+      let correct = 0;
+      const byTopic = {};
+
+      filteredQuestions.forEach(q => {
+        if (!byTopic[q.topic]) byTopic[q.topic] = { total: 0, correct: 0 };
+        byTopic[q.topic].total++;
+        if (userAnswers[q.id] === q.answer) {
+          correct++;
+          byTopic[q.topic].correct++;
+        }
+      });
+
+      const score = Math.round((correct / total) * 100);
+      document.getElementById("finalScoreText").textContent = `${score} / 100 (${correct} dari ${total} benar)`;
+
+      let msg = "";
+      if (score >= 90) msg = "🌟 MasyaAllah, luar biasa! Kamu sudah sangat siap menghadapi ujian!";
+      else if (score >= 75) msg = "👍 Bagus sekali! Tinggal mengulang sedikit topik yang masih salah.";
+      else if (score >= 60) msg = "💪 Cukup baik! Yuk pelajari lagi pembahasan materi di Tab 1.";
+      else msg = "📖 Tetap semangat! Baca lagi ringkasan materi lalu coba latihan ulang ya.";
+      document.getElementById("finalGradeMsg").textContent = msg;
+
+      const recapGrid = document.getElementById("topicRecapGrid");
+      recapGrid.innerHTML = "";
+      Object.keys(byTopic).forEach(tKey => {
+        const item = byTopic[tKey];
+        const ok = item.correct === item.total;
+        const div = document.createElement("div");
+        div.className = "recap-item";
+        div.innerHTML = `<span>${TOPICS[tKey]}</span><strong style="color:${ok ? 'var(--success)' : 'var(--warning)'}">${item.correct}/${item.total}</strong>`;
+        recapGrid.appendChild(div);
+      });
+
+      document.getElementById("resultBanner").classList.add("show");
+      renderQuiz();
+      document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderQuiz() {
+      const total = filteredQuestions.length;
+      const q = filteredQuestions[currentIndex];
+      const chosen = userAnswers[q.id];
+      const reveal = (mode === "belajar" && chosen !== undefined) || examFinished;
+
+      // Stats
+      let answeredCount = 0;
+      let correctCount = 0;
+      filteredQuestions.forEach(item => {
+        if (userAnswers[item.id] !== undefined) {
+          answeredCount++;
+          if (userAnswers[item.id] === item.answer) correctCount++;
+        }
+      });
+
+      document.getElementById("statPos").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("statAnswered").textContent = `${answeredCount} / ${total}`;
+      document.getElementById("statCorrect").textContent = (mode === "belajar" || examFinished) ? correctCount : "-";
+      const scoreNow = Math.round((correctCount / total) * 100);
+      document.getElementById("statScore").textContent = (mode === "belajar" || examFinished) ? scoreNow : "-";
+      document.getElementById("progressFill").style.width = `${(answeredCount / total) * 100}%`;
+
+      // Question content
+      document.getElementById("qTopic").textContent = `Soal #${q.id} • ${TOPICS[q.topic]}`;
+      const passageWrap = document.getElementById("qPassageWrap");
+      if (q.passage) {
+        const cls = q.isArabPassage ? "q-passage arab-passage" : "q-passage";
+        passageWrap.innerHTML = `<div class="${cls}">${q.passage}</div>`;
+      } else {
+        passageWrap.innerHTML = "";
+      }
+      document.getElementById("qText").textContent = `${currentIndex + 1}. ${q.question}`;
+
+      // Options
+      const optsEl = document.getElementById("optionsList");
+      optsEl.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (reveal) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add("correct");
+          else if (idx === chosen && chosen !== q.answer) btn.classList.add("wrong");
+        } else if (idx === chosen) {
+          btn.classList.add("selected");
+        }
+        const optCls = isArabicOnly(optText) ? 'class="arab" style="font-size:1.4rem;line-height:1.6;"' : "";
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span><span ${optCls}>${optText}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optsEl.appendChild(btn);
+      });
+
+      // Explanation
+      const expBox = document.getElementById("explanationBox");
+      if (reveal) {
+        const isCorrect = chosen === q.answer;
+        expBox.className = `explanation-box show ${isCorrect ? "ok" : "err"}`;
+        const statusText = chosen === undefined
+          ? `Belum dijawab • Kunci Jawaban: ${LETTERS[q.answer]}`
+          : (isCorrect ? `✅ Benar! (Jawaban: ${LETTERS[q.answer]})` : `❌ Kurang tepat. Kunci Jawaban: ${LETTERS[q.answer]}`);
+        expBox.innerHTML = `<strong>${statusText}</strong><div style="margin-top:6px;"><strong>Pembahasan:</strong> ${q.explanation}</div>`;
+      } else {
+        expBox.className = "explanation-box";
+        expBox.innerHTML = "";
+      }
+
+      // Footer
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === total - 1;
+      document.getElementById("qCounterFooter").textContent = `Soal ${currentIndex + 1} dari ${total}`;
+
+      // Number Grid
+      const grid = document.getElementById("numGrid");
+      grid.innerHTML = "";
+      filteredQuestions.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.className = "num-btn";
+        b.textContent = i + 1;
+        if (i === currentIndex) b.classList.add("current");
+        const ans = userAnswers[item.id];
+        if (ans !== undefined) {
+          if (mode === "belajar" || examFinished) {
+            b.classList.add(ans === item.answer ? "correct" : "wrong");
+          } else {
+            b.classList.add("answered");
+          }
+        }
+        b.onclick = () => jumpTo(i);
+        grid.appendChild(b);
+      });
+    }
+
+    function renderAllReview() {
+      const container = document.getElementById("allReviewContainer");
+      container.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+        const passageCls = q.isArabPassage ? "q-passage arab-passage" : "q-passage";
+        const passageHtml = q.passage ? `<div class="${passageCls}">${q.passage}</div>` : "";
+        const optsHtml = q.options.map((o, i) => {
+          const bold = i === q.answer ? "font-weight:700;color:var(--success);" : "";
+          const arabStyle = isArabicOnly(o) ? "font-family:'Traditional Arabic','Amiri',serif;font-size:1.3rem;" : "";
+          return `<div style="${bold}${arabStyle}">${LETTERS[i]}. ${o}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div class="topic-chip">${TOPICS[q.topic]}</div>
+          ${passageHtml}
+          <div style="font-weight:700;margin-bottom:8px;">${idx + 1}. ${q.question}</div>
+          <div style="padding-left:6px;font-size:0.94rem;">${optsHtml}</div>
+          <div class="review-ans">
+            <strong>Kunci Jawaban: ${LETTERS[q.answer]}</strong><br />
+            <strong>Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("qh_kls5_kisi2_answers", JSON.stringify(userAnswers));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("qh_kls5_kisi2_answers");
+        if (saved) userAnswers = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    loadState();
+    renderAllReview();
+    renderQuiz();
+  </script>
+</body>
+</html>
