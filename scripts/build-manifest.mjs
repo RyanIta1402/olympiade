@@ -1,5 +1,10 @@
-// Memindai public/konten/<mata-pelajaran>/*.html lalu menulis lib/materi-data.ts
-// Jalan otomatis lewat npm "predev" / "prebuild".
+// Memindai public/konten/<kelas>/<kelompok>/<mata-pelajaran>/*.html lalu menulis
+// lib/materi-data.ts. Jalan otomatis lewat npm "predev" / "prebuild".
+//
+// Tingkat folder dibaca lentur:
+//   kelas-5/semester-ganjil/matematika/soal.html  -> kelas + kelompok + mapel
+//   kelas-5/matematika/soal.html                  -> kelas + mapel
+//   matematika/soal.html                          -> mapel saja
 import { readdir, readFile, stat, writeFile, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -63,7 +68,7 @@ function deskripsi(html) {
   return kandidat ? potong(kandidat) : "";
 }
 
-function potong(teks, max = 160) {
+function potong(teks, max = 170) {
   if (teks.length <= max) return teks;
   return teks.slice(0, max).replace(/[\s,;.]+\S*$/, "") + "…";
 }
@@ -72,7 +77,8 @@ function kategori(file, title) {
   const s = `${file} ${title}`.toLowerCase();
   if (/simulasi|try\s*out|tryout/.test(s)) return "Simulasi Ujian";
   if (/pembahasan/.test(s)) return "Pembahasan Soal";
-  if (/kuis|quiz|latihan|soal|challenge|pas |ujian/.test(s)) return "Latihan Soal";
+  if (/persiapan[\s_-]*ujian|kisi[\s_-]*kisi|kisi2/.test(s)) return "Persiapan Ujian";
+  if (/kuis|quiz|latihan|soal|challenge|\bpas\b|ujian/.test(s)) return "Latihan Soal";
   return "Materi Belajar";
 }
 
@@ -85,8 +91,11 @@ function tanggalDariNama(file) {
   return "";
 }
 
+// Hitung soal dari pola data kuis yang dipakai file materi.
 function hitungSoal(html) {
   const kandidat = [
+    (html.match(/^[ \t]*(?:question|pertanyaan)\s*:/gim) || []).length,
+    (html.match(/^[ \t]*(?:options|opsi|pilihan)\s*:/gim) || []).length,
     (html.match(/\bq\s*:\s*["'`]/gi) || []).length,
     (html.match(/\bsoal\s*\d+/gi) || []).length,
     (html.match(/data-soal/gi) || []).length,
@@ -94,7 +103,27 @@ function hitungSoal(html) {
   return Math.max(...kandidat, 0);
 }
 
-function judulMapel(folder) {
+// Nama folder yang tidak enak dibaca kalau cuma dikapitalkan otomatis.
+const LABEL_KHUSUS = {
+  ipa: "IPA",
+  ips: "IPS",
+  pkn: "PKn",
+  ppkn: "PPKn",
+  ski: "SKI",
+  tik: "TIK",
+  pai: "PAI",
+  "alquran-hadits": "Al-Qur'an Hadits",
+  "alquran-hadis": "Al-Qur'an Hadis",
+  "quran-hadits": "Qur'an Hadits",
+  osn: "OSN",
+  ksgi: "KSGI",
+  iob: "IOB",
+};
+
+function judulFolder(folder) {
+  if (!folder) return "";
+  const kunci = folder.toLowerCase();
+  if (LABEL_KHUSUS[kunci]) return LABEL_KHUSUS[kunci];
   return folder
     .replace(/[-_]+/g, " ")
     .split(" ")
@@ -103,18 +132,84 @@ function judulMapel(folder) {
     .join(" ");
 }
 
-// Daftar file .html di dalam folder, maksimal satu tingkat subfolder.
+function apakahKelas(folder) {
+  return /^kelas[-_ ]?\d+[a-z]?$/i.test(folder);
+}
+
+function labelKelas(folder) {
+  const m = folder.match(/^kelas[-_ ]?(\d+)([a-z]?)$/i);
+  return m ? `Kelas ${m[1]}${m[2] ? m[2].toUpperCase() : ""}` : judulFolder(folder);
+}
+
+function nomorKelas(folder) {
+  const m = folder.match(/(\d+)/);
+  return m ? Number(m[1]) : 99;
+}
+
+function escapeRe(teks) {
+  return teks.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+// Buang keterangan kelas & kelompok dari judul, karena di web keduanya sudah
+// tampil sebagai label sendiri. "Persiapan Ujian Semester Ganjil — IPA Kelas 5"
+// jadi "Persiapan Ujian — IPA".
+function rapikanJudul(title, kelasLabel, programLabel) {
+  let t = title;
+  const nomor = kelasLabel ? (kelasLabel.match(/(\d+)/) ?? [])[1] : "";
+  if (nomor) {
+    t = t
+      .replace(new RegExp(`\\(\\s*kelas\\s*${nomor}\\s*\\)`, "gi"), " ")
+      .replace(new RegExp(`\\bkelas\\s*${nomor}\\b(?!\\s*(?:&|dan|,|-|\\d))`, "gi"), " ");
+  }
+  if (programLabel) {
+    t = t.replace(new RegExp(`\\b${escapeRe(programLabel)}\\b`, "gi"), " ");
+  }
+  t = t
+    .replace(/\s+/g, " ")
+    .replace(/\(\s*\)/g, " ")
+    .replace(/\s*([—–|·])\s*(?=[—–|·])/g, " ")
+    .replace(/^[\s—–:·|]+/, "")
+    .replace(/[\s—–:·|,]+$/, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return t.length >= 6 ? t : title.trim();
+}
+
+function keSlug(stem) {
+  return stem
+    .toLowerCase()
+    .replace(/[\s_]+/g, "-")
+    .replace(/[^a-z0-9-]/g, "-")
+    .replace(/-{2,}/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+// Semua file .html di dalam folder, berapa pun dalamnya.
 async function daftarFile(dir, prefix = "") {
   const hasil = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
     if (entry.isDirectory()) {
-      if (!prefix) hasil.push(...(await daftarFile(path.join(dir, entry.name), rel)));
+      if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
+      hasil.push(...(await daftarFile(path.join(dir, entry.name), rel)));
     } else if (/\.html?$/i.test(entry.name)) {
       hasil.push(rel);
     }
   }
   return hasil;
+}
+
+// Pecah folder jadi kelas / kelompok / mata pelajaran.
+function bagiFolder(segmen) {
+  let kelas = "";
+  let sisa = segmen;
+  if (sisa.length && apakahKelas(sisa[0])) {
+    kelas = sisa[0];
+    sisa = sisa.slice(1);
+  }
+  const mapel = sisa.length ? sisa[sisa.length - 1] : "";
+  const program = sisa.length >= 2 ? sisa[sisa.length - 2] : "";
+  return { kelas, program, mapel };
 }
 
 async function main() {
@@ -130,72 +225,100 @@ async function main() {
       console.warn("[manifest] konten.meta.json diabaikan:", err.message);
     }
   }
-  const mapelMeta = overrides._mapel ?? {};
+  const metaKelas = overrides._kelas ?? {};
+  const metaProgram = overrides._program ?? {};
+  const metaMapel = overrides._mapel ?? {};
 
   const relatif = await daftarFile(KONTEN_DIR);
   const pakaiSlug = new Set();
   const items = [];
+  const tanpaTanggal = [];
 
   for (const rel of relatif.sort()) {
     const full = path.join(KONTEN_DIR, rel);
     const [html, info] = await Promise.all([readFile(full, "utf8"), stat(full)]);
 
-    const potonganPath = rel.split("/");
-    const file = potonganPath.pop();
-    const folder = potonganPath[0] ?? "";
-    const subjectSlug = folder || "umum";
+    const segmen = rel.split("/");
+    const file = segmen.pop();
+    const { kelas: kelasSlug, program: programSlug, mapel: mapelSlug } =
+      bagiFolder(segmen);
+    const subjectSlug = mapelSlug || "umum";
 
     const stem = file.replace(/\.html?$/i, "");
-    let slug = stem;
-    if (pakaiSlug.has(slug)) slug = `${subjectSlug}-${stem}`;
+    let slug = keSlug(stem);
+    if (pakaiSlug.has(slug)) slug = keSlug(`${subjectSlug}-${stem}`);
+    if (pakaiSlug.has(slug)) slug = keSlug(`${kelasSlug}-${subjectSlug}-${stem}`);
     pakaiSlug.add(slug);
 
-    const title = judul(html, file);
     const o = overrides[slug] ?? overrides[stem] ?? overrides[file] ?? {};
+
+    const kelas = o.kelas ?? metaKelas[kelasSlug]?.name ?? (kelasSlug ? labelKelas(kelasSlug) : "");
+    const program =
+      o.program ?? metaProgram[programSlug]?.name ?? (programSlug ? judulFolder(programSlug) : "");
+    const subject =
+      o.subject ?? metaMapel[subjectSlug]?.name ?? (mapelSlug ? judulFolder(mapelSlug) : "Umum");
+
+    const judulAsli = judul(html, file);
+    const dariNama = tanggalDariNama(file);
+    if (!o.date && !dariNama) tanpaTanggal.push(rel);
 
     items.push({
       slug,
       path: rel,
-      subject:
-        o.subject ??
-        mapelMeta[subjectSlug]?.name ??
-        (folder ? judulMapel(folder) : "Umum"),
+      kelas,
+      kelasSlug,
+      kelasOrder: kelasSlug ? nomorKelas(kelasSlug) : 99,
+      program,
+      programSlug,
+      subject,
       subjectSlug,
-      title: o.title ?? title,
+      title: o.title ?? rapikanJudul(judulAsli, kelas, program),
       description: o.description ?? deskripsi(html),
-      category: o.category ?? kategori(file, title),
-      date: o.date ?? tanggalDariNama(file) ?? "",
+      category: o.category ?? kategori(file, judulAsli),
+      date: o.date ?? dariNama ?? "",
       updatedAt: info.mtime.toISOString(),
       sizeKb: Math.round(info.size / 1024),
       questions: o.questions ?? hitungSoal(html),
     });
   }
 
+  // Tanggal selalu terisi: kalau tidak ada di meta/nama file, pakai mtime.
+  for (const item of items) {
+    if (!item.date) item.date = item.updatedAt.slice(0, 10);
+  }
+
+  // Terbaru di atas.
   items.sort((a, b) => {
-    const da = a.date || a.updatedAt.slice(0, 10);
-    const db = b.date || b.updatedAt.slice(0, 10);
-    if (da !== db) return da.localeCompare(db);
+    if (a.date !== b.date) return b.date.localeCompare(a.date);
     return a.title.localeCompare(b.title, "id");
   });
 
   await mkdir(path.dirname(OUT_FILE), { recursive: true });
   const body = `// File ini dibuat otomatis oleh scripts/build-manifest.mjs — jangan diedit manual.
-// Tambah materi: taruh file .html di public/konten/<mata-pelajaran>/ lalu jalankan \`npm run manifest\`.
+// Tambah materi: taruh file .html di public/konten/<kelas>/<kelompok>/<mata-pelajaran>/
+// lalu jalankan \`npm run manifest\`.
 import type { Materi } from "./types";
 
 export const materiList: Materi[] = ${JSON.stringify(items, null, 2)};
 `;
   await writeFile(OUT_FILE, body, "utf8");
 
-  const perMapel = items.reduce((acc, i) => {
-    acc[i.subject] = (acc[i.subject] ?? 0) + 1;
-    return acc;
-  }, {});
-  console.log(
-    `[manifest] ${items.length} materi (${Object.entries(perMapel)
-      .map(([k, v]) => `${k}: ${v}`)
-      .join(", ")}) ditulis ke lib/materi-data.ts`,
-  );
+  const ringkas = new Map();
+  for (const i of items) {
+    const kunci = [i.kelas, i.program, i.subject].filter(Boolean).join(" / ");
+    ringkas.set(kunci, (ringkas.get(kunci) ?? 0) + 1);
+  }
+  console.log(`[manifest] ${items.length} materi ditulis ke lib/materi-data.ts`);
+  for (const [kunci, n] of [...ringkas].sort()) {
+    console.log(`           ${kunci}: ${n}`);
+  }
+  if (tanpaTanggal.length) {
+    console.warn(
+      `[manifest] ${tanpaTanggal.length} materi belum punya tanggal pasti, sementara memakai\n` +
+        `           tanggal file (bisa bergeser saat deploy). Set "date" di konten.meta.json:\n` +
+        tanpaTanggal.map((r) => `           - ${r}`).join("\n"),
+    );
+  }
 }
 
 main().catch((err) => {

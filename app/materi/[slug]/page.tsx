@@ -25,19 +25,20 @@ export default async function MateriPage({ params }: Props) {
 
   const src = alamatKonten(item.path);
   const gayaM = gayaMapel(item.subjectSlug);
+  const jalur = [item.kelas, item.program].filter(Boolean);
 
   return (
     <div className="viewer">
       <div className="viewer-bar">
-        <Image
-          className="viewer-mark"
-          src="/mark-olimpiade.png"
-          alt="Olimpiade Matematika"
-          width={400}
-          height={400}
-          priority
-        />
         <Link href="/" className="viewer-back">
+          <Image
+            className="viewer-mark"
+            src="/mark-olimpiade.png"
+            alt=""
+            width={400}
+            height={400}
+            priority
+          />
           <svg
             viewBox="0 0 24 24"
             width="16"
@@ -52,22 +53,32 @@ export default async function MateriPage({ params }: Props) {
             <path d="M19 12H6" />
             <path d="m12 5-7 7 7 7" />
           </svg>
-          Daftar materi
+          <span className="viewer-back-teks">Daftar materi</span>
         </Link>
-        <span
-          className="viewer-subject"
-          style={
-            {
-              "--tone": gayaM.tone,
-              "--tone-bg": gayaM.toneBg,
-            } as React.CSSProperties
-          }
-        >
-          {gayaM.icon} {item.subject}
-        </span>
+
+        <nav className="viewer-jalur" aria-label="Letak materi">
+          {jalur.map((bagian) => (
+            <span className="viewer-jalur-item" key={bagian}>
+              {bagian}
+            </span>
+          ))}
+          <span
+            className="viewer-subject"
+            style={
+              {
+                "--tone": gayaM.tone,
+                "--tone-bg": gayaM.toneBg,
+              } as React.CSSProperties
+            }
+          >
+            {gayaM.icon} {item.subject}
+          </span>
+        </nav>
+
         <span className="viewer-title">{item.title}</span>
+
         <a className="viewer-open" href={src} target="_blank" rel="noopener noreferrer">
-          Buka penuh
+          <span className="viewer-open-teks">Buka penuh</span>
           <svg
             viewBox="0 0 24 24"
             width="15"

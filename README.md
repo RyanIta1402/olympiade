@@ -1,8 +1,8 @@
 # Ruang Belajar Olimpiade
 
 Portal Next.js untuk mengumpulkan materi HTML interaktif persiapan olimpiade dan ujian
-sekolah dalam satu daftar yang rapi: pilih **mata pelajaran**, lalu saring lagi lewat tab
-bulan, pencarian, dan kategori.
+sekolah dalam satu daftar yang rapi: pilih **kelas**, **kelompok materi**, lalu **mata
+pelajaran**, dan saring lagi lewat pencarian, jenis materi, dan bulan.
 
 Produksi: **https://www.rafa-olimpiade.my.id**
 (alamat lama `rafa-olimpiade.vercel.app` tetap hidup, dan `rafa-olimpiade.my.id` tanpa www
@@ -13,75 +13,96 @@ otomatis dialihkan ke alamat utama)
 ```
 app/
   page.tsx                   halaman depan: logo + daftar materi
-  materi/[slug]/page.tsx     pembuka materi (iframe + tombol kembali)
+  materi/[slug]/page.tsx     pembuka materi (iframe + jalur kelas/kelompok/mapel)
   not-found.tsx              halaman 404
-  layout.tsx                 metadata, font, preview share
+  layout.tsx                 metadata, font, preview share, tema tersimpan
   globals.css                seluruh styling (tema terang & gelap)
   icon.png                   favicon
   opengraph-image.png        gambar preview saat link dibagikan
 components/
-  MateriBrowser.tsx          pemilih mapel, tab bulan, pencarian, filter kategori
+  MateriBrowser.tsx          pemilih kelas, kelompok, mapel, pencarian, jenis, bulan
+  ThemeToggle.tsx            tombol tampilan terang / gelap / ikut perangkat
 lib/
   types.ts                   tipe data materi
-  format.ts                  format tanggal, label bulan, warna kategori & mapel
+  format.ts                  format tanggal, warna & ikon kelas, kelompok, mapel, jenis
   materi-data.ts             DIBUAT OTOMATIS, jangan diedit, tidak masuk git
 public/
-  konten/<mata-pelajaran>/*.html   file materi aslinya
-  mark-olimpiade.png               simbol logo (lingkaran)
+  konten/<kelas>/<kelompok>/<mata-pelajaran>/*.html   file materi aslinya
+  mark-olimpiade.png                                  simbol logo (lingkaran)
 design/
   logo-mark.svg              sumber logo, diedit di sini lalu `npm run logo`
-konten.meta.json             nama mapel + judul/deskripsi/kategori/tanggal custom
+konten.meta.json             nama kelas/kelompok/mapel + judul/deskripsi/tanggal custom
 scripts/
   build-manifest.mjs         pemindai folder konten
   build-logo.mjs             render logo jadi favicon, mark, dan gambar preview
 vercel.json                  memaksa Vercel membangun sebagai Next.js
 ```
 
-## Mata pelajaran = nama folder
+## Folder = kelas, kelompok, dan mata pelajaran
 
-Setiap subfolder di dalam `public/konten/` menjadi satu mata pelajaran di tombol pemilih
-halaman depan:
+Susunan folder di dalam `public/konten/` langsung jadi susunan tombol di halaman depan:
 
 ```
 public/konten/
-  matematika/        → tombol "Matematika"  🔢
-  bahasa-inggris/    → tombol "Bahasa Inggris"  🔤
+  kelas-5/
+    olimpiade/
+      matematika/        → Kelas 5 · 🏅 Olimpiade · 🔢 Matematika
+      bahasa-inggris/    → Kelas 5 · 🏅 Olimpiade · 🔤 Bahasa Inggris
+    semester-ganjil/
+      ipa/               → Kelas 5 · 📗 Semester Ganjil · 🔬 IPA
+      fiqih/             → Kelas 5 · 📗 Semester Ganjil · ⚖️ Fiqih
 ```
 
+- **Tingkat 1 — kelas.** Folder yang namanya `kelas-5`, `kelas-6`, dan seterusnya dibaca
+  sebagai tingkat kelas. Kalau cuma ada satu kelas, tombolnya langsung terpilih.
+- **Tingkat 2 — kelompok materi.** Bebas dinamai, misalnya `olimpiade`, `semester-ganjil`,
+  `semester-genap`.
+- **Tingkat 3 — mata pelajaran.** Jadi kartu pemilih mapel. Selama mapel belum dipilih,
+  daftar materinya otomatis dipisah per mata pelajaran.
+
+Tingkatnya boleh lebih pendek: `kelas-5/matematika/soal.html` (tanpa kelompok) atau
+`matematika/soal.html` (tanpa kelas) tetap terbaca.
+
 Nama folder ditulis huruf kecil dengan tanda hubung, lalu ditampilkan dengan huruf kapital
-otomatis (`bahasa-inggris` → "Bahasa Inggris"). Mau nama tampilan yang lain, atur di bagian
-`_mapel` pada `konten.meta.json`:
+otomatis (`bahasa-inggris` → "Bahasa Inggris"). Mau nama tampilan yang lain, atur di
+`konten.meta.json`:
 
 ```json
-"_mapel": {
-  "ipa": { "name": "IPA" }
-}
+"_kelas":   { "kelas-5": { "name": "Kelas 5" } },
+"_program": { "semester-ganjil": { "name": "Semester Ganjil" } },
+"_mapel":   { "ipa": { "name": "IPA" } }
 ```
 
 Mapel yang sudah punya ikon dan warna sendiri: `matematika` 🔢, `bahasa-inggris` 🔤,
-`bahasa-indonesia` 📖, `ipa` 🔬, `ips` 🌏, `coding` 💻 (`informatika` juga). Folder lain
-memakai ikon 📚. Untuk menambah ikon baru, edit `MAPEL` di `lib/format.ts`.
+`bahasa-indonesia` 📖, `ipa` 🔬, `ips` 🌏, `pkn` 🇮🇩, `ski` 🏛️, `fiqih` ⚖️,
+`akidah-akhlak` 🤲, `alquran-hadits` 🕌, `bahasa-arab` 🕋, `coding` 💻 (`informatika`
+juga). Folder lain memakai ikon 📚. Untuk menambah ikon baru, edit `MAPEL` di
+`lib/format.ts` — kelompok materi diatur di `PROGRAM` pada file yang sama.
 
 File yang ditaruh langsung di `public/konten/` tanpa subfolder tetap tampil, dikelompokkan
 sebagai "Umum".
 
 ## Menambah materi baru
 
-1. Simpan file `.html` ke folder mata pelajarannya, misalnya
-   `public/konten/matematika/latihan-pecahan.html`.
+1. Simpan file `.html` ke folder kelas → kelompok → mata pelajarannya, misalnya
+   `public/konten/kelas-5/semester-ganjil/matematika/latihan-pecahan.html`.
 
    Nama file jadi alamat halamannya — contoh di atas terbuka di `/materi/latihan-pecahan`.
-   Pakai huruf kecil dan tanda hubung, hindari spasi dan garis bawah. Kalau ada dua file
-   bernama sama di mapel berbeda, nama mapel otomatis ditambahkan di depan alamatnya.
+   Pakai huruf kecil dan tanda hubung; garis bawah dan spasi otomatis diubah jadi tanda
+   hubung di alamatnya. Kalau ada dua file bernama sama di mapel berbeda, nama mapel
+   otomatis ditambahkan di depan alamatnya.
 
    Kalau nama file memuat tanggal berformat `dd-mm-yyyy` (misalnya
-   `simulasi-iob-kelas-5-14-11-2026.html`), tanggal itu dipakai untuk menentukan tab bulan.
-   Kalau tidak ada, dipakai waktu file terakhir diubah — bisa bergeser sendiri, jadi lebih
-   aman diset manual.
+   `simulasi-iob-kelas-5-14-11-2026.html`), tanggal itu dipakai untuk urutan dan saringan
+   bulan. Kalau tidak ada, sementara dipakai tanggal file — dan tanggal file ikut berubah
+   setiap kali repo di-clone Vercel, jadi **set `date` sendiri di `konten.meta.json`**.
+   `npm run manifest` akan menyebut file mana saja yang tanggalnya belum pasti.
 
 2. Judul diambil otomatis dari tag `<title>`, deskripsi dari meta description atau paragraf
-   pertama, kategori ditebak dari nama file dan judul. Untuk mengaturnya sendiri, tambahkan
-   entri di `konten.meta.json` dengan kunci berupa nama file tanpa `.html`:
+   pertama, kategori ditebak dari nama file dan judul. Keterangan kelas dan kelompok dibuang
+   dari judul (karena sudah tampil sebagai label sendiri), jadi "Persiapan Ujian Semester
+   Ganjil — IPA Kelas 5" tampil sebagai "Persiapan Ujian — IPA". Untuk mengaturnya sendiri,
+   tambahkan entri di `konten.meta.json` dengan kunci berupa nama file tanpa `.html`:
 
    ```json
    "latihan-pecahan": {
@@ -102,14 +123,21 @@ sebagai "Umum".
    | ----------------- | ---- | ------ |
    | `Materi Belajar`  | 📘   | indigo |
    | `Latihan Soal`    | ✏️   | hijau  |
+   | `Persiapan Ujian` | 🎯   | biru   |
    | `Simulasi Ujian`  | ⏱️   | merah  |
    | `Pembahasan Soal` | 🧩   | amber  |
 
-3. Commit dan push. Daftar, tombol mapel, tab bulan, dan angka statistik diperbarui
+3. Commit dan push. Daftar, tombol kelas, kelompok, mapel, dan angka statistik diperbarui
    otomatis saat build.
 
 Menghapus materi caranya sama: hapus filenya, lalu hapus juga entrinya di
 `konten.meta.json` kalau ada.
+
+## Tampilan terang & gelap
+
+Secara bawaan situs ikut setelan HP atau laptop. Di pojok kanan atas ada tombol untuk
+mengunci ke mode terang atau gelap; pilihan itu disimpan di browser masing-masing dan
+dipasang sebelum halaman digambar, jadi tidak berkedip putih saat dibuka.
 
 ## Menjalankan di komputer
 

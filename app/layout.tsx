@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s — Ruang Belajar",
   },
   description:
-    "Kumpulan materi, latihan soal, simulasi ujian, dan pembahasan untuk matematika, IPA, bahasa Inggris, dan coding dalam satu halaman.",
+    "Materi, latihan soal, simulasi ujian, dan pembahasan yang dipisah per kelas dan mata pelajaran: matematika, IPA, bahasa, agama, sampai coding.",
   openGraph: {
     type: "website",
     locale: "id_ID",
@@ -37,11 +37,17 @@ export const viewport: Viewport = {
   ],
 };
 
+// Pasang tema pilihan sebelum halaman digambar, supaya tidak berkedip putih.
+const skripTema = `try{var t=localStorage.getItem("tema");if(t==="terang")document.documentElement.setAttribute("data-theme","light");else if(t==="gelap")document.documentElement.setAttribute("data-theme","dark")}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={jakarta.variable}>
+    <html lang="id" className={jakarta.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: skripTema }} />
+      </head>
       <body>{children}</body>
     </html>
   );
