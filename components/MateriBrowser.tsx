@@ -469,7 +469,7 @@ export default function MateriBrowser({ items }: { items: Materi[] }) {
             </h2>
             <ul className="list">
               {g.isi.map((item) => (
-                <Kartu key={item.slug} item={item} tampil={{ ...tampil, mapel: false }} />
+                <Baris key={item.slug} item={item} tampil={{ ...tampil, mapel: false }} />
               ))}
             </ul>
           </section>
@@ -477,7 +477,7 @@ export default function MateriBrowser({ items }: { items: Materi[] }) {
       ) : (
         <ul className="list">
           {hasil.map((item) => (
-            <Kartu key={item.slug} item={item} tampil={tampil} />
+            <Baris key={item.slug} item={item} tampil={tampil} />
           ))}
         </ul>
       )}
@@ -485,7 +485,7 @@ export default function MateriBrowser({ items }: { items: Materi[] }) {
   );
 }
 
-function Kartu({
+function Baris({
   item,
   tampil,
 }: {
@@ -499,12 +499,15 @@ function Kartu({
 
   return (
     <li>
-      <Link href={`/materi/${item.slug}`} className="card" style={gayaVar(gaya)}>
-        <span className="card-icon" aria-hidden="true">
+      <Link href={`/materi/${item.slug}`} className="row" style={gayaVar(gaya)}>
+        <span className="row-icon" aria-hidden="true">
           {gaya.icon}
         </span>
-        <div className="card-body">
-          <div className="card-top">
+
+        <div className="row-body">
+          <div className="row-head">
+            <h3 className="row-title">{item.title}</h3>
+            <span className="badge badge-kategori">{item.category}</span>
             {tampil.kelas && item.kelas ? (
               <span className="badge badge-netral">{item.kelas}</span>
             ) : null}
@@ -518,17 +521,17 @@ function Kartu({
                 {gayaM.icon} {item.subject}
               </span>
             ) : null}
-            <span className="badge badge-netral">{item.category}</span>
           </div>
-          <h3>{item.title}</h3>
-          {item.description ? <p>{item.description}</p> : null}
-          <div className="meta">
-            {tanggal ? <span>📅 {tanggal}</span> : null}
-            {item.questions > 0 ? <span>❓ {item.questions} soal</span> : null}
-            <span>⚡ Interaktif</span>
-          </div>
+          {item.description ? <p className="row-desc">{item.description}</p> : null}
         </div>
-        <span className="card-go" aria-hidden="true">
+
+        <div className="row-meta">
+          {tanggal ? <span>📅 {tanggal}</span> : null}
+          {item.questions > 0 ? <span>❓ {item.questions} soal</span> : null}
+          <span>⚡ Interaktif</span>
+        </div>
+
+        <span className="row-go" aria-hidden="true">
           <IconArrow />
         </span>
       </Link>
