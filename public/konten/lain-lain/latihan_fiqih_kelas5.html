@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persiapan Ujian Semester Ganjil — Fiqih Kelas 5</title>
+  <style>
+    :root {
+      --bg: #f3f9f6;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-soft: #ecfdf5;
+      --accent: #0d9488;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #d1fae5;
+      --border-neutral: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #047857 0%, #0d9488 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(4, 120, 87, 0.22);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      border: 2px solid var(--border-neutral);
+      background: var(--surface);
+      color: var(--text);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-neutral);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    /* Materi Accordion */
+    .materi-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .materi-item {
+      background: var(--surface);
+      border: 1px solid var(--border-neutral);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      width: 100%;
+      background: var(--surface);
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .materi-header:hover { background: var(--primary-soft); }
+    .materi-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+    .materi-title-wrap {
+      display: flex;
+      align-items: center;
+    }
+    .materi-chevron {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .materi-item.open .materi-chevron { transform: rotate(180deg); }
+    .materi-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border-neutral);
+      background: #fff;
+    }
+    .materi-item.open .materi-body { display: block; }
+    .materi-body h4 {
+      margin: 14px 0 6px;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+    .materi-body ul, .materi-body ol {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    .materi-body li { margin-bottom: 4px; }
+
+    .tip-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border-neutral);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: var(--primary-soft);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .flashcard {
+      background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+      border: 2px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flashcard:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.14);
+    }
+    .flashcard.flipped {
+      background: linear-gradient(135deg, #dcfce7, #fef9c3);
+      border-color: #86efac;
+    }
+    .flashcard .fc-front {
+      font-weight: 800;
+      font-size: 1.03rem;
+      color: var(--primary-dark);
+    }
+    .flashcard .fc-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .flashcard .fc-back {
+      display: none;
+      font-size: 0.9rem;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .flashcard.flipped .fc-front,
+    .flashcard.flipped .fc-hint { display: none; }
+    .flashcard.flipped .fc-back { display: block; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border-neutral);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Quiz Controls */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-neutral);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border-neutral);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .stat-pill .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stat-pill .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+
+    .topic-chip {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .q-passage {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+      font-size: 0.96rem;
+      white-space: pre-line;
+    }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border-neutral);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-neutral);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.94rem;
+    }
+    .explanation-box.show { display: block; }
+    .explanation-box.ok {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+    .explanation-box.err {
+      background: var(--danger-bg);
+      border: 1.5px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .q-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-neutral);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Number Navigator */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .num-btn {
+      border: 1.5px solid var(--border-neutral);
+      background: #fff;
+      border-radius: 8px;
+      padding: 7px 0;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s;
+    }
+    .num-btn:hover { border-color: var(--primary); }
+    .num-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.28);
+    }
+    .num-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .num-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .num-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Result Summary */
+    .result-banner {
+      background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+      border: 2px solid #6ee7b7;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .result-banner.show { display: block; }
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.15;
+    }
+    .topic-recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .recap-item {
+      background: #fff;
+      border: 1px solid var(--border-neutral);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+
+    /* All Questions Review Tab */
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border-neutral);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .review-ans {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--success-bg);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #14532d;
+    }
+
+    @media print {
+      .tabs, .quiz-controls, .no-print { display: none !important; }
+      body { background: #fff; }
+      .section { display: block !important; }
+      #tab-kuis { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">Persiapan Ujian Semester Ganjil • MI/SD Kelas 5</div>
+    <h1>Fiqih: Pembahasan Materi &amp; 40 Soal Interaktif</h1>
+    <p>Disusun lengkap dari Buku Salam 5 Fikih (Infak, Sedekah, Zakat Fitrah, &amp; Asesmen Sumatif)</p>
+  </header>
+
+  <main class="container">
+    <nav class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('materi', this)">📚 Pembahasan Materi (10 Pokok Bahasan)</button>
+      <button class="tab-btn" onclick="switchTab('kuis', this)">✏️ Latihan 40 Soal Interaktif</button>
+      <button class="tab-btn" onclick="switchTab('pembahasan', this)">📋 Semua Soal &amp; Pembahasan</button>
+    </nav>
+
+    <!-- TAB 1: MATERI -->
+    <section id="tab-materi" class="section active">
+      <div class="materi-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">Ringkasan Materi Fiqih Semester Ganjil</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Klik setiap pokok bahasan untuk membuka penjelasan, dalil, dan contohnya.</p>
+        </div>
+        <div class="control-group">
+          <button class="btn btn-outline" onclick="toggleAllMateri(true)">Buka Semua</button>
+          <button class="btn btn-outline" onclick="toggleAllMateri(false)">Tutup Semua</button>
+        </div>
+      </div>
+
+      <!-- Materi 1 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">1</span>Pengertian &amp; Hukum Infak</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Infak</strong> berasal dari bahasa Arab <em>anfaqa</em> yang artinya <strong>mengeluarkan atau membelanjakan harta</strong>. Secara istilah, infak adalah mengeluarkan sebagian harta atau penghasilan untuk kepentingan yang diperintahkan oleh ajaran Islam (di jalan Allah Swt.).</p>
+          <h4>4 Hukum Infak:</h4>
+          <table>
+            <thead>
+              <tr><th>Hukum</th><th>Penjelasan &amp; Contoh</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Wajib</strong></td><td>Membayar zakat, menafkahi keluarga (istri dan anak), membayar kafarat, dan menunaikan nazar.</td></tr>
+              <tr><td><strong>Sunah</strong></td><td>Mengeluarkan kelebihan harta di jalan Allah Swt., seperti membantu fakir miskin, menyantuni anak yatim, dan membangun masjid/madrasah.</td></tr>
+              <tr><td><strong>Mubah</strong></td><td>Mengeluarkan harta untuk hal-hal yang diperbolehkan agama (tidak berpahala khusus dan tidak berdosa), seperti berdagang atau hiburan wajar.</td></tr>
+              <tr><td><strong>Haram</strong></td><td>Harta berasal dari cara yang haram atau digunakan untuk perbuatan maksiat dan merugikan orang lain.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Materi 2 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">2</span>Dalil, Rukun, &amp; Syarat Infak</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <h4>Dalil Al-Qur'an tentang Infak:</h4>
+          <ul>
+            <li><strong>Q.S. Al-Baqarah/2: 261:</strong> Pahala orang yang berinfak di jalan Allah seperti sebutir biji yang menumbuhkan 7 tangkai, setiap tangkai berisi 100 biji (<strong>dilipatgandakan hingga 700 kali lipat</strong>).</li>
+            <li><strong>Q.S. Ali 'Imran/3: 92:</strong> Kamu tidak akan memperoleh kebajikan sempurna sebelum menginfakkan sebagian harta yang kamu cintai.</li>
+            <li><strong>Q.S. Al-Baqarah/2: 267:</strong> Perintah menginfakkan sebagian hasil usaha yang baik-baik dan halal.</li>
+          </ul>
+          <h4>4 Rukun Infak:</h4>
+          <ol>
+            <li><strong>Munfiq</strong> (orang yang berinfak): berakal sehat, memiliki harta, dan ikhlas.</li>
+            <li><strong>Munfaq lahu</strong> (penerima infak): bebas, boleh keluarga, kerabat, fakir miskin, anak yatim, atau fasilitas umum.</li>
+            <li><strong>Munfaq</strong> (harta/barang yang diinfakkan): halal, baik, dan bermanfaat.</li>
+            <li><strong>Ijab kabul:</strong> serah terima antara pemberi dan penerima.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Materi 3 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">3</span>Manfaat &amp; Praktik Infak</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <h4>Manfaat Infak:</h4>
+          <ul>
+            <li>Menyucikan harta dan menjauhkan jiwa dari sifat <strong>kikir (bakhil)</strong> dan tamak.</li>
+            <li>Mendekatkan diri kepada Allah Swt. dan melipatgandakan pahala serta keberkahan rezeki.</li>
+            <li>Meringankan beban saudara yang membutuhkan atau terkena musibah.</li>
+            <li>Menumbuhkan empati, kepedulian sosial, dan mempererat <em>ukhuwah</em> (persaudaraan).</li>
+          </ul>
+          <div class="tip-box">
+            <strong>Urutan Prioritas Penerima Infak:</strong> Orang tua dan keluarga → kerabat dekat yang membutuhkan → anak yatim → fakir miskin → sarana ibadah &amp; kepentingan umum.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 4 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">4</span>Pengertian, Hukum, &amp; Rukun Sedekah</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Sedekah</strong> berasal dari bahasa Arab <em>shadaqah</em> (akar kata <em>shadaqa</em> = <strong>benar/jujur</strong>), karena menjadi bukti kebenaran iman seseorang. Secara istilah, sedekah adalah pemberian sesuatu (baik <strong>materi maupun non-materi</strong>) kepada orang yang membutuhkan dengan ikhlas mengharap rida Allah Swt.</p>
+          <h4>Hukum Sedekah:</h4>
+          <ul>
+            <li><strong>Sunah muakkad</strong> (hukum asal, sangat dianjurkan).</li>
+            <li><strong>Wajib</strong> jika ada orang yang sangat membutuhkan/kelaparan dan kita mampu menolongnya, atau karena nazar.</li>
+            <li><strong>Haram</strong> jika barang yang diberikan haram atau dipakai untuk maksiat.</li>
+          </ul>
+          <h4>4 Rukun Sedekah:</h4>
+          <ol>
+            <li><strong>Mutashaddiq</strong> (orang yang bersedekah).</li>
+            <li><strong>Mutashaddaq lahu</strong> (orang yang menerima sedekah).</li>
+            <li><strong>Mutashaddaq bihi</strong> (sesuatu yang disedekahkan).</li>
+            <li><strong>Ijab kabul</strong> (serah terima).</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Materi 5 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">5</span>Dalil &amp; Bentuk Sedekah (Materi &amp; Non-Materi)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <h4>Dalil Penting tentang Sedekah:</h4>
+          <ul>
+            <li><strong>Q.S. Al-Baqarah/2: 271:</strong> Menyembunyikan sedekah dan memberikannya kepada fakir miskin secara diam-diam lebih baik (lebih menjaga keikhlasan).</li>
+            <li><strong>H.R. Tirmidzi:</strong> <em>"Senyummu di hadapan saudaramu adalah sedekah."</em></li>
+            <li><strong>H.R. Bukhari &amp; Muslim:</strong> <em>"Tangan di atas (pemberi) lebih baik daripada tangan di bawah (peminta-minta)."</em></li>
+            <li><strong>H.R. Muslim:</strong> Menyingkirkan gangguan (duri, batu, paku) dari jalan adalah sedekah.</li>
+          </ul>
+          <h4>2 Bentuk Sedekah:</h4>
+          <ul>
+            <li><strong>Sedekah Materi (Harta):</strong> uang, makanan, pakaian layak pakai, buku, wakaf.</li>
+            <li><strong>Sedekah Non-Materi (Bukan Harta):</strong> tersenyum tulus, berkata baik, menyingkirkan duri/batu di jalan, membantu menyeberangkan orang, mengajarkan ilmu bermanfaat, mendoakan kebaikan, dan berzikir.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 6 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">6</span>Sedekah Jariyah, Adab, &amp; Manfaat Sedekah</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Sedekah Jariyah</strong> adalah sedekah yang manfaatnya terus mengalir dalam jangka waktu lama, sehingga pahalanya terus mengalir meski pemberinya sudah meninggal dunia (contoh: membangun masjid, mewakafkan tanah madrasah, membuat sumur air bersih, menyumbang Al-Qur'an).</p>
+          <div class="tip-box">
+            <strong>3 Amal yang Tidak Terputus Pahalanya (H.R. Muslim):</strong><br />
+            1) Sedekah jariyah &nbsp;•&nbsp; 2) Ilmu yang bermanfaat &nbsp;•&nbsp; 3) Doa anak saleh untuk orang tuanya.
+          </div>
+          <div class="warn-box">
+            <strong>Hal yang Merusak Pahala Sedekah (Q.S. Al-Baqarah: 264):</strong><br />
+            • <strong>Riya</strong> (pamer ingin dipuji)<br />
+            • <strong>Al-Mann</strong> (mengungkit-ungkit pemberian)<br />
+            • <strong>Al-Adza</strong> (menyakiti perasaan penerima)
+          </div>
+          <h4>Manfaat Sedekah:</h4>
+          <ul>
+            <li>Menghapus dosa-dosa seperti <strong>air memadamkan api</strong> (H.R. Tirmidzi).</li>
+            <li>Menolak bala/musibah, menenangkan hati, dan mempererat silaturahmi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 7 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">7</span>Zakat Fitrah: Pengertian, Hukum, &amp; Takaran</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Zakat Fitrah</strong> adalah zakat jiwa yang wajib dikeluarkan oleh setiap muslim menjelang Hari Raya Idulfitri (hukumnya <strong>fardu 'ain</strong>).</p>
+          <ul>
+            <li><strong>Syarat Wajib:</strong> Islam, masih hidup saat matahari terbenam di akhir Ramadan (termasuk bayi yang lahir sebelum magrib akhir Ramadan), dan memiliki kelebihan makanan pokok untuk malam serta hari raya Idulfitri.</li>
+            <li><strong>Takaran Zakat Fitrah:</strong> <strong>1 sha'</strong> makanan pokok (beras) = <strong>2,5 kg</strong> atau <strong>3,5 liter</strong> per jiwa.</li>
+          </ul>
+          <div class="tip-box">
+            <strong>Rumus Cepat Hitung Zakat Fitrah:</strong><br />
+            Total Beras = <strong>Jumlah Anggota Keluarga × 2,5 kg</strong> (atau <strong>× 3,5 liter</strong>).
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 8 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">8</span>Waktu Pembayaran &amp; 8 Golongan Mustahik Zakat</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <h4>5 Waktu Pembayaran Zakat Fitrah:</h4>
+          <ul>
+            <li><strong>Mubah (Boleh):</strong> Awal Ramadan hingga akhir Ramadan.</li>
+            <li><strong>Wajib:</strong> Sejak matahari terbenam pada akhir Ramadan (malam takbiran).</li>
+            <li><strong>Afdal (Paling Utama):</strong> Setelah salat Subuh pada 1 Syawal sebelum salat Idulfitri.</li>
+            <li><strong>Makruh:</strong> Setelah salat Idulfitri sebelum matahari terbenam pada 1 Syawal.</li>
+            <li><strong>Haram:</strong> Setelah matahari terbenam pada 1 Syawal (hanya bernilai sedekah biasa).</li>
+          </ul>
+          <h4>8 Golongan Penerima Zakat / Mustahik (Q.S. At-Taubah: 60):</h4>
+          <ol>
+            <li><strong>Fakir:</strong> Tidak punya harta dan tidak mampu bekerja.</li>
+            <li><strong>Miskin:</strong> Punya penghasilan, tetapi tidak cukup memenuhi kebutuhan pokok.</li>
+            <li><strong>Amil:</strong> Panitia/pengurus pengumpul dan penyalur zakat.</li>
+            <li><strong>Mualaf:</strong> Orang yang baru masuk Islam.</li>
+            <li><strong>Riqab:</strong> Budak/hamba sahaya yang ingin memerdekakan diri.</li>
+            <li><strong>Gharim:</strong> Orang yang terlilit utang untuk kebutuhan halal.</li>
+            <li><strong>Fisabilillah:</strong> Pejuang di jalan Allah Swt. (dakwah, pendidikan Islam).</li>
+            <li><strong>Ibnu Sabil:</strong> Musafir (orang dalam perjalanan jauh bukan maksiat) yang kehabisan bekal.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Materi 9 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">9</span>Perbedaan Zakat Fitrah, Infak, &amp; Sedekah</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <table>
+            <thead>
+              <tr><th>Aspek</th><th>Zakat Fitrah</th><th>Infak</th><th>Sedekah</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Hukum Asal</strong></td><td>Wajib (<em>fardu 'ain</em>)</td><td>Sunah (bisa wajib/mubah/haram)</td><td>Sunah <em>muakkad</em> (bisa wajib/haram)</td></tr>
+              <tr><td><strong>Bentuk</strong></td><td>Makanan pokok (2,5 kg / 3,5 L)</td><td>Khusus <strong>harta / materi</strong></td><td><strong>Materi &amp; non-materi</strong> (senyum, tenaga, ilmu)</td></tr>
+              <tr><td><strong>Jumlah &amp; Waktu</strong></td><td>Ditentukan (1 sha', Ramadan–sebelum salat Id)</td><td>Bebas jumlah &amp; kapan saja</td><td>Bebas jumlah &amp; kapan saja</td></tr>
+              <tr><td><strong>Penerima</strong></td><td>Khusus 8 golongan (<em>mustahik</em>)</td><td>Bebas (keluarga, fakir miskin, masjid, dll.)</td><td>Bebas (siapa saja yang membutuhkan)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Materi 10: Flashcard Istilah -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">10</span>Kartu Hafalan Istilah Fiqih — Klik untuk Melihat Arti!</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Klik setiap kartu di bawah ini untuk melatih hafalan istilah penting yang sering keluar di ujian Fiqih Kelas 5:</p>
+          <div class="flashcard-grid">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Munfiq</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Orang yang mengeluarkan / memberikan infak</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Mutashaddaq Lahu</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Orang yang menerima pemberian sedekah</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Sedekah Jariyah</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Sedekah yang pahalanya terus mengalir meski pemberinya telah wafat</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Muzakki &amp; Mustahik</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Muzakki = wajib bayar zakat • Mustahik = berhak menerima zakat</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Ibnu Sabil &amp; Gharim</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Ibnu Sabil = musafir kehabisan bekal • Gharim = orang terlilit utang</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KUIS INTERAKTIF -->
+    <section id="tab-kuis" class="section">
+      <div class="card">
+        <div class="quiz-controls">
+          <div class="control-group">
+            <label for="topicFilter" style="font-weight:700;font-size:0.9rem;">Topik:</label>
+            <select id="topicFilter" onchange="applyFilter()">
+              <option value="all">Semua Topik (40 Soal)</option>
+              <option value="1">1. Pengertian &amp; Hukum Infak (4 Soal)</option>
+              <option value="2">2. Dalil, Rukun, &amp; Syarat Infak (4 Soal)</option>
+              <option value="3">3. Manfaat &amp; Praktik Infak (4 Soal)</option>
+              <option value="4">4. Pengertian, Hukum, &amp; Rukun Sedekah (4 Soal)</option>
+              <option value="5">5. Dalil &amp; Bentuk Sedekah (4 Soal)</option>
+              <option value="6">6. Sedekah Jariyah, Adab, &amp; Manfaat (4 Soal)</option>
+              <option value="7">7. Zakat Fitrah: Hukum &amp; Takaran (4 Soal)</option>
+              <option value="8">8. Waktu &amp; Mustahik Zakat Fitrah (4 Soal)</option>
+              <option value="9">9. Perbedaan Zakat, Infak, &amp; Sedekah (4 Soal)</option>
+              <option value="10">10. Studi Kasus &amp; Tipe AKMI (4 Soal)</option>
+            </select>
+
+            <label for="modeSelect" style="font-weight:700;font-size:0.9rem;">Mode:</label>
+            <select id="modeSelect" onchange="changeMode()">
+              <option value="belajar">Mode Belajar (Langsung Cek)</option>
+              <option value="ujian">Mode Ujian (Nilai di Akhir)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <button class="btn btn-outline" onclick="shuffleQuestions()">🔀 Acak Soal</button>
+            <button class="btn btn-outline" onclick="resetQuiz()">🔄 Reset</button>
+            <button class="btn btn-success" id="finishBtn" onclick="finishExam()">✅ Selesai &amp; Lihat Nilai</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill"><div class="label">Soal</div><div class="val" id="statPos">1 / 40</div></div>
+        <div class="stat-pill"><div class="label">Terjawab</div><div class="val" id="statAnswered">0 / 40</div></div>
+        <div class="stat-pill"><div class="label">Benar</div><div class="val" id="statCorrect" style="color:var(--success)">0</div></div>
+        <div class="stat-pill"><div class="label">Nilai Sementara</div><div class="val" id="statScore">0</div></div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="result-banner" id="resultBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-weight:700;color:var(--primary-dark);">Hasil Latihan Ujian Fiqih Kamu</div>
+            <div class="score-big" id="finalScoreText">0 / 100</div>
+            <div id="finalGradeMsg" style="font-weight:600;margin-top:4px;"></div>
+          </div>
+          <button class="btn btn-primary" onclick="resetQuiz()">Coba Latihan Lagi</button>
+        </div>
+        <div class="topic-recap-grid" id="topicRecapGrid"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card" id="questionCard">
+          <div class="topic-chip" id="qTopic"></div>
+          <div id="qPassageWrap"></div>
+          <p class="q-text" id="qText"></p>
+          <div class="options-list" id="optionsList"></div>
+          <div class="explanation-box" id="explanationBox"></div>
+          <div class="q-nav-footer">
+            <button class="btn btn-outline" id="prevBtn" onclick="moveQuestion(-1)">← Sebelumnya</button>
+            <span id="qCounterFooter" style="font-weight:700;color:var(--muted);font-size:0.9rem;"></span>
+            <button class="btn btn-primary" id="nextBtn" onclick="moveQuestion(1)">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div style="font-weight:800;font-size:0.98rem;">Navigasi Nomor Soal</div>
+          <div class="num-grid" id="numGrid"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1;"></i> Belum</span>
+            <span><i class="dot" style="background:var(--primary-soft);border:1px solid var(--primary);"></i> Dijawab</span>
+            <span><i class="dot" style="background:var(--success-bg);border:1px solid var(--success);"></i> Benar</span>
+            <span><i class="dot" style="background:var(--danger-bg);border:1px solid var(--danger);"></i> Salah</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: SEMUA SOAL & PEMBAHASAN -->
+    <section id="tab-pembahasan" class="section">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;">Daftar Lengkap 40 Soal &amp; Pembahasan Fiqih</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Cocok untuk dibaca ulang bersama orang tua atau dicetak sebagai bahan belajar.</p>
+        </div>
+        <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      </div>
+      <div id="allReviewContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = {
+      1: "1. Pengertian & Hukum Infak",
+      2: "2. Dalil, Rukun, & Syarat Infak",
+      3: "3. Manfaat & Praktik Infak",
+      4: "4. Pengertian, Hukum, & Rukun Sedekah",
+      5: "5. Dalil & Bentuk Sedekah",
+      6: "6. Sedekah Jariyah, Adab, & Manfaat",
+      7: "7. Zakat Fitrah: Hukum & Takaran",
+      8: "8. Waktu & Mustahik Zakat Fitrah",
+      9: "9. Perbedaan Zakat, Infak, & Sedekah",
+      10: "10. Studi Kasus & Tipe AKMI"
+    };
+
+    const QUESTIONS = [
+      // Topik 1: Pengertian & Hukum Infak (1-4)
+      {
+        id: 1, topic: 1,
+        passage: "",
+        question: "Secara bahasa, kata infak berasal dari bahasa Arab 'anfaqa' yang artinya ...",
+        options: [
+          "Menyucikan diri",
+          "Mengeluarkan atau membelanjakan harta",
+          "Menyimpan sebagian harta",
+          "Meminta bantuan kepada orang lain"
+        ],
+        answer: 1,
+        explanation: "Kata infak berasal dari kata kerja bahasa Arab 'anfaqa' yang berarti mengeluarkan atau membelanjakan harta."
+      },
+      {
+        id: 2, topic: 1,
+        passage: "Pak Hasan setiap bulan menyisihkan sebagian gajinya untuk memenuhi kebutuhan makan, pakaian, dan pendidikan istri serta anak-anaknya.",
+        question: "Hukum infak yang dilakukan Pak Hasan tersebut adalah ...",
+        options: ["Sunah", "Mubah", "Wajib", "Makruh"],
+        answer: 2,
+        explanation: "Menafkahi keluarga (istri dan anak) merupakan bentuk infak yang hukumnya wajib bagi seorang kepala keluarga."
+      },
+      {
+        id: 3, topic: 1,
+        passage: "",
+        question: "Menyumbangkan sebagian kelebihan harta untuk membantu pembangunan masjid dan menyantuni anak yatim termasuk contoh infak yang hukumnya ...",
+        options: ["Wajib", "Sunah", "Mubah", "Haram"],
+        answer: 1,
+        explanation: "Mengeluarkan kelebihan harta di jalan Allah Swt. untuk pembangunan masjid, madrasah, atau menyantuni fakir miskin dan anak yatim hukumnya sunah dan berpahala besar."
+      },
+      {
+        id: 4, topic: 1,
+        passage: "",
+        question: "Hukum infak dapat berubah menjadi HARAM apabila ...",
+        options: [
+          "Diberikan kepada tetangga yang berbeda profesi",
+          "Jumlah harta yang diberikan sangat sedikit",
+          "Diberikan tanpa diketahui oleh banyak orang",
+          "Harta yang diinfakkan digunakan untuk perbuatan maksiat atau berasal dari cara yang haram"
+        ],
+        answer: 3,
+        explanation: "Infak menjadi haram apabila sumber hartanya haram (misalnya hasil mencuri) atau digunakan untuk mendukung perbuatan dosa/maksiat."
+      },
+
+      // Topik 2: Dalil, Rukun, & Syarat Infak (5-8)
+      {
+        id: 5, topic: 2,
+        passage: "Dalam Q.S. Al-Baqarah ayat 261, Allah Swt. mengumpamakan pahala orang yang menginfakkan hartanya di jalan Allah seperti sebutir biji yang menumbuhkan tujuh tangkai, dan setiap tangkai berisi seratus biji.",
+        question: "Ayat tersebut menunjukkan bahwa pahala infak dapat dilipatgandakan hingga ...",
+        options: ["70 kali lipat", "100 kali lipat", "700 kali lipat", "1.000 kali lipat"],
+        answer: 2,
+        explanation: "7 tangkai × 100 biji = 700 kali lipat, bahkan Allah dapat melipatgandakan lebih banyak lagi bagi siapa yang Dia kehendaki."
+      },
+      {
+        id: 6, topic: 2,
+        passage: "",
+        question: "Dalam rukun infak, orang yang mengeluarkan atau memberikan sebagian hartanya disebut ...",
+        options: ["Munfiq", "Munfaq lahu", "Mustahik", "Amil"],
+        answer: 0,
+        explanation: "Munfiq adalah orang yang berinfak, sedangkan munfaq lahu adalah orang yang menerima infak."
+      },
+      {
+        id: 7, topic: 2,
+        passage: "",
+        question: "Berikut ini yang BUKAN termasuk rukun infak adalah ...",
+        options: [
+          "Orang yang berinfak (munfiq)",
+          "Orang yang menerima infak (munfaq lahu)",
+          "Barang atau harta yang diinfakkan",
+          "Harus mencapai nisab dan haul satu tahun"
+        ],
+        answer: 3,
+        explanation: "Nisab dan haul adalah syarat zakat mal, bukan rukun infak. Rukun infak ada empat: munfiq, munfaq lahu, harta/barang yang diinfakkan, dan ijab kabul."
+      },
+      {
+        id: 8, topic: 2,
+        passage: "",
+        question: "Berdasarkan Q.S. Ali 'Imran ayat 92, syarat agar seseorang memperoleh kebajikan yang sempurna dalam berinfak adalah ...",
+        options: [
+          "Menginfakkan barang yang sudah rusak dan tidak terpakai",
+          "Menginfakkan sebagian harta yang dicintai dan masih baik",
+          "Mengumumkan jumlah infaknya di depan umum",
+          "Menunggu hingga menjadi orang paling kaya di kampung"
+        ],
+        answer: 1,
+        explanation: "Q.S. Ali 'Imran: 92 menegaskan bahwa kita tidak akan mencapai kebajikan sempurna sebelum menginfakkan sebagian dari harta yang kita cintai."
+      },
+
+      // Topik 3: Manfaat & Praktik Infak (9-12)
+      {
+        id: 9, topic: 3,
+        passage: "",
+        question: "Berikut ini yang merupakan manfaat infak bagi kehidupan sosial masyarakat adalah ...",
+        options: [
+          "Menjadikan seseorang semakin kikir dan egois",
+          "Meringankan beban orang yang membutuhkan dan mempererat persaudaraan",
+          "Mengurangi jumlah harta sehingga menjadi miskin",
+          "Membuat penerima infak menjadi malas bekerja"
+        ],
+        answer: 1,
+        explanation: "Infak menumbuhkan rasa empati, meringankan kesulitan sesama, dan mempererat tali ukhuwah (persaudaraan) di masyarakat."
+      },
+      {
+        id: 10, topic: 3,
+        passage: "Setiap hari Jumat di sekolah, diadakan kegiatan 'Jumat Berbagi'. Siswa memasukkan sebagian uang sakunya ke kotak infak kelas untuk membantu teman yang orang tuanya sedang sakit.",
+        question: "Sikap yang tepat saat memasukkan uang ke kotak infak adalah ...",
+        options: [
+          "Menunjukkan nominal uangnya agar dipuji teman-teman",
+          "Memasukkan uang dengan tulus dan ikhlas karena Allah Swt.",
+          "Terpaksa memberi karena takut dimarahi ketua kelas",
+          "Memberi uang yang sobek agar tidak rugi"
+        ],
+        answer: 1,
+        explanation: "Syarat utama diterimanya amal infak adalah niat yang tulus dan ikhlas semata-mata mengharap rida Allah Swt., serta memberikan harta yang baik."
+      },
+      {
+        id: 11, topic: 3,
+        passage: "",
+        question: "Salah satu sifat tercela yang dapat dijauhkan dari diri seseorang apabila rajin berinfak adalah ...",
+        options: [
+          "Amanah dan jujur",
+          "Dermawan dan sabar",
+          "Kikir (bakhil) dan tamak terhadap harta",
+          "Rendah hati dan pemaaf"
+        ],
+        answer: 2,
+        explanation: "Membiasakan diri berinfak melatih jiwa untuk rela berbagi sehingga terhindar dari sifat kikir (bakhil) dan cinta dunia berlebihan."
+      },
+      {
+        id: 12, topic: 3,
+        passage: "",
+        question: "Siapakah yang paling utama didahulukan ketika seseorang hendak memberikan infak?",
+        options: [
+          "Orang yang paling terkenal di kota",
+          "Keluarga dan kerabat dekat yang membutuhkan, lalu fakir miskin",
+          "Orang kaya yang sering memberi hadiah",
+          "Pedagang yang sudah sukses usahanya"
+        ],
+        answer: 1,
+        explanation: "Dalam ajaran Islam, urutan prioritas penerima infak dimulai dari orang tua, keluarga, kerabat dekat yang membutuhkan, anak yatim, fakir miskin, dan kepentingan umum."
+      },
+
+      // Topik 4: Pengertian, Hukum, & Rukun Sedekah (13-16)
+      {
+        id: 13, topic: 4,
+        passage: "",
+        question: "Secara bahasa, kata sedekah berasal dari bahasa Arab 'shadaqah' (akar kata 'shadaqa') yang artinya ...",
+        options: ["Benar atau jujur", "Bersih atau suci", "Tumbuh atau berkembang", "Membayar utang"],
+        answer: 0,
+        explanation: "Kata shadaqah berasal dari shadaqa yang berarti benar/jujur, karena bersedekah membuktikan kebenaran iman seseorang kepada Allah Swt."
+      },
+      {
+        id: 14, topic: 4,
+        passage: "",
+        question: "Hukum asal melaksanakan sedekah dalam ajaran Islam adalah ...",
+        options: [
+          "Wajib fardu 'ain",
+          "Sunah muakkad (sangat dianjurkan)",
+          "Makruh",
+          "Mubah"
+        ],
+        answer: 1,
+        explanation: "Hukum asal sedekah adalah sunah muakkad, yaitu sangat dianjurkan oleh Rasulullah saw."
+      },
+      {
+        id: 15, topic: 4,
+        passage: "Suatu hari, seorang pengemis datang ke rumah Bu Aminah dalam keadaan sangat lemah karena belum makan sejak kemarin, sementara Bu Aminah memiliki makanan yang cukup di rumahnya.",
+        question: "Dalam kondisi darurat tersebut, hukum bersedekah makanan bagi Bu Aminah menjadi ...",
+        options: ["Makruh", "Mubah", "Wajib", "Haram"],
+        answer: 2,
+        explanation: "Sedekah yang hukum asalnya sunah dapat berubah menjadi wajib ketika ada orang yang sangat membutuhkan pertolongan (misalnya kelaparan) dan kita mampu menolongnya."
+      },
+      {
+        id: 16, topic: 4,
+        passage: "",
+        question: "Orang yang menerima pemberian sedekah dalam rukun sedekah disebut ...",
+        options: ["Mutashaddiq", "Mutashaddaq lahu", "Mutashaddaq bihi", "Munfiq"],
+        answer: 1,
+        explanation: "Mutashaddiq adalah orang yang bersedekah, mutashaddaq lahu adalah orang yang diberi sedekah, dan mutashaddaq bihi adalah sesuatu yang disedekahkan."
+      },
+
+      // Topik 5: Dalil & Bentuk Sedekah (17-20)
+      {
+        id: 17, topic: 5,
+        passage: "Perhatikan hadis berikut:\n\"Tabassumuka fii wajhi akhiika laka shadaqah.\" (H.R. Tirmidzi)",
+        question: "Arti dari hadis tersebut adalah ...",
+        options: [
+          "Kebersihan adalah sebagian dari iman",
+          "Senyummu di hadapan saudaramu adalah sedekah",
+          "Menuntut ilmu wajib bagi setiap muslim",
+          "Tangan di atas lebih baik daripada tangan di bawah"
+        ],
+        answer: 1,
+        explanation: "Hadis riwayat Tirmidzi tersebut menjelaskan bahwa memberikan senyuman tulus kepada saudara sesama muslim sudah bernilai sedekah (sedekah non-materi)."
+      },
+      {
+        id: 18, topic: 5,
+        passage: "",
+        question: "Berikut ini yang termasuk contoh SEDEKAH NON-MATERI (bukan berupa harta benda) adalah ...",
+        options: [
+          "Memberikan uang tunai kepada anak yatim",
+          "Menyumbangkan beras dan minyak goreng ke panti asuhan",
+          "Menyingkirkan pecahan kaca atau duri dari tengah jalan agar tidak melukai orang lain",
+          "Membelikan seragam sekolah untuk teman yang kurang mampu"
+        ],
+        answer: 2,
+        explanation: "Menyingkirkan gangguan (duri, batu, pecahan kaca) dari jalan menggunakan tenaga termasuk sedekah non-materi. Pilihan A, B, dan D adalah sedekah materi."
+      },
+      {
+        id: 19, topic: 5,
+        passage: "Rasulullah saw. bersabda: \"Tangan di atas lebih baik daripada tangan di bawah.\" (H.R. Bukhari dan Muslim)",
+        question: "Maksud dari 'tangan di atas' pada hadis tersebut adalah ...",
+        options: [
+          "Orang yang suka meminta-minta",
+          "Orang yang suka memberi / bersedekah",
+          "Orang yang mengangkat tangan saat bertanya",
+          "Orang yang menyembunyikan hartanya"
+        ],
+        answer: 1,
+        explanation: "'Tangan di atas' adalah kiasan bagi orang yang memberi (dermawan), sedangkan 'tangan di bawah' adalah orang yang meminta-minta."
+      },
+      {
+        id: 20, topic: 5,
+        passage: "",
+        question: "Dalam Q.S. Al-Baqarah ayat 271 dijelaskan bahwa menyembunyikan sedekah dan memberikannya secara diam-diam kepada orang fakir itu ...",
+        options: [
+          "Tidak sah sedekahnya",
+          "Lebih baik karena lebih menjaga keikhlasan dan kehormatan penerima",
+          "Mengurangi setengah pahala sedekah",
+          "Hanya boleh dilakukan di bulan Ramadan"
+        ],
+        answer: 1,
+        explanation: "Memberikan sedekah secara sembunyi-sembunyi lebih utama karena menjauhkan pemberi dari sifat riya dan menjaga perasaan/harga diri penerima sedekah."
+      },
+
+      // Topik 6: Sedekah Jariyah, Adab, & Manfaat Sedekah (21-24)
+      {
+        id: 21, topic: 6,
+        passage: "",
+        question: "Apabila seorang muslim meninggal dunia, terputuslah seluruh amalnya kecuali tiga perkara menurut H.R. Muslim, yaitu ...",
+        options: [
+          "Harta melimpah, rumah megah, dan jabatan tinggi",
+          "Sedekah jariyah, ilmu yang bermanfaat, dan doa anak saleh",
+          "Puasa sunah, salat tahajud, dan membaca koran",
+          "Bertamasya, berdagang, dan menabung di bank"
+        ],
+        answer: 1,
+        explanation: "Berdasarkan H.R. Muslim, tiga amal yang pahalanya terus mengalir setelah meninggal adalah sedekah jariyah, ilmu yang bermanfaat, dan anak saleh yang mendoakan orang tuanya."
+      },
+      {
+        id: 22, topic: 6,
+        passage: "",
+        question: "Contoh perbuatan yang termasuk SEDEKAH JARIYAH adalah ...",
+        options: [
+          "Memberi sebutir permen kepada teman sebangku",
+          "Mewakafkan sebidang tanah untuk pembangunan masjid atau madrasah",
+          "Meminjamkan penghapus saat ulangan",
+          "Membeli jajanan di kantin sekolah"
+        ],
+        answer: 1,
+        explanation: "Sedekah jariyah adalah sedekah yang manfaatnya terus berlangsung dalam jangka panjang, seperti mewakafkan tanah/bangunan masjid, madrasah, sumur air bersih, atau Al-Qur'an."
+      },
+      {
+        id: 23, topic: 6,
+        passage: "Farhan bersedekah uang kepada tetangganya, tetapi keesokan harinya ia mengungkit-ungkit pemberiannya dan berkata kasar sehingga tetangganya sakit hati.",
+        question: "Akibat perbuatan Farhan tersebut adalah ...",
+        options: [
+          "Pahala sedekahnya bertambah dua kali lipat",
+          "Pahala sedekahnya menjadi rusak atau sia-sia",
+          "Tetangganya wajib mengembalikan uang tersebut",
+          "Farhan mendapat pujian dari masyarakat"
+        ],
+        answer: 1,
+        explanation: "Dalam Q.S. Al-Baqarah: 264 dijelaskan bahwa mengungkit-ungkit pemberian (al-mann) dan menyakiti perasaan penerima (al-adza) dapat menghapus/merusak pahala sedekah."
+      },
+      {
+        id: 24, topic: 6,
+        passage: "",
+        question: "Salah satu hikmah sedekah yang disebutkan dalam hadis Nabi Muhammad saw. adalah sedekah dapat menghapus dosa-dosa sebagaimana ...",
+        options: [
+          "Api membakar kayu kering",
+          "Air memadamkan api",
+          "Angin menerbangkan debu",
+          "Matahari mengeringkan air laut"
+        ],
+        answer: 1,
+        explanation: "Rasulullah saw. bersabda bahwa sedekah dapat memadamkan (menghapus) kesalahan/dosa sebagaimana air memadamkan api (H.R. Tirmidzi)."
+      },
+
+      // Topik 7: Zakat Fitrah — Hukum & Takaran (25-28)
+      {
+        id: 25, topic: 7,
+        passage: "",
+        question: "Hukum mengeluarkan zakat fitrah bagi setiap muslim yang mampu dan menemui akhir bulan Ramadan adalah ...",
+        options: [
+          "Sunah muakkad",
+          "Fardu kifayah",
+          "Fardu 'ain (wajib bagi setiap individu)",
+          "Mubah"
+        ],
+        answer: 2,
+        explanation: "Zakat fitrah hukumnya fardu 'ain, artinya wajib ditunaikan oleh setiap jiwa muslim (laki-laki, perempuan, dewasa, maupun anak-anak yang ditanggung orang tuanya)."
+      },
+      {
+        id: 26, topic: 7,
+        passage: "",
+        question: "Takaran zakat fitrah yang wajib dikeluarkan untuk setiap satu orang (1 jiwa) berupa makanan pokok (beras) adalah 1 sha', yang setara dengan ...",
+        options: [
+          "1,5 kg atau 2 liter",
+          "2,5 kg atau 3,5 liter",
+          "5 kg atau 7 liter",
+          "10 kg atau 14 liter"
+        ],
+        answer: 1,
+        explanation: "Ketentuan takaran zakat fitrah adalah 1 sha' makanan pokok yang setara dengan 2,5 kg atau 3,5 liter beras per orang."
+      },
+      {
+        id: 27, topic: 7,
+        passage: "",
+        question: "Orang yang berkewajiban membayar atau mengeluarkan zakat disebut ...",
+        options: ["Mustahik", "Muzakki", "Gharim", "Mualaf"],
+        answer: 1,
+        explanation: "Muzakki adalah orang yang wajib membayar zakat, sedangkan mustahik adalah orang yang berhak menerima zakat."
+      },
+      {
+        id: 28, topic: 7,
+        passage: "Keluarga Pak Budi terdiri dari Pak Budi, istrinya, dan 3 orang anaknya. Zakat fitrah dibayar dengan beras sebesar 2,5 kg per orang.",
+        question: "Total beras yang harus dikeluarkan keluarga Pak Budi adalah ...",
+        options: ["7,5 kg", "10 kg", "12,5 kg", "15 kg"],
+        answer: 2,
+        explanation: "Jumlah anggota keluarga = 1 (ayah) + 1 (ibu) + 3 (anak) = 5 orang. Total beras = 5 × 2,5 kg = 12,5 kg."
+      },
+
+      // Topik 8: Waktu & Mustahik Zakat Fitrah (29-32)
+      {
+        id: 29, topic: 8,
+        passage: "",
+        question: "Waktu yang PALING UTAMA (afdal) untuk membayarkan zakat fitrah adalah ...",
+        options: [
+          "Pada hari pertama bulan Ramadan",
+          "Setelah salat Subuh pada hari Idulfitri sebelum pelaksanaan salat Id",
+          "Setelah selesai salat Idulfitri pada siang hari",
+          "Pada tanggal 2 Syawal setelah hari raya"
+        ],
+        answer: 1,
+        explanation: "Waktu afdal (sunah/paling utama) membayar zakat fitrah adalah setelah salat Subuh pada tanggal 1 Syawal sebelum dimulainya salat Idulfitri."
+      },
+      {
+        id: 30, topic: 8,
+        passage: "",
+        question: "Jika seseorang baru membayarkan zakat fitrahnya setelah matahari terbenam pada tanggal 1 Syawal (setelah hari raya Idulfitri berlalu), maka hukum pembayarannya adalah ...",
+        options: [
+          "Mubah",
+          "Afdal",
+          "Sunah",
+          "Haram (dan hanya bernilai sedekah biasa)"
+        ],
+        answer: 3,
+        explanation: "Membayar zakat fitrah setelah matahari terbenam pada 1 Syawal hukumnya haram karena sudah melewati batas waktunya, dan pemberian tersebut hanya dihitung sedekah biasa."
+      },
+      {
+        id: 31, topic: 8,
+        passage: "",
+        question: "Berdasarkan Q.S. At-Taubah ayat 60, jumlah golongan orang yang berhak menerima zakat (mustahik) ada ...",
+        options: ["4 golongan", "6 golongan", "8 golongan", "10 golongan"],
+        answer: 2,
+        explanation: "Terdapat 8 golongan (asnaf) penerima zakat: fakir, miskin, amil, mualaf, riqab, gharim, fisabilillah, dan ibnu sabil."
+      },
+      {
+        id: 32, topic: 8,
+        passage: "",
+        question: "Orang yang sedang dalam perjalanan jauh (bukan untuk maksiat) lalu kehabisan bekal sehingga berhak menerima zakat disebut ...",
+        options: ["Gharim", "Ibnu Sabil", "Mualaf", "Amil"],
+        answer: 1,
+        explanation: "Ibnu Sabil adalah musafir yang kehabisan bekal di perjalanan. Adapun Gharim adalah orang yang terlilit utang, Mualaf adalah orang yang baru masuk Islam, dan Amil adalah panitia zakat."
+      },
+
+      // Topik 9: Perbedaan Zakat, Infak, & Sedekah (33-36)
+      {
+        id: 33, topic: 9,
+        passage: "",
+        question: "Perbedaan paling mendasar antara INFAK dan SEDEKAH dilihat dari bentuk pemberiannya adalah ...",
+        options: [
+          "Infak hanya berupa harta/materi, sedangkan sedekah bisa berupa materi maupun non-materi",
+          "Infak hanya diberikan saat Ramadan, sedangkan sedekah setiap hari",
+          "Infak hukumnya selalu haram, sedangkan sedekah selalu wajib",
+          "Sedekah hanya berupa uang, sedangkan infak hanya berupa senyuman"
+        ],
+        answer: 0,
+        explanation: "Infak khusus berkaitan dengan pengeluaran harta benda (materi), sedangkan sedekah cakupannya lebih luas karena meliputi materi dan non-materi (senyum, tenaga, ilmu, dll.)."
+      },
+      {
+        id: 34, topic: 9,
+        passage: "",
+        question: "Persamaan antara zakat fitrah, infak, dan sedekah adalah ...",
+        options: [
+          "Semuanya wajib dikeluarkan sebesar 2,5 kg beras",
+          "Semuanya hanya boleh diberikan kepada 8 golongan mustahik",
+          "Semuanya merupakan ibadah sosial untuk membantu sesama dan mengharap rida Allah Swt.",
+          "Semuanya hanya boleh dilaksanakan pada malam takbiran"
+        ],
+        answer: 2,
+        explanation: "Zakat fitrah, infak, dan sedekah sama-sama merupakan wujud ibadah sosial dalam Islam yang bertujuan menolong sesama, membersihkan jiwa, dan mencari rida Allah Swt."
+      },
+      {
+        id: 35, topic: 9,
+        passage: "",
+        question: "Manakah pernyataan berikut yang BENAR mengenai perbedaan zakat fitrah dengan infak dan sedekah?",
+        options: [
+          "Zakat fitrah tidak memiliki batasan waktu pelaksanaan",
+          "Infak dan sedekah hanya boleh diberikan kepada fakir miskin saja",
+          "Zakat fitrah memiliki ketentuan takaran dan waktu khusus, sedangkan infak dan sedekah bebas jumlah dan waktunya",
+          "Zakat fitrah boleh diganti dengan senyuman yang ramah"
+        ],
+        answer: 2,
+        explanation: "Zakat fitrah ditentukan takarannya (1 sha' = 2,5 kg) dan waktunya (bulan Ramadan hingga sebelum salat Id), sedangkan infak dan sedekah tidak dibatasi jumlah maupun waktunya."
+      },
+      {
+        id: 36, topic: 9,
+        passage: "Pak RT membagikan makanan ringan kepada warga yang sedang bekerja bakti membersihkan selokan secara sukarela.",
+        question: "Pemberian Pak RT tersebut lebih tepat disebut ...",
+        options: ["Zakat fitrah", "Zakat mal", "Sedekah atau infak", "Kafarat"],
+        answer: 2,
+        explanation: "Memberikan makanan kepada warga secara sukarela di luar ketentuan zakat termasuk dalam kategori sedekah atau infak."
+      },
+
+      // Topik 10: Studi Kasus & Tipe AKMI (37-40)
+      {
+        id: 37, topic: 10,
+        passage: "Pada hari Minggu terjadi bencana banjir di desa sebelah. Siswa kelas 5 SD Islam mengumpulkan sumbangan berupa uang saku, mi instan, dan pakaian layak pakai untuk dikirimkan kepada para korban.",
+        question: "Kegiatan para siswa tersebut merupakan bentuk penerapan ...",
+        options: [
+          "Zakat fitrah",
+          "Infak dan sedekah materi",
+          "Sedekah non-materi",
+          "Membayar nazar"
+        ],
+        answer: 1,
+        explanation: "Menyumbangkan uang, makanan, dan pakaian layak pakai kepada korban bencana adalah contoh nyata infak dan sedekah dalam bentuk materi (harta benda)."
+      },
+      {
+        id: 38, topic: 10,
+        passage: "Aisyah tidak memiliki uang saku lebih hari ini. Namun, saat pulang sekolah ia melihat seorang nenek kesulitan menyeberang jalan. Aisyah segera membantu menuntun nenek tersebut menyeberang dengan selamat, lalu tersenyum ramah.",
+        question: "Berdasarkan ajaran Fikih, perbuatan Aisyah tersebut ...",
+        options: [
+          "Tidak mendapat pahala karena tidak memberikan uang",
+          "Termasuk zakat fitrah",
+          "Termasuk sedekah non-materi yang bernilai pahala di sisi Allah Swt.",
+          "Termasuk infak wajib"
+        ],
+        answer: 2,
+        explanation: "Membantu orang lain dengan tenaga dan memberikan senyuman tulus termasuk sedekah non-materi yang sangat dicintai Allah Swt."
+      },
+      {
+        id: 39, topic: 10,
+        passage: "Keluarga Pak Ahmad terdiri dari 4 orang (ayah, ibu, dan 2 anak). Pada malam 29 Ramadan, lahirlah anak ketiga mereka dalam keadaan sehat. Zakat fitrah dibayar dengan beras 3,5 liter per jiwa.",
+        question: "Berapa liter beras zakat fitrah yang harus dikeluarkan keluarga Pak Ahmad?",
+        options: ["14 liter", "15 liter", "17,5 liter", "21 liter"],
+        answer: 2,
+        explanation: "Bayi yang lahir sebelum terbenamnya matahari pada akhir bulan Ramadan sudah wajib dizakati fitrahnya. Jadi total anggota keluarga = 4 + 1 = 5 orang. Total beras = 5 × 3,5 liter = 17,5 liter."
+      },
+      {
+        id: 40, topic: 10,
+        passage: "Perhatikan pernyataan-pernyataan berikut:\n(1) Memberikan pakaian yang sudah sobek dan kotor kepada korban bencana.\n(2) Menyisihkan sebagian uang jajan untuk kotak amal masjid dengan ikhlas.\n(3) Mengajarkan teman yang kesulitan memahami pelajaran matematika.\n(4) Memfoto saat memberi uang kepada pengemis lalu memamerkannya agar dipuji.",
+        question: "Perilaku yang mencerminkan adab infak dan sedekah yang BENAR ditunjukkan oleh nomor ...",
+        options: ["(1) dan (2)", "(2) dan (3)", "(2) dan (4)", "(3) dan (4)"],
+        answer: 1,
+        explanation: "Pernyataan (2) adalah infak yang ikhlas dan (3) adalah sedekah ilmu (non-materi). Pernyataan (1) salah karena memberi barang tidak layak, dan (4) salah karena mengandung sikap riya (pamer)."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let mode = "belajar";
+    let examFinished = false;
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+      if (tabName === "kuis") renderQuiz();
+    }
+
+    function toggleMateri(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    function toggleAllMateri(open) {
+      document.querySelectorAll(".materi-item").forEach(item => {
+        item.classList.toggle("open", open);
+      });
+    }
+
+    function applyFilter() {
+      const val = document.getElementById("topicFilter").value;
+      if (val === "all") {
+        filteredQuestions = [...QUESTIONS];
+      } else {
+        const t = parseInt(val, 10);
+        filteredQuestions = QUESTIONS.filter(q => q.topic === t);
+      }
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function changeMode() {
+      mode = document.getElementById("modeSelect").value;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function shuffleQuestions() {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      filteredQuestions.forEach(q => delete userAnswers[q.id]);
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      saveState();
+      renderQuiz();
+    }
+
+    function selectOption(optIdx) {
+      const q = filteredQuestions[currentIndex];
+      if (mode === "belajar" && userAnswers[q.id] !== undefined) return;
+      if (mode === "ujian" && examFinished) return;
+
+      userAnswers[q.id] = optIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function moveQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < filteredQuestions.length) {
+        currentIndex = next;
+        renderQuiz();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      renderQuiz();
+    }
+
+    function finishExam() {
+      examFinished = true;
+      const total = filteredQuestions.length;
+      let correct = 0;
+      const byTopic = {};
+
+      filteredQuestions.forEach(q => {
+        if (!byTopic[q.topic]) byTopic[q.topic] = { total: 0, correct: 0 };
+        byTopic[q.topic].total++;
+        if (userAnswers[q.id] === q.answer) {
+          correct++;
+          byTopic[q.topic].correct++;
+        }
+      });
+
+      const score = Math.round((correct / total) * 100);
+      document.getElementById("finalScoreText").textContent = `${score} / 100 (${correct} dari ${total} benar)`;
+
+      let msg = "";
+      if (score >= 90) msg = "🌟 MasyaAllah, luar biasa! Kamu sudah sangat siap menghadapi ujian Fiqih!";
+      else if (score >= 75) msg = "👍 Bagus sekali! Tinggal mengulang sedikit topik yang masih salah.";
+      else if (score >= 60) msg = "💪 Cukup baik! Yuk pelajari lagi pembahasan materi di Tab 1.";
+      else msg = "📖 Tetap semangat! Baca lagi ringkasan materi lalu coba latihan ulang ya.";
+      document.getElementById("finalGradeMsg").textContent = msg;
+
+      const recapGrid = document.getElementById("topicRecapGrid");
+      recapGrid.innerHTML = "";
+      Object.keys(byTopic).forEach(tKey => {
+        const item = byTopic[tKey];
+        const ok = item.correct === item.total;
+        const div = document.createElement("div");
+        div.className = "recap-item";
+        div.innerHTML = `<span>${TOPICS[tKey]}</span><strong style="color:${ok ? 'var(--success)' : 'var(--warning)'}">${item.correct}/${item.total}</strong>`;
+        recapGrid.appendChild(div);
+      });
+
+      document.getElementById("resultBanner").classList.add("show");
+      renderQuiz();
+      document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderQuiz() {
+      const total = filteredQuestions.length;
+      const q = filteredQuestions[currentIndex];
+      const chosen = userAnswers[q.id];
+      const reveal = (mode === "belajar" && chosen !== undefined) || examFinished;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      filteredQuestions.forEach(item => {
+        if (userAnswers[item.id] !== undefined) {
+          answeredCount++;
+          if (userAnswers[item.id] === item.answer) correctCount++;
+        }
+      });
+
+      document.getElementById("statPos").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("statAnswered").textContent = `${answeredCount} / ${total}`;
+      document.getElementById("statCorrect").textContent = (mode === "belajar" || examFinished) ? correctCount : "-";
+      const scoreNow = Math.round((correctCount / total) * 100);
+      document.getElementById("statScore").textContent = (mode === "belajar" || examFinished) ? scoreNow : "-";
+      document.getElementById("progressFill").style.width = `${(answeredCount / total) * 100}%`;
+
+      document.getElementById("qTopic").textContent = `Soal #${q.id} • ${TOPICS[q.topic]}`;
+      const passageWrap = document.getElementById("qPassageWrap");
+      passageWrap.innerHTML = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+      document.getElementById("qText").textContent = `${currentIndex + 1}. ${q.question}`;
+
+      const optsEl = document.getElementById("optionsList");
+      optsEl.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (reveal) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add("correct");
+          else if (idx === chosen && chosen !== q.answer) btn.classList.add("wrong");
+        } else if (idx === chosen) {
+          btn.classList.add("selected");
+        }
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optsEl.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanationBox");
+      if (reveal) {
+        const isCorrect = chosen === q.answer;
+        expBox.className = `explanation-box show ${isCorrect ? "ok" : "err"}`;
+        const statusText = chosen === undefined
+          ? `Belum dijawab • Kunci Jawaban: ${LETTERS[q.answer]}`
+          : (isCorrect ? `✅ Benar! (Jawaban: ${LETTERS[q.answer]})` : `❌ Kurang tepat. Kunci Jawaban: ${LETTERS[q.answer]}`);
+        expBox.innerHTML = `<strong>${statusText}</strong><div style="margin-top:6px;"><strong>Pembahasan:</strong> ${q.explanation}</div>`;
+      } else {
+        expBox.className = "explanation-box";
+        expBox.innerHTML = "";
+      }
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === total - 1;
+      document.getElementById("qCounterFooter").textContent = `Soal ${currentIndex + 1} dari ${total}`;
+
+      const grid = document.getElementById("numGrid");
+      grid.innerHTML = "";
+      filteredQuestions.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.className = "num-btn";
+        b.textContent = i + 1;
+        if (i === currentIndex) b.classList.add("current");
+        const ans = userAnswers[item.id];
+        if (ans !== undefined) {
+          if (mode === "belajar" || examFinished) {
+            b.classList.add(ans === item.answer ? "correct" : "wrong");
+          } else {
+            b.classList.add("answered");
+          }
+        }
+        b.onclick = () => jumpTo(i);
+        grid.appendChild(b);
+      });
+    }
+
+    function renderAllReview() {
+      const container = document.getElementById("allReviewContainer");
+      container.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+        const passageHtml = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+        const optsHtml = q.options.map((o, i) => {
+          const bold = i === q.answer ? "font-weight:700;color:var(--success);" : "";
+          return `<div style="${bold}">${LETTERS[i]}. ${o}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div class="topic-chip">${TOPICS[q.topic]}</div>
+          ${passageHtml}
+          <div style="font-weight:700;margin-bottom:8px;">${idx + 1}. ${q.question}</div>
+          <div style="padding-left:6px;font-size:0.94rem;">${optsHtml}</div>
+          <div class="review-ans">
+            <strong>Kunci Jawaban: ${LETTERS[q.answer]}</strong><br />
+            <strong>Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("fiqih_kls5_answers", JSON.stringify(userAnswers));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("fiqih_kls5_answers");
+        if (saved) userAnswers = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    loadState();
+    renderAllReview();
+    renderQuiz();
+  </script>
+</body>
+</html>

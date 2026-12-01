@@ -4,7 +4,9 @@ Portal Next.js untuk mengumpulkan materi HTML interaktif persiapan olimpiade dan
 sekolah dalam satu daftar yang rapi: pilih **mata pelajaran**, lalu saring lagi lewat tab
 bulan, pencarian, dan kategori.
 
-Produksi: https://rafa-olimpiade.vercel.app
+Produksi: **https://www.rafa-olimpiade.my.id**
+(alamat lama `rafa-olimpiade.vercel.app` tetap hidup, dan `rafa-olimpiade.my.id` tanpa www
+otomatis dialihkan ke alamat utama)
 
 ## Struktur
 
@@ -130,6 +132,34 @@ tidak perlu diubah lagi. Manifest materi dibangkitkan ulang tiap build lewat scr
 
 Catatan: commit harus dibuat dengan email yang terhubung ke akun GitHub pemilik project
 Vercel. Commit dari email lain akan ditolak Vercel dengan status **Blocked**.
+
+## Domain
+
+Domain `rafa-olimpiade.my.id` dibeli di Hostinger, DNS-nya tetap dikelola di sana (bukan
+dipindah ke nameserver Vercel), dan diarahkan ke Vercel lewat dua record:
+
+| Type  | Name  | Points to                        |
+| ----- | ----- | -------------------------------- |
+| A     | `@`   | `76.76.21.21` (IP Vercel)        |
+| CNAME | `www` | `rafa-olimpiade.my.id`           |
+
+Alamat utama di Vercel diset ke `www.rafa-olimpiade.my.id`, jadi versi tanpa www otomatis
+dialihkan ke sana dengan redirect permanen (308). Sertifikat SSL diterbitkan dan
+diperpanjang sendiri oleh Vercel.
+
+Mengganti atau menambah domain: Vercel → project → menu **Domains** di sidebar kiri
+(bukan di dalam Settings), lalu **Add**. Nilai DNS yang harus diisi di Hostinger selalu
+ditampilkan Vercel di halaman itu. Pengaturan DNS di Hostinger ada di hPanel → Domains →
+DNS / Nameservers → tab DNS Records.
+
+Cara cepat memastikan domainnya sudah benar:
+
+```
+nslookup -type=A rafa-olimpiade.my.id 8.8.8.8
+```
+
+Hasilnya harus `76.76.21.21`. Kalau masih menunjuk IP lain (misalnya `2.57.91.91`, halaman
+parkir Hostinger), berarti record lamanya belum dihapus.
 
 ## Logo
 

@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persiapan Ujian Semester Ganjil — IPA Kelas 5</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(29, 78, 216, 0.2);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    /* Materi Accordion */
+    .materi-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .materi-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      width: 100%;
+      background: var(--surface);
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .materi-header:hover { background: var(--primary-soft); }
+    .materi-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+    .materi-title-wrap {
+      display: flex;
+      align-items: center;
+    }
+    .materi-chevron {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .materi-item.open .materi-chevron { transform: rotate(180deg); }
+    .materi-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .materi-item.open .materi-body { display: block; }
+    .materi-body h4 {
+      margin: 14px 0 6px;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+    .materi-body ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    .materi-body li { margin-bottom: 4px; }
+
+    .tip-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .flashcard {
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flashcard:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12);
+    }
+    .flashcard.flipped {
+      background: linear-gradient(135deg, #dcfce7, #ecfdf5);
+      border-color: #86efac;
+    }
+    .flashcard .fc-front {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .flashcard .fc-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .flashcard .fc-back {
+      display: none;
+      font-size: 0.9rem;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .flashcard.flipped .fc-front,
+    .flashcard.flipped .fc-hint { display: none; }
+    .flashcard.flipped .fc-back { display: block; }
+
+    /* Flow / Step visual box */
+    .flow-box {
+      background: #fffdf7;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.94rem;
+      margin-top: 10px;
+    }
+    .flow-part {
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+    }
+    .flow-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Quiz Controls */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .stat-pill .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stat-pill .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+
+    .topic-chip {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .q-passage {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+      font-size: 0.96rem;
+      white-space: pre-line;
+    }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.94rem;
+    }
+    .explanation-box.show { display: block; }
+    .explanation-box.ok {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+    .explanation-box.err {
+      background: var(--danger-bg);
+      border: 1.5px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .q-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Number Navigator */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .num-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 7px 0;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s;
+    }
+    .num-btn:hover { border-color: var(--primary); }
+    .num-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+    .num-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .num-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .num-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Result Summary */
+    .result-banner {
+      background: linear-gradient(135deg, #eff6ff, #ecfeff);
+      border: 2px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .result-banner.show { display: block; }
+    .score-big {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+    .topic-recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .recap-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+
+    /* All Questions Review Tab */
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .review-ans {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--success-bg);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #14532d;
+    }
+
+    @media print {
+      .tabs, .quiz-controls, .no-print { display: none !important; }
+      body { background: #fff; }
+      .section { display: block !important; }
+      #tab-kuis { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">Persiapan Ujian Semester Ganjil • SD Kelas 5</div>
+    <h1>IPA: Pembahasan Materi & 40 Soal Interaktif</h1>
+    <p>Pelajaran 3 (Siklus Air & Kelestarian Air Bersih) dan Pelajaran 4 (Bunyi di Sekitar Kita)</p>
+  </header>
+
+  <main class="container">
+    <nav class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('materi', this)">📚 Pembahasan Materi (8 Topik)</button>
+      <button class="tab-btn" onclick="switchTab('kuis', this)">✏️ Latihan 40 Soal Interaktif</button>
+      <button class="tab-btn" onclick="switchTab('pembahasan', this)">📋 Semua Soal & Pembahasan</button>
+    </nav>
+
+    <!-- TAB 1: MATERI -->
+    <section id="tab-materi" class="section active">
+      <div class="materi-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">Ringkasan Materi IPA Kelas 5 (Pelajaran 3 & 4)</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Klik setiap topik untuk membuka penjelasan, tabel ringkas, dan kartu hafalan.</p>
+        </div>
+        <div class="control-group">
+          <button class="btn btn-outline" onclick="toggleAllMateri(true)">Buka Semua</button>
+          <button class="btn btn-outline" onclick="toggleAllMateri(false)">Tutup Semua</button>
+        </div>
+      </div>
+
+      <!-- Materi 1 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">1</span>Siklus Air (Perjalanan Setetes Air)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Siklus air</strong> adalah proses peredaran air secara terus-menerus dari bumi ke atmosfer dan kembali lagi ke bumi. Karena siklus air, jumlah total air di bumi relatif tetap.</p>
+          <div class="flow-box">
+            <div class="flow-part"><span>Air laut, sungai, dan danau menguap karena panas sinar matahari (dari tumbuhan disebut <em>transpirasi</em>).</span><span class="flow-tag">1. Evaporasi</span></div>
+            <div class="flow-part"><span>Uap air naik ke atmosfer yang dingin, mengembun menjadi titik-titik air membentuk awan.</span><span class="flow-tag">2. Kondensasi</span></div>
+            <div class="flow-part"><span>Titik-titik air di awan semakin berat lalu jatuh ke bumi sebagai hujan, salju, atau es.</span><span class="flow-tag">3. Presipitasi</span></div>
+            <div class="flow-part"><span>Air hujan meresap ke dalam tanah menjadi air tanah, sisanya mengalir kembali ke sungai & laut.</span><span class="flow-tag">4. Infiltrasi</span></div>
+          </div>
+          <div class="tip-box">
+            <strong>Cara Cepat Hafal:</strong> Ingat urutan <strong>E – K – P – I</strong> (<em>Evaporasi → Kondensasi → Presipitasi → Infiltrasi</em>).
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 2 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">2</span>Peran Air dalam Kehidupan & Ekosistem</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Air merupakan sumber kehidupan bagi manusia, hewan, dan tumbuhan:</p>
+          <ul>
+            <li><strong>Kebutuhan Rumah Tangga (Domestik):</strong> Minum, memasak, mandi, mencuci pakaian/piring, dan menyiram tanaman.</li>
+            <li><strong>Pertanian & Perkebunan:</strong> Mengairi sawah dan ladang (irigasi) agar tanaman tumbuh subur.</li>
+            <li><strong>Perikanan:</strong> Habitat dan tempat budidaya ikan air tawar maupun laut.</li>
+            <li><strong>Industri:</strong> Bahan baku, pendingin mesin, dan proses produksi pabrik.</li>
+            <li><strong>Pembangkit Listrik (PLTA):</strong> Aliran air deras memutar turbin untuk menghasilkan energi listrik.</li>
+            <li><strong>Bagi Hewan & Tumbuhan:</strong> Hewan memerlukan air untuk minum dan tempat hidup; tumbuhan memerlukan air untuk <strong>fotosintesis</strong> serta mengangkut zat hara dari tanah.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 3 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">3</span>Upaya Menjaga Ketersediaan Air Bersih</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Sebagian besar air di bumi berupa air asin di laut, sedangkan <strong>air tawar bersih</strong> yang bisa langsung digunakan jumlahnya terbatas.</p>
+          <h4>Langkah Nyata Menjaga Air Bersih:</h4>
+          <ul>
+            <li><strong>Menghemat air:</strong> Tutup keran saat menyikat gigi/menyabuni tangan, segera perbaiki keran atau pipa bocor, dan gunakan air secukupnya.</li>
+            <li><strong>Menjaga kebersihan sumber air:</strong> Tidak membuang sampah dan limbah ke sungai, selokan, danau, atau laut.</li>
+            <li><strong>Membuat daerah resapan air:</strong> Membuat lubang resapan <strong>biopori</strong>, sumur resapan, dan tidak menutup seluruh halaman dengan beton/aspal.</li>
+            <li><strong>Reboisasi (Penghijauan):</strong> Menanam pohon agar akar pohon dapat menahan serta menyimpan cadangan air tanah.</li>
+            <li><strong>Penyaringan air sederhana:</strong> Air keruh dapat disaring menggunakan lapisan kerikil, pasir, ijuk, arang, dan kapas.</li>
+          </ul>
+          <div class="warn-box">
+            <strong>Ingat!</strong> Menutup seluruh permukaan tanah dengan beton dan aspal menghambat proses <strong>infiltrasi</strong> (penyerapan air), sehingga cadangan air tanah berkurang dan mudah terjadi banjir.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 4 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">4</span>Sumber Bunyi & Perambatan Gelombang Bunyi</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Semua benda yang <strong>bergetar</strong> menghasilkan bunyi (senar gitar dipetik, gendang dipukul, pita suara bergetar). Bunyi hanya terdengar jika ada <strong>sumber bunyi, medium (zat perantara), dan pendengar</strong>.</p>
+          <table>
+            <thead>
+              <tr><th>Medium Perantara</th><th>Kecepatan Rambat</th><th>Contoh Peristiwa</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Benda Padat</strong></td><td><strong>Paling Cepat</strong></td><td>Telepon kaleng/benang, menempelkan telinga di meja kayu yang diketuk</td></tr>
+              <tr><td><strong>Benda Cair</strong></td><td>Sedang</td><td>Mendengar bunyi batu dibenturkan di dalam air, komunikasi lumba-lumba</td></tr>
+              <tr><td><strong>Gas (Udara)</strong></td><td><strong>Paling Lambat</strong></td><td>Mendengar suara teman berbicara, suara lonceng sekolah</td></tr>
+              <tr><td><strong>Ruang Hampa</strong></td><td><strong>Tidak Merambat</strong></td><td>Di luar angkasa astronot memakai radio karena tidak ada udara</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Materi 5 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">5</span>Pemantulan, Penyerapan, & Frekuensi Bunyi</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <h4>1. Pemantulan Bunyi (Refleksi) — pada permukaan keras & rata:</h4>
+          <ul>
+            <li><strong>Gaung (Kerdam):</strong> Bunyi pantul terdengar <em>hampir bersamaan</em> dengan bunyi asli sehingga suara tidak jelas (terjadi di ruangan sempit/aula kosong tanpa peredam).</li>
+            <li><strong>Gema:</strong> Bunyi pantul terdengar jelas <em>setelah</em> bunyi asli selesai diucapkan (terjadi di tebing, gua, lembah).</li>
+          </ul>
+          <h4>2. Penyerapan Bunyi (Absorpsi) — pada benda lunak & berpori:</h4>
+          <ul>
+            <li>Bahan penyerap bunyi: <strong>busa, karpet, kain gorden, gabus, kapas, wol</strong>. Dipasang di bioskop & studio rekaman untuk mencegah gaung.</li>
+          </ul>
+          <h4>3. Frekuensi & Amplitudo:</h4>
+          <table>
+            <thead>
+              <tr><th>Jenis Frekuensi</th><th>Rentang</th><th>Keterangan / Contoh</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Infrasonik</strong></td><td>&lt; 20 Hz</td><td>Didengar gajah, jangkrik, anjing</td></tr>
+              <tr><td><strong>Audiosonik</strong></td><td><strong>20 Hz – 20.000 Hz</strong></td><td><strong>Rentang yang dapat didengar manusia normal</strong></td></tr>
+              <tr><td><strong>Ultrasonik</strong></td><td>&gt; 20.000 Hz</td><td>Didengar kelelawar & lumba-lumba; digunakan pada USG & SONAR</td></tr>
+            </tbody>
+          </table>
+          <div class="tip-box">
+            <strong>Kunci Bedakan:</strong> <strong>Frekuensi</strong> menentukan <em>tinggi-rendah nada</em>; <strong>Amplitudo</strong> menentukan <em>kuat-lemah bunyi</em>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 6 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">6</span>Bagian-Bagian Telinga & Fungsinya</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <table>
+            <thead>
+              <tr><th>Bagian</th><th>Organ</th><th>Fungsi Utama</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Telinga Luar</strong></td><td>Daun telinga & saluran telinga</td><td>Menangkap gelombang bunyi dan menyalurkannya ke gendang telinga</td></tr>
+              <tr><td><strong>Telinga Tengah</strong></td><td>Gendang telinga, 3 tulang pendengaran (martil, landasan, sanggurdi), saluran Eustachius</td><td>Gendang telinga bergetar; 3 tulang memperkuat & meneruskan getaran; Eustachius menyeimbangkan tekanan udara</td></tr>
+              <tr><td><strong>Telinga Dalam</strong></td><td>Koklea (rumah siput), saluran setengah lingkaran, saraf pendengaran</td><td>Koklea mengubah getaran jadi sinyal listrik; saluran setengah lingkaran mengatur keseimbangan tubuh; saraf mengirim sinyal ke otak</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Materi 7 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">7</span>Proses Mendengar & Menjaga Kesehatan Telinga</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <h4>5 Tahap Proses Mendengar pada Manusia:</h4>
+          <div class="flow-box">
+            <div class="flow-part"><span>Daun telinga menangkap gelombang bunyi lalu meneruskannya melalui saluran telinga.</span><span class="flow-tag">1. Penangkapan Bunyi</span></div>
+            <div class="flow-part"><span>Gelombang bunyi mengenai dan menggetarkan gendang telinga (membran timpani).</span><span class="flow-tag">2. Penggetaran Gendang</span></div>
+            <div class="flow-part"><span>Tulang martil, landasan, dan sanggurdi memperkuat & meneruskan getaran ke koklea.</span><span class="flow-tag">3. Penerusan ke Koklea</span></div>
+            <div class="flow-part"><span>Cairan dan sel rambut halus di dalam koklea mengubah getaran menjadi sinyal listrik.</span><span class="flow-tag">4. Jadi Sinyal Listrik</span></div>
+            <div class="flow-part"><span>Saraf pendengaran mengirim sinyal listrik ke otak sehingga kita mengenali suara.</span><span class="flow-tag">5. Pemahaman Otak</span></div>
+          </div>
+          <h4>Cara Menjaga Kesehatan Telinga:</h4>
+          <ul>
+            <li>Hindari suara terlalu keras/bising dan batasi volume <em>earphone</em>.</li>
+            <li>Jangan mengorek telinga terlalu dalam dengan benda keras/tajam (bisa merobek gendang telinga).</li>
+            <li>Bersihkan daun telinga secara lembut dan teratur, serta periksa ke dokter THT bila sakit.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 8 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">8</span>Manfaat Bunyi & Kartu Hafalan Istilah Penting (Klik Kartu!)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <ul>
+            <li><strong>Bidang Komunikasi:</strong> Berbicara, telepon, radio, bel sekolah, alarm bahaya, sirine ambulans/pemadam kebakaran.</li>
+            <li><strong>Bidang Medis:</strong> <strong>USG (Ultrasonografi)</strong> memeriksa organ dalam & janin; <strong>Stetoskop</strong> mendengar detak jantung & paru-paru.</li>
+            <li><strong>Bidang Kelautan & Industri:</strong> <strong>SONAR</strong> mengukur kedalaman laut & mendeteksi ikan; deteksi retakan logam.</li>
+            <li><strong>Bidang Seni & Hiburan:</strong> Permainan alat musik (gitar, gendang, angklung, seruling).</li>
+          </ul>
+          <h4>Kartu Hafalan Istilah IPA (Klik untuk melihat arti!):</h4>
+          <div class="flashcard-grid">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Evaporasi</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Penguapan air dari laut/sungai akibat panas matahari</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Kondensasi</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Pengembunan uap air di atmosfer membentuk awan</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Presipitasi</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Jatuhnya air dari awan ke bumi (hujan, salju, es)</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Infiltrasi</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Penyerapan air hujan ke dalam tanah menjadi air tanah</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Biopori</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Lubang resapan buatan untuk membantu air hujan meresap ke tanah</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Gema vs Gaung</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Gema: pantulan jelas setelah suara asli. Gaung: bersamaan sehingga tidak jelas</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Koklea</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Rumah siput di telinga dalam; mengubah getaran menjadi sinyal listrik</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">USG & SONAR</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Teknologi ultrasonik: USG untuk cek janin/organ; SONAR untuk ukur kedalaman laut</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KUIS INTERAKTIF -->
+    <section id="tab-kuis" class="section">
+      <div class="card">
+        <div class="quiz-controls">
+          <div class="control-group">
+            <label for="topicFilter" style="font-weight:700;font-size:0.9rem;">Topik:</label>
+            <select id="topicFilter" onchange="applyFilter()">
+              <option value="all">Semua Topik (40 Soal)</option>
+              <option value="1">1. Siklus Air (5 Soal)</option>
+              <option value="2">2. Peran Air dalam Kehidupan (5 Soal)</option>
+              <option value="3">3. Menjaga Ketersediaan Air Bersih (5 Soal)</option>
+              <option value="4">4. Sumber & Perambatan Bunyi (5 Soal)</option>
+              <option value="5">5. Pemantulan, Penyerapan & Frekuensi (5 Soal)</option>
+              <option value="6">6. Bagian-Bagian Telinga (5 Soal)</option>
+              <option value="7">7. Proses Mendengar & Kesehatan Telinga (5 Soal)</option>
+              <option value="8">8. Manfaat Bunyi bagi Kehidupan (5 Soal)</option>
+            </select>
+
+            <label for="modeSelect" style="font-weight:700;font-size:0.9rem;">Mode:</label>
+            <select id="modeSelect" onchange="changeMode()">
+              <option value="belajar">Mode Belajar (Langsung Cek)</option>
+              <option value="ujian">Mode Ujian (Nilai di Akhir)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <button class="btn btn-outline" onclick="shuffleQuestions()">🔀 Acak Soal</button>
+            <button class="btn btn-outline" onclick="resetQuiz()">🔄 Reset</button>
+            <button class="btn btn-success" id="finishBtn" onclick="finishExam()">✅ Selesai & Lihat Nilai</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill"><div class="label">Soal</div><div class="val" id="statPos">1 / 40</div></div>
+        <div class="stat-pill"><div class="label">Terjawab</div><div class="val" id="statAnswered">0 / 40</div></div>
+        <div class="stat-pill"><div class="label">Benar</div><div class="val" id="statCorrect" style="color:var(--success)">0</div></div>
+        <div class="stat-pill"><div class="label">Nilai Sementara</div><div class="val" id="statScore">0</div></div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="result-banner" id="resultBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-weight:700;color:var(--primary-dark);">Hasil Latihan Ujian IPA Kamu</div>
+            <div class="score-big" id="finalScoreText">0 / 100</div>
+            <div id="finalGradeMsg" style="font-weight:600;margin-top:4px;"></div>
+          </div>
+          <button class="btn btn-primary" onclick="resetQuiz()">Coba Latihan Lagi</button>
+        </div>
+        <div class="topic-recap-grid" id="topicRecapGrid"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card" id="questionCard">
+          <div class="topic-chip" id="qTopic"></div>
+          <div id="qPassageWrap"></div>
+          <p class="q-text" id="qText"></p>
+          <div class="options-list" id="optionsList"></div>
+          <div class="explanation-box" id="explanationBox"></div>
+          <div class="q-nav-footer">
+            <button class="btn btn-outline" id="prevBtn" onclick="moveQuestion(-1)">← Sebelumnya</button>
+            <span id="qCounterFooter" style="font-weight:700;color:var(--muted);font-size:0.9rem;"></span>
+            <button class="btn btn-primary" id="nextBtn" onclick="moveQuestion(1)">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div style="font-weight:800;font-size:0.98rem;">Navigasi Nomor Soal</div>
+          <div class="num-grid" id="numGrid"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1;"></i> Belum</span>
+            <span><i class="dot" style="background:var(--primary-soft);border:1px solid var(--primary);"></i> Dijawab</span>
+            <span><i class="dot" style="background:var(--success-bg);border:1px solid var(--success);"></i> Benar</span>
+            <span><i class="dot" style="background:var(--danger-bg);border:1px solid var(--danger);"></i> Salah</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: SEMUA SOAL & PEMBAHASAN -->
+    <section id="tab-pembahasan" class="section">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;">Daftar Lengkap 40 Soal & Pembahasan IPA</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Cocok untuk dibaca ulang bersama orang tua atau dicetak.</p>
+        </div>
+        <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      </div>
+      <div id="allReviewContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = {
+      1: "1. Siklus Air",
+      2: "2. Peran Air dalam Kehidupan",
+      3: "3. Menjaga Ketersediaan Air Bersih",
+      4: "4. Sumber & Perambatan Bunyi",
+      5: "5. Pemantulan, Penyerapan & Frekuensi",
+      6: "6. Bagian-Bagian Telinga",
+      7: "7. Proses Mendengar & Kesehatan Telinga",
+      8: "8. Manfaat Bunyi bagi Kehidupan"
+    };
+
+    const QUESTIONS = [
+      // 1. Siklus Air (1-5)
+      {
+        id: 1, topic: 1,
+        passage: "",
+        question: "Proses penguapan air dari laut, sungai, dan danau ke atmosfer akibat panas sinar matahari disebut ...",
+        options: ["Kondensasi", "Evaporasi", "Presipitasi", "Infiltrasi"],
+        answer: 1,
+        explanation: "Evaporasi adalah proses berubahnya air di permukaan bumi menjadi uap air karena pemanasan oleh sinar matahari."
+      },
+      {
+        id: 2, topic: 1,
+        passage: "",
+        question: "Uap air yang naik ke lapisan atmosfer bersuhu dingin akan berubah menjadi titik-titik air membentuk awan. Proses ini disebut ...",
+        options: ["Evaporasi", "Infiltrasi", "Kondensasi", "Transpirasi"],
+        answer: 2,
+        explanation: "Kondensasi (pengembunan) adalah proses pendinginan uap air di atmosfer sehingga berubah kembali menjadi titik-titik air pembentuk awan."
+      },
+      {
+        id: 3, topic: 1,
+        passage: "",
+        question: "Urutan tahapan siklus air yang tepat mulai dari penguapan hingga air meresap ke dalam tanah adalah ...",
+        options: [
+          "Kondensasi → Evaporasi → Presipitasi → Infiltrasi",
+          "Evaporasi → Presipitasi → Kondensasi → Infiltrasi",
+          "Evaporasi → Kondensasi → Presipitasi → Infiltrasi",
+          "Presipitasi → Kondensasi → Evaporasi → Infiltrasi"
+        ],
+        answer: 2,
+        explanation: "Urutan siklus air yang benar adalah Evaporasi (penguapan) → Kondensasi (pembentukan awan) → Presipitasi (hujan) → Infiltrasi (penyerapan ke tanah)."
+      },
+      {
+        id: 4, topic: 1,
+        passage: "",
+        question: "Peristiwa jatuhnya titik-titik air dari awan ke permukaan bumi dalam bentuk hujan, salju, atau es disebut ...",
+        options: ["Presipitasi", "Evaporasi", "Infiltrasi", "Kondensasi"],
+        answer: 0,
+        explanation: "Presipitasi terjadi ketika titik-titik air di awan sudah terlalu berat sehingga jatuh ke bumi sebagai hujan, salju, atau hujan es."
+      },
+      {
+        id: 5, topic: 1,
+        passage: "",
+        question: "Meskipun air di bumi digunakan setiap hari oleh jutaan makhluk hidup, jumlah air di bumi secara keseluruhan tidak habis karena ...",
+        options: [
+          "Air dibuat terus-menerus oleh pabrik",
+          "Air mengalami perputaran terus-menerus dalam siklus air",
+          "Air laut selalu berubah sendiri menjadi air minum",
+          "Air hujan berasal dari planet lain"
+        ],
+        answer: 1,
+        explanation: "Siklus air membuat air terus berputar dari bumi ke atmosfer dan kembali lagi ke bumi sehingga jumlah total air di bumi relatif tetap."
+      },
+
+      // 2. Peran Air dalam Kehidupan (6-10)
+      {
+        id: 6, topic: 2,
+        passage: "",
+        question: "Berikut ini yang merupakan pemanfaatan air dalam bidang pertanian adalah ...",
+        options: [
+          "Memutar turbin pada pembangkit listrik",
+          "Mengairi sawah dan ladang melalui sistem irigasi",
+          "Mencuci peralatan rumah tangga di dapur",
+          "Menjadi jalur pelayaran kapal penumpang"
+        ],
+        answer: 1,
+        explanation: "Di bidang pertanian, air berperan penting untuk mengairi sawah dan ladang (irigasi) agar tanaman dapat tumbuh subur."
+      },
+      {
+        id: 7, topic: 2,
+        passage: "",
+        question: "Aliran air yang deras dari bendungan dapat dimanfaatkan manusia untuk menggerakkan turbin pada ...",
+        options: [
+          "Pembangkit Listrik Tenaga Surya (PLTS)",
+          "Pembangkit Listrik Tenaga Angin (PLTB)",
+          "Pembangkit Listrik Tenaga Air (PLTA)",
+          "Pembangkit Listrik Tenaga Uap (PLTU)"
+        ],
+        answer: 2,
+        explanation: "PLTA memanfaatkan energi gerak dari aliran air yang deras untuk memutar turbin sehingga menghasilkan listrik."
+      },
+      {
+        id: 8, topic: 2,
+        passage: "",
+        question: "Bagi tumbuhan, peran utama air selain mengangkut zat hara dari dalam tanah adalah membantu proses ...",
+        options: ["Penguapan awan", "Fotosintesis", "Pemantulan bunyi", "Pelapukan batu"],
+        answer: 1,
+        explanation: "Tumbuhan memerlukan air, karbon dioksida, dan cahaya matahari untuk melakukan fotosintesis (membuat makanan sendiri)."
+      },
+      {
+        id: 9, topic: 2,
+        passage: "",
+        question: "Berikut ini yang termasuk peran air bagi hewan adalah ...",
+        options: [
+          "Sebagai bahan bakar kendaraan",
+          "Sebagai bahan pembuatan plastik",
+          "Sebagai air minum dan tempat hidup (habitat)",
+          "Sebagai alat untuk memantulkan gelombang bunyi di udara"
+        ],
+        answer: 2,
+        explanation: "Hewan membutuhkan air untuk minum, membersihkan tubuh, serta sebagai habitat bagi hewan air seperti ikan, udang, dan paus."
+      },
+      {
+        id: 10, topic: 2,
+        passage: "",
+        question: "Jika terjadi kekeringan panjang sehingga sungai dan sumur mengering, dampak yang paling mungkin terjadi bagi kehidupan manusia adalah ...",
+        options: [
+          "Hasil panen padi meningkat drastis",
+          "Kesulitan mendapatkan air bersih dan gagal panen",
+          "Jumlah ikan air tawar bertambah banyak",
+          "Ketersediaan energi listrik dari PLTA semakin melimpah"
+        ],
+        answer: 1,
+        explanation: "Kekeringan menyebabkan berkurangnya pasokan air bersih untuk minum/MCK, matinya tanaman pertanian (gagal panen), dan berkurangnya debit air PLTA."
+      },
+
+      // 3. Upaya Menjaga Ketersediaan Air Bersih (11-15)
+      {
+        id: 11, topic: 3,
+        passage: "",
+        question: "Perilaku menghemat air bersih yang tepat saat berada di rumah adalah ...",
+        options: [
+          "Membiarkan keran menyala terus saat menyikat gigi",
+          "Mencuci sepeda setiap hari dengan selang air bertekanan tinggi",
+          "Menutup keran saat menyabuni tangan dan segera memperbaiki keran yang bocor",
+          "Menggunakan air minum kemasan untuk menyiram halaman"
+        ],
+        answer: 2,
+        explanation: "Menutup keran saat tidak mengalirkan air dan memperbaiki kebocoran pipa/keran adalah langkah nyata menghemat air bersih."
+      },
+      {
+        id: 12, topic: 3,
+        passage: "",
+        question: "Pembuatan lubang resapan biopori di halaman rumah atau sekolah bertujuan untuk ...",
+        options: [
+          "Mempercepat aliran air hujan langsung ke jalan raya",
+          "Membantu air hujan meresap ke dalam tanah untuk menambah cadangan air tanah",
+          "Menampung sampah plastik agar tidak terlihat",
+          "Mencegah tanaman tumbuh di halaman"
+        ],
+        answer: 1,
+        explanation: "Lubang resapan biopori memperbesar daya serap tanah terhadap air hujan sehingga cadangan air tanah terjaga dan risiko banjir berkurang."
+      },
+      {
+        id: 13, topic: 3,
+        passage: "",
+        question: "Kegiatan manusia yang dapat mengganggu proses penyerapan air (infiltrasi) ke dalam tanah adalah ...",
+        options: [
+          "Menanam pohon di sekitar rumah",
+          "Membuat taman rumput di halaman sekolah",
+          "Menutup seluruh permukaan tanah dengan beton dan aspal",
+          "Membuat sumur resapan di pekarangan"
+        ],
+        answer: 2,
+        explanation: "Beton dan aspal bersifat kedap air sehingga air hujan tidak dapat meresap ke dalam tanah dan justru memicu banjir."
+      },
+      {
+        id: 14, topic: 3,
+        passage: "",
+        question: "Mengapa reboisasi (penanaman kembali hutan yang gundul) sangat penting untuk menjaga ketersediaan air bersih?",
+        options: [
+          "Karena daun pohon menghasilkan air laut",
+          "Karena akar pohon mampu menahan dan menyimpan cadangan air di dalam tanah",
+          "Karena pohon mencegah terjadinya penguapan air laut",
+          "Karena batang pohon mengubah air asin menjadi air tawar"
+        ],
+        answer: 1,
+        explanation: "Akar-akar pohon membantu menggemburkan tanah dan menahan air hujan agar meresap menjadi cadangan air tanah, sehingga mata air tetap mengalir saat kemarau."
+      },
+      {
+        id: 15, topic: 3,
+        passage: "Siswa kelas 5 membuat alat penyaring air keruh sederhana menggunakan botol plastik bekas yang diisi beberapa lapisan bahan alami.",
+        question: "Susunan bahan yang tepat digunakan untuk menyaring kotoran dan menjernihkan air keruh pada percobaan tersebut adalah ...",
+        options: [
+          "Garam, gula, dan tepung",
+          "Minyak goreng, sabun, dan pasir",
+          "Kerikil, pasir, arang, ijuk, dan kapas",
+          "Kertas tisu, lem, dan potongan plastik"
+        ],
+        answer: 2,
+        explanation: "Susunan kerikil, pasir, ijuk, arang (menyerap bau/warna), dan kapas/kain mampu menyaring partikel kotoran sehingga air keruh menjadi lebih jernih."
+      },
+
+      // 4. Sumber & Perambatan Bunyi (16-20)
+      {
+        id: 16, topic: 4,
+        passage: "",
+        question: "Semua bunyi yang kita dengar di sekitar kita berasal dari benda yang ...",
+        options: ["Diam di tempat", "Bergetar", "Berwarna cerah", "Berukuran sangat besar"],
+        answer: 1,
+        explanation: "Sumber bunyi adalah setiap benda yang bergetar. Getaran tersebut menghasilkan gelombang bunyi yang merambat ke telinga kita."
+      },
+      {
+        id: 17, topic: 4,
+        passage: "",
+        question: "Urutan kecepatan perambatan bunyi dari yang PALING CEPAT ke yang PALING LAMBAT adalah ...",
+        options: [
+          "Gas → Cair → Padat",
+          "Cair → Padat → Gas",
+          "Padat → Cair → Gas",
+          "Padat → Gas → Cair"
+        ],
+        answer: 2,
+        explanation: "Bunyi merambat paling cepat pada benda padat (karena partikelnya paling rapat), lalu benda cair, dan paling lambat pada gas/udara."
+      },
+      {
+        id: 18, topic: 4,
+        passage: "Dua orang siswa bermain telepon kaleng yang dihubungkan dengan seutas benang yang tegang. Saat satu siswa berbicara di salah satu kaleng, siswa lainnya dapat mendengar suaranya dengan jelas.",
+        question: "Percobaan telepon kaleng tersebut membuktikan bahwa bunyi dapat merambat melalui ...",
+        options: ["Benda padat", "Benda cair", "Ruang hampa", "Cahaya matahari"],
+        answer: 0,
+        explanation: "Getaran suara merambat melalui kaleng dan benang yang merupakan benda padat menuju telinga pendengar."
+      },
+      {
+        id: 19, topic: 4,
+        passage: "",
+        question: "Mengapa para astronot di luar angkasa tidak dapat saling mendengar suara secara langsung tanpa bantuan alat komunikasi radio?",
+        options: [
+          "Karena suhu di luar angkasa terlalu panas",
+          "Karena luar angkasa merupakan ruang hampa yang tidak memiliki medium perantara bunyi",
+          "Karena telinga astronot tidak dapat bergetar di luar angkasa",
+          "Karena gelombang bunyi memantul terlalu keras di luar angkasa"
+        ],
+        answer: 1,
+        explanation: "Bunyi adalah gelombang mekanik yang membutuhkan medium untuk merambat. Luar angkasa adalah ruang hampa udara sehingga bunyi tidak dapat merambat di sana."
+      },
+      {
+        id: 20, topic: 4,
+        passage: "Bima mengetuk dua buah batu di dalam ember berisi air lalu mendekatkan telinganya ke permukaan air, dan suara ketukan batu tetap terdengar.",
+        question: "Peristiwa tersebut menunjukkan bahwa bunyi dapat merambat melalui ...",
+        options: ["Benda padat", "Benda cair", "Ruang hampa", "Benda lunak"],
+        answer: 1,
+        explanation: "Getaran dari ketukan batu merambat melalui air (benda cair) hingga mencapai telinga kita."
+      },
+
+      // 5. Pemantulan, Penyerapan & Frekuensi Bunyi (21-25)
+      {
+        id: 21, topic: 5,
+        passage: "Saat berteriak di depan tebing yang jauh atau di lembah pegunungan, kita mendengar suara pantulan yang jelas setelah suara asli selesai diucapkan.",
+        question: "Peristiwa pemantulan bunyi tersebut disebut ...",
+        options: ["Gaung", "Gema", "Penyerapan bunyi", "Resonansi"],
+        answer: 1,
+        explanation: "Gema adalah bunyi pantul yang terdengar jelas setelah bunyi asli selesai karena jarak dinding pemantul cukup jauh."
+      },
+      {
+        id: 22, topic: 5,
+        passage: "",
+        question: "Bunyi pantul yang terdengar hampir bersamaan dengan bunyi asli sehingga mengganggu kejelasan suara di dalam aula kosong disebut ...",
+        options: ["Gema", "Ultrasonik", "Gaung (kerdam)", "Infrasonik"],
+        answer: 2,
+        explanation: "Gaung terjadi di ruangan tertutup/sempit tanpa peredam, di mana bunyi pantul datang sebelum bunyi asli selesai diucapkan."
+      },
+      {
+        id: 23, topic: 5,
+        passage: "",
+        question: "Untuk mencegah terjadinya gaung di dalam studio rekaman dan bioskop, dinding ruangan dilapisi bahan penyerap bunyi, yaitu benda yang bersifat lunak seperti ...",
+        options: [
+          "Kaca, besi, dan marmer",
+          "Busa, karpet, gorden, dan gabus",
+          "Keramik, seng, dan batu bata",
+          "Aluminium, baja, dan kayu keras"
+        ],
+        answer: 1,
+        explanation: "Benda lunak dan berpori (busa, karpet, gorden, gabus, wol) dapat menyerap gelombang bunyi sehingga mencegah terjadinya gaung."
+      },
+      {
+        id: 24, topic: 5,
+        passage: "",
+        question: "Manusia normal dapat mendengar gelombang bunyi pada rentang frekuensi audiosonik, yaitu ...",
+        options: [
+          "Kurang dari 20 Hz",
+          "20 Hz sampai 20.000 Hz",
+          "Lebih dari 20.000 Hz",
+          "100 Hz sampai 1.000 Hz"
+        ],
+        answer: 1,
+        explanation: "Frekuensi audiosonik (20 Hz – 20.000 Hz) adalah rentang frekuensi bunyi yang dapat didengar oleh telinga manusia normal."
+      },
+      {
+        id: 25, topic: 5,
+        passage: "",
+        question: "Tinggi atau rendahnya nada suatu bunyi ditentukan oleh ..., sedangkan kuat atau lemahnya bunyi ditentukan oleh ...",
+        options: [
+          "Amplitudo; frekuensi",
+          "Frekuensi; amplitudo",
+          "Medium; warna benda",
+          "Gema; gaung"
+        ],
+        answer: 1,
+        explanation: "Semakin besar frekuensi (banyaknya getaran per detik), semakin tinggi nada bunyinya. Semakin besar amplitudo (simpangan getaran), semakin kuat/keras bunyinya."
+      },
+
+      // 6. Bagian-Bagian Telinga (26-30)
+      {
+        id: 26, topic: 6,
+        passage: "",
+        question: "Bagian telinga luar yang berbentuk seperti corong dan berfungsi menangkap serta mengumpulkan gelombang bunyi adalah ...",
+        options: ["Koklea", "Gendang telinga", "Daun telinga", "Tulang martil"],
+        answer: 2,
+        explanation: "Daun telinga terletak di bagian luar dan berfungsi menangkap gelombang bunyi dari lingkungan lalu mengarahkannya ke saluran telinga."
+      },
+      {
+        id: 27, topic: 6,
+        passage: "",
+        question: "Di dalam telinga tengah terdapat tiga tulang pendengaran yang berfungsi memperkuat dan meneruskan getaran dari gendang telinga ke koklea, yaitu ...",
+        options: [
+          "Tulang pipa, tulang pipih, dan tulang pendek",
+          "Tulang martil, tulang landasan, dan tulang sanggurdi",
+          "Tulang rawan, tulang keras, dan tulang tengkorak",
+          "Tulang daun, tulang rusuk, dan tulang belakang"
+        ],
+        answer: 1,
+        explanation: "Tiga tulang pendengaran di telinga tengah adalah tulang martil (maleus), tulang landasan (inkus), dan tulang sanggurdi (stapes)."
+      },
+      {
+        id: 28, topic: 6,
+        passage: "",
+        question: "Bagian telinga dalam yang berbentuk seperti rumah siput dan berisi cairan serta sel rambut halus untuk mengubah getaran menjadi sinyal listrik adalah ...",
+        options: ["Gendang telinga", "Saluran Eustachius", "Koklea", "Daun telinga"],
+        answer: 2,
+        explanation: "Koklea (rumah siput) di telinga dalam memiliki cairan dan sel-sel rambut halus yang mengubah getaran bunyi menjadi sinyal listrik."
+      },
+      {
+        id: 29, topic: 6,
+        passage: "",
+        question: "Bagian telinga yang berfungsi menghubungkan telinga tengah dengan rongga mulut/tenggorokan untuk menyeimbangkan tekanan udara di dalam telinga adalah ...",
+        options: [
+          "Saluran Eustachius",
+          "Saluran setengah lingkaran",
+          "Saraf pendengaran",
+          "Membran timpani"
+        ],
+        answer: 0,
+        explanation: "Saluran Eustachius berfungsi menjaga agar tekanan udara di dalam telinga tengah tetap seimbang dengan tekanan udara luar."
+      },
+      {
+        id: 30, topic: 6,
+        passage: "",
+        question: "Selain sebagai alat pendengaran, telinga dalam juga memiliki bagian yang berfungsi sebagai alat keseimbangan tubuh, yaitu ...",
+        options: [
+          "Daun telinga",
+          "Gendang telinga",
+          "Saluran setengah lingkaran",
+          "Tulang sanggurdi"
+        ],
+        answer: 2,
+        explanation: "Saluran setengah lingkaran (kanalis semisirkularis) di telinga dalam berperan menjaga keseimbangan posisi tubuh kita."
+      },
+
+      // 7. Proses Mendengar & Kesehatan Telinga (31-35)
+      {
+        id: 31, topic: 7,
+        passage: "",
+        question: "Setelah gelombang bunyi ditangkap oleh daun telinga dan melewati saluran telinga, bagian pertama yang bergetar adalah ...",
+        options: ["Koklea", "Gendang telinga", "Saraf pendengaran", "Otak"],
+        answer: 1,
+        explanation: "Gelombang bunyi dari saluran telinga akan mengenai dan menggetarkan gendang telinga (membran timpani)."
+      },
+      {
+        id: 32, topic: 7,
+        passage: "",
+        question: "Urutan proses mendengar pada manusia yang BENAR adalah ...",
+        options: [
+          "Daun telinga → koklea → gendang telinga → tulang pendengaran → saraf pendengaran → otak",
+          "Daun telinga → gendang telinga → tulang pendengaran → koklea → saraf pendengaran → otak",
+          "Gendang telinga → daun telinga → tulang pendengaran → otak → koklea",
+          "Daun telinga → tulang pendengaran → gendang telinga → saraf pendengaran → koklea → otak"
+        ],
+        answer: 1,
+        explanation: "Urutan 5 tahap mendengar: (1) Penangkapan bunyi oleh daun & saluran telinga → (2) Penggetaran gendang telinga → (3) Penerusan getaran oleh tulang pendengaran ke koklea → (4) Pengubahan getaran jadi sinyal listrik di koklea → (5) Pengiriman via saraf pendengaran untuk dipahami otak."
+      },
+      {
+        id: 33, topic: 7,
+        passage: "",
+        question: "Bagian yang bertugas mengirimkan sinyal listrik dari koklea menuju otak agar kita dapat mengenali arti suatu suara adalah ...",
+        options: ["Tulang martil", "Saluran telinga", "Saraf pendengaran", "Daun telinga"],
+        answer: 2,
+        explanation: "Sinyal listrik (impuls saraf) yang dihasilkan sel rambut di koklea dikirim ke otak melalui saraf pendengaran."
+      },
+      {
+        id: 34, topic: 7,
+        passage: "",
+        question: "Berikut ini yang merupakan kebiasaan BAIK untuk menjaga kesehatan telinga adalah ...",
+        options: [
+          "Mendengarkan musik dengan earphone pada volume maksimal selama berjam-jam",
+          "Membersihkan telinga bagian dalam menggunakan peniti atau benda tajam",
+          "Menghindari suara terlalu bising dan membersihkan daun telinga secara lembut",
+          "Membiarkan air kotor masuk ke telinga tanpa dikeringkan"
+        ],
+        answer: 2,
+        explanation: "Melindungi telinga dari kebisingan dan membersihkan bagian luar telinga secara lembut menjaga gendang telinga dan sel rambut koklea tetap sehat."
+      },
+      {
+        id: 35, topic: 7,
+        passage: "",
+        question: "Mengapa kita dilarang mengorek telinga terlalu dalam menggunakan benda keras atau tajam?",
+        options: [
+          "Karena dapat membuat daun telinga menjadi lebih lebar",
+          "Karena dapat melukai dan merobek gendang telinga sehingga mengganggu pendengaran",
+          "Karena dapat mengubah frekuensi bunyi di udara",
+          "Karena dapat mempercepat pertumbuhan tulang pendengaran"
+        ],
+        answer: 1,
+        explanation: "Gendang telinga adalah selaput tipis yang sangat sensitif; mengorek terlalu dalam dapat merobeknya dan menyebabkan gangguan pendengaran bahkan infeksi."
+      },
+
+      // 8. Manfaat Bunyi bagi Kehidupan (36-40)
+      {
+        id: 36, topic: 8,
+        passage: "",
+        question: "Di bidang medis (kesehatan), gelombang bunyi ultrasonik dimanfaatkan pada alat USG (Ultrasonografi) untuk ...",
+        options: [
+          "Mengukur suhu tubuh pasien yang demam",
+          "Melihat organ dalam tubuh dan memeriksa perkembangan janin dalam kandungan",
+          "Mengukur tekanan darah pasien",
+          "Memotong tulang yang patah saat operasi"
+        ],
+        answer: 1,
+        explanation: "USG memanfaatkan pemantulan gelombang ultrasonik yang aman untuk menampilkan citra organ dalam tubuh dan perkembangan janin."
+      },
+      {
+        id: 37, topic: 8,
+        passage: "",
+        question: "Teknologi SONAR pada kapal laut memanfaatkan pemantulan gelombang bunyi ultrasonik untuk ...",
+        options: [
+          "Mempercepat laju baling-baling kapal",
+          "Mengukur kedalaman laut dan mendeteksi kawanan ikan atau benda di bawah air",
+          "Mengubah air laut menjadi air tawar",
+          "Menerangi permukaan laut saat malam hari"
+        ],
+        answer: 1,
+        explanation: "SONAR (Sound Navigation and Ranging) memancarkan gelombang bunyi ke dasar laut dan menghitung waktu pantulnya untuk menentukan kedalaman laut atau mendeteksi objek/ikan."
+      },
+      {
+        id: 38, topic: 8,
+        passage: "",
+        question: "Berikut ini yang merupakan contoh pemanfaatan bunyi dalam bidang komunikasi dan peringatan bahaya adalah ...",
+        options: [
+          "Mesin cuci dan kipas angin",
+          "Sirine ambulans, bel sekolah, telepon, dan alarm kebakaran",
+          "Lampu lalu lintas dan cermin spion",
+          "Kompor gas dan kulkas"
+        ],
+        answer: 1,
+        explanation: "Telepon, radio, bel sekolah, sirine ambulans, dan alarm memanfaatkan bunyi untuk menyampaikan pesan atau peringatan dengan cepat."
+      },
+      {
+        id: 39, topic: 8,
+        passage: "",
+        question: "Hewan yang memanfaatkan gelombang ultrasonik dan pantulannya (ekolokasi) untuk mencari mangsa serta terbang di kegelapan malam adalah ...",
+        options: ["Gajah dan sapi", "Kelelawar", "Ayam dan bebek", "Kura-kura"],
+        answer: 1,
+        explanation: "Kelelawar (serta lumba-lumba di laut) memancarkan gelombang ultrasonik (> 20.000 Hz) dan menangkap pantulannya untuk mengetahui letak benda dan mangsa."
+      },
+      {
+        id: 40, topic: 8,
+        passage: "",
+        question: "Alat medis sederhana yang digunakan dokter untuk mendengarkan detak jantung dan suara pernapasan paru-paru pasien dengan memanfaatkan perambatan bunyi adalah ...",
+        options: ["Termometer", "Stetoskop", "Mikroskop", "Teleskop"],
+        answer: 1,
+        explanation: "Stetoskop menangkap getaran suara dari jantung dan paru-paru pasien lalu merambatkannya melalui selang hingga terdengar jelas di telinga dokter."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let userAnswers = {}; // key: question.id, value: option index
+    let mode = "belajar"; // 'belajar' | 'ujian'
+    let examFinished = false;
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+      if (tabName === "kuis") renderQuiz();
+    }
+
+    function toggleMateri(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    function toggleAllMateri(open) {
+      document.querySelectorAll(".materi-item").forEach(item => {
+        item.classList.toggle("open", open);
+      });
+    }
+
+    function applyFilter() {
+      const val = document.getElementById("topicFilter").value;
+      if (val === "all") {
+        filteredQuestions = [...QUESTIONS];
+      } else {
+        const t = parseInt(val, 10);
+        filteredQuestions = QUESTIONS.filter(q => q.topic === t);
+      }
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function changeMode() {
+      mode = document.getElementById("modeSelect").value;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function shuffleQuestions() {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      filteredQuestions.forEach(q => delete userAnswers[q.id]);
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      saveState();
+      renderQuiz();
+    }
+
+    function selectOption(optIdx) {
+      const q = filteredQuestions[currentIndex];
+      if (mode === "belajar" && userAnswers[q.id] !== undefined) return;
+      if (mode === "ujian" && examFinished) return;
+
+      userAnswers[q.id] = optIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function moveQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < filteredQuestions.length) {
+        currentIndex = next;
+        renderQuiz();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      renderQuiz();
+    }
+
+    function finishExam() {
+      examFinished = true;
+      const total = filteredQuestions.length;
+      let correct = 0;
+      const byTopic = {};
+
+      filteredQuestions.forEach(q => {
+        if (!byTopic[q.topic]) byTopic[q.topic] = { total: 0, correct: 0 };
+        byTopic[q.topic].total++;
+        if (userAnswers[q.id] === q.answer) {
+          correct++;
+          byTopic[q.topic].correct++;
+        }
+      });
+
+      const score = Math.round((correct / total) * 100);
+      document.getElementById("finalScoreText").textContent = `${score} / 100 (${correct} dari ${total} benar)`;
+
+      let msg = "";
+      if (score >= 90) msg = "🌟 Luar biasa! Kamu sudah sangat siap menghadapi ujian IPA!";
+      else if (score >= 75) msg = "👍 Bagus sekali! Tinggal mengulang sedikit topik yang masih salah.";
+      else if (score >= 60) msg = "💪 Cukup baik! Yuk pelajari lagi pembahasan materi di Tab 1.";
+      else msg = "📖 Tetap semangat! Baca lagi ringkasan materi lalu coba latihan ulang ya.";
+      document.getElementById("finalGradeMsg").textContent = msg;
+
+      const recapGrid = document.getElementById("topicRecapGrid");
+      recapGrid.innerHTML = "";
+      Object.keys(byTopic).forEach(tKey => {
+        const item = byTopic[tKey];
+        const ok = item.correct === item.total;
+        const div = document.createElement("div");
+        div.className = "recap-item";
+        div.innerHTML = `<span>${TOPICS[tKey]}</span><strong style="color:${ok ? 'var(--success)' : 'var(--warning)'}">${item.correct}/${item.total}</strong>`;
+        recapGrid.appendChild(div);
+      });
+
+      document.getElementById("resultBanner").classList.add("show");
+      renderQuiz();
+      document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderQuiz() {
+      const total = filteredQuestions.length;
+      const q = filteredQuestions[currentIndex];
+      const chosen = userAnswers[q.id];
+      const reveal = (mode === "belajar" && chosen !== undefined) || examFinished;
+
+      // Stats
+      let answeredCount = 0;
+      let correctCount = 0;
+      filteredQuestions.forEach(item => {
+        if (userAnswers[item.id] !== undefined) {
+          answeredCount++;
+          if (userAnswers[item.id] === item.answer) correctCount++;
+        }
+      });
+
+      document.getElementById("statPos").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("statAnswered").textContent = `${answeredCount} / ${total}`;
+      document.getElementById("statCorrect").textContent = (mode === "belajar" || examFinished) ? correctCount : "-";
+      const scoreNow = Math.round((correctCount / total) * 100);
+      document.getElementById("statScore").textContent = (mode === "belajar" || examFinished) ? scoreNow : "-";
+      document.getElementById("progressFill").style.width = `${(answeredCount / total) * 100}%`;
+
+      // Question content
+      document.getElementById("qTopic").textContent = `Soal #${q.id} • ${TOPICS[q.topic]}`;
+      const passageWrap = document.getElementById("qPassageWrap");
+      passageWrap.innerHTML = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+      document.getElementById("qText").textContent = `${currentIndex + 1}. ${q.question}`;
+
+      // Options
+      const optsEl = document.getElementById("optionsList");
+      optsEl.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (reveal) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add("correct");
+          else if (idx === chosen && chosen !== q.answer) btn.classList.add("wrong");
+        } else if (idx === chosen) {
+          btn.classList.add("selected");
+        }
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optsEl.appendChild(btn);
+      });
+
+      // Explanation
+      const expBox = document.getElementById("explanationBox");
+      if (reveal) {
+        const isCorrect = chosen === q.answer;
+        expBox.className = `explanation-box show ${isCorrect ? "ok" : "err"}`;
+        const statusText = chosen === undefined
+          ? `Belum dijawab • Kunci Jawaban: ${LETTERS[q.answer]}`
+          : (isCorrect ? `✅ Benar! (Jawaban: ${LETTERS[q.answer]})` : `❌ Kurang tepat. Kunci Jawaban: ${LETTERS[q.answer]}`);
+        expBox.innerHTML = `<strong>${statusText}</strong><div style="margin-top:6px;"><strong>Pembahasan:</strong> ${q.explanation}</div>`;
+      } else {
+        expBox.className = "explanation-box";
+        expBox.innerHTML = "";
+      }
+
+      // Footer
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === total - 1;
+      document.getElementById("qCounterFooter").textContent = `Soal ${currentIndex + 1} dari ${total}`;
+
+      // Number Grid
+      const grid = document.getElementById("numGrid");
+      grid.innerHTML = "";
+      filteredQuestions.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.className = "num-btn";
+        b.textContent = i + 1;
+        if (i === currentIndex) b.classList.add("current");
+        const ans = userAnswers[item.id];
+        if (ans !== undefined) {
+          if (mode === "belajar" || examFinished) {
+            b.classList.add(ans === item.answer ? "correct" : "wrong");
+          } else {
+            b.classList.add("answered");
+          }
+        }
+        b.onclick = () => jumpTo(i);
+        grid.appendChild(b);
+      });
+    }
+
+    function renderAllReview() {
+      const container = document.getElementById("allReviewContainer");
+      container.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+        const passageHtml = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+        const optsHtml = q.options.map((o, i) => {
+          const bold = i === q.answer ? "font-weight:700;color:var(--success);" : "";
+          return `<div style="${bold}">${LETTERS[i]}. ${o}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div class="topic-chip">${TOPICS[q.topic]}</div>
+          ${passageHtml}
+          <div style="font-weight:700;margin-bottom:8px;">${idx + 1}. ${q.question}</div>
+          <div style="padding-left:6px;font-size:0.94rem;">${optsHtml}</div>
+          <div class="review-ans">
+            <strong>Kunci Jawaban: ${LETTERS[q.answer]}</strong><br />
+            <strong>Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("ipa_kls5_answers", JSON.stringify(userAnswers));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("ipa_kls5_answers");
+        if (saved) userAnswers = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    loadState();
+    renderAllReview();
+    renderQuiz();
+  </script>
+</body>
+</html>
