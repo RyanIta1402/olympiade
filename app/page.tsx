@@ -50,11 +50,16 @@ export default function Home() {
           </div>
           <ThemeToggle />
         </div>
-        <p className="hero-tag">
-          Pilih kelas dan mata pelajarannya, lalu kerjakan materinya langsung dari
-          HP atau laptop — ringkasan materi, latihan soal, simulasi ujian, dan
-          pembahasan.
-        </p>
+        <div className="hero-tag">
+          <span className="hero-tag-ikon" aria-hidden="true">
+            ✨
+          </span>
+          <p>
+            Pilih kelas dan mata pelajarannya, lalu kerjakan materinya langsung
+            dari HP atau laptop — ringkasan materi, latihan soal, simulasi ujian,
+            dan pembahasan.
+          </p>
+        </div>
       </header>
 
       <MateriBrowser items={materiList} />
