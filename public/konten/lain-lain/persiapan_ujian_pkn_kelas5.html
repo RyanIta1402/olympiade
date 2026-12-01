@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persiapan Ujian Semester Ganjil — PKN Kelas 5</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(29, 78, 216, 0.2);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    /* Materi Accordion */
+    .materi-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .materi-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      width: 100%;
+      background: var(--surface);
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .materi-header:hover { background: var(--primary-soft); }
+    .materi-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+    .materi-title-wrap {
+      display: flex;
+      align-items: center;
+    }
+    .materi-chevron {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .materi-item.open .materi-chevron { transform: rotate(180deg); }
+    .materi-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .materi-item.open .materi-body { display: block; }
+    .materi-body h4 {
+      margin: 14px 0 6px;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+    .materi-body ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    .materi-body li { margin-bottom: 4px; }
+
+    .tip-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .flashcard {
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flashcard:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12);
+    }
+    .flashcard.flipped {
+      background: linear-gradient(135deg, #dcfce7, #ecfdf5);
+      border-color: #86efac;
+    }
+    .flashcard .fc-front {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+    .flashcard .fc-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .flashcard .fc-back {
+      display: none;
+      font-size: 0.9rem;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .flashcard.flipped .fc-front,
+    .flashcard.flipped .fc-hint { display: none; }
+    .flashcard.flipped .fc-back { display: block; }
+
+    /* Visual Box for Environments */
+    .env-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .env-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .env-box h4 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Quiz Controls */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      max-width: 100%;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .stat-pill .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stat-pill .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+
+    .topic-chip {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .q-passage {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+      font-size: 0.96rem;
+      white-space: pre-line;
+    }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.94rem;
+    }
+    .explanation-box.show { display: block; }
+    .explanation-box.ok {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+    .explanation-box.err {
+      background: var(--danger-bg);
+      border: 1.5px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .q-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Number Navigator */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .num-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 7px 0;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s;
+    }
+    .num-btn:hover { border-color: var(--primary); }
+    .num-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+    .num-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .num-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .num-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Result Summary */
+    .result-banner {
+      background: linear-gradient(135deg, #eff6ff, #ecfeff);
+      border: 2px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .result-banner.show { display: block; }
+    .score-big {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+    .topic-recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .recap-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      gap: 8px;
+    }
+
+    /* All Questions Review Tab */
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .review-ans {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--success-bg);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #14532d;
+    }
+
+    @media print {
+      .tabs, .quiz-controls, .no-print { display: none !important; }
+      body { background: #fff; }
+      .section { display: block !important; }
+      #tab-kuis { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">Persiapan Ujian Semester Ganjil • SD Kelas 5</div>
+    <h1>PKN (Pendidikan Pancasila): Pembahasan Materi & 40 Soal Interaktif</h1>
+    <p>Disusun lengkap sesuai 7 Kisi-Kisi Ujian Semester I Pelajaran PKN Kelas 5</p>
+  </header>
+
+  <main class="container">
+    <nav class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('materi', this)">📚 Pembahasan Materi (7 Kisi-Kisi)</button>
+      <button class="tab-btn" onclick="switchTab('kuis', this)">✏️ Latihan 40 Soal Interaktif</button>
+      <button class="tab-btn" onclick="switchTab('pembahasan', this)">📋 Semua Soal & Pembahasan</button>
+    </nav>
+
+    <!-- TAB 1: MATERI -->
+    <section id="tab-materi" class="section active">
+      <div class="materi-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">Ringkasan Materi 7 Kisi-Kisi PKN</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Klik setiap topik untuk membuka penjelasan, tabel ringkasan, dan contohnya.</p>
+        </div>
+        <div class="control-group">
+          <button class="btn btn-outline" onclick="toggleAllMateri(true)">Buka Semua</button>
+          <button class="btn btn-outline" onclick="toggleAllMateri(false)">Tutup Semua</button>
+        </div>
+      </div>
+
+      <!-- Materi 1 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">1</span>Pengertian Norma</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Norma</strong> adalah <strong>aturan, kaidah, atau pedoman berperilaku</strong> yang berlaku dalam kehidupan bermasyarakat, berbangsa, dan bernegara.</p>
+          <h4>Ciri dan Fungsi Norma:</h4>
+          <ul>
+            <li>Bersifat <strong>mengikat</strong> seluruh anggota masyarakat dan berisi <strong>perintah</strong> serta <strong>larangan</strong>.</li>
+            <li>Menciptakan <strong>ketertiban, keamanan, kerukunan, dan kedamaian</strong> bersama.</li>
+            <li>Menjadi pedoman untuk membedakan perbuatan yang <strong>baik/benar</strong> dan <strong>buruk/salah</strong>.</li>
+            <li>Mencegah terjadinya kekacauan, perselisihan, dan sikap saling merugikan antarwarga.</li>
+          </ul>
+          <div class="tip-box">
+            <strong>Kata Kunci:</strong> Norma = <strong>aturan / pedoman hidup</strong> agar masyarakat hidup tertib, aman, dan rukun.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 2 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">2</span>Macam-Macam Norma (Klik Kartu di Bawah untuk Berlatih!)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Terdapat <strong>4 macam norma</strong> yang berlaku dalam kehidupan masyarakat Indonesia:</p>
+          <table>
+            <thead>
+              <tr><th>Nama Norma</th><th>Sumber</th><th>Sanksi Jika Melanggar</th><th>Sifat</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Norma Agama</strong></td><td>Wahyu Tuhan YME (kitab suci)</td><td><strong>Dosa</strong> (balasan dari Tuhan)</td><td>Mutlak / kekal</td></tr>
+              <tr><td><strong>Norma Kesusilaan</strong></td><td><strong>Hati nurani</strong> manusia</td><td>Rasa bersalah, gelisah, menyesal, malu pada diri sendiri</td><td>Universal</td></tr>
+              <tr><td><strong>Norma Kesopanan</strong></td><td><strong>Pergaulan / adat kebiasaan</strong> masyarakat</td><td>Teguran, cemoohan, dikucilkan masyarakat</td><td>Relatif (berbeda tiap daerah)</td></tr>
+              <tr><td><strong>Norma Hukum</strong></td><td><strong>Negara / lembaga berwenang</strong> (tertulis dalam UU)</td><td><strong>Tegas & memaksa</strong> (denda, kurungan, penjara)</td><td>Tertulis & memaksa</td></tr>
+            </tbody>
+          </table>
+          <div class="warn-box">
+            <strong>Hati-hati saat ujian:</strong> Hanya <strong>Norma Hukum</strong> yang dibuat lembaga negara, bersifat <strong>tertulis, tegas, dan memaksa</strong> (denda/penjara). Jangan tertukar antara <strong>Kesusilaan</strong> (hati nurani) dan <strong>Kesopanan</strong> (tata krama pergaulan)!
+          </div>
+          <h4>Kartu Hafalan 4 Norma (Klik kartu untuk membalik):</h4>
+          <div class="flashcard-grid">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Norma Agama</div>
+              <div class="fc-hint">Klik untuk lihat sumber & sanksi</div>
+              <div class="fc-back">Sumber: Wahyu Tuhan (kitab suci)<br />Sanksi: Dosa</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Norma Kesusilaan</div>
+              <div class="fc-hint">Klik untuk lihat sumber & sanksi</div>
+              <div class="fc-back">Sumber: Hati nurani manusia<br />Sanksi: Rasa bersalah & menyesal</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Norma Kesopanan</div>
+              <div class="fc-hint">Klik untuk lihat sumber & sanksi</div>
+              <div class="fc-back">Sumber: Pergaulan masyarakat<br />Sanksi: Teguran, cemoohan, dikucilkan</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Norma Hukum</div>
+              <div class="fc-hint">Klik untuk lihat sumber & sanksi</div>
+              <div class="fc-back">Sumber: Negara / Undang-Undang<br />Sanksi: Tegas & memaksa (denda/penjara)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 3 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">3</span>Contoh Perilaku Penerapan Empat Norma dalam Kehidupan Sehari-hari</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <ul>
+            <li><strong>Norma Agama:</strong> Beribadah tepat waktu, berdoa sebelum dan sesudah makan/belajar, menghormati teman yang berbeda agama saat beribadah, tidak mencuri dan berbakti kepada orang tua.</li>
+            <li><strong>Norma Kesusilaan:</strong> Berkata jujur, tidak menyontek saat ujian, mengembalikan dompet/barang temuan, menolong teman yang terjatuh, tidak mengejek teman.</li>
+            <li><strong>Norma Kesopanan:</strong> Mengucapkan salam dan mencium tangan orang tua, berkata <em>permisi</em> saat melewati orang lebih tua, makan menggunakan tangan kanan, mengantre dengan tertib.</li>
+            <li><strong>Norma Hukum:</strong> Memakai helm SNI saat dibonceng motor, berhenti saat lampu lalu lintas merah, menyeberang di <em>zebra cross</em>, tidak merusak fasilitas umum, membayar pajak.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 4 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">4</span>Perilaku yang Sesuai dengan Norma di Keluarga, Sekolah, dan Masyarakat</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <div class="env-grid">
+            <div class="env-box">
+              <h4>🏠 Lingkungan Keluarga</h4>
+              <ul>
+                <li>Menghormati dan mematuhi nasihat orang tua.</li>
+                <li>Berpamitan sebelum keluar rumah.</li>
+                <li>Membantu pekerjaan rumah dan menyayangi adik/kakak.</li>
+                <li>Berbicara sopan kepada seluruh anggota keluarga.</li>
+              </ul>
+            </div>
+            <div class="env-box">
+              <h4>🏫 Lingkungan Sekolah</h4>
+              <ul>
+                <li>Datang tepat waktu dan memakai seragam rapi.</li>
+                <li>Mendengarkan penjelasan guru dengan tenang.</li>
+                <li>Melaksanakan piket kelas dan tidak menyontek.</li>
+                <li>Mengantre di kantin serta tidak mencoret meja/dinding.</li>
+              </ul>
+            </div>
+            <div class="env-box">
+              <h4>🏘️ Lingkungan Masyarakat</h4>
+              <ul>
+                <li>Mengikuti kerja bakti / gotong royong membersihkan lingkungan.</li>
+                <li>Menyapa tetangga dengan ramah dan sopan.</li>
+                <li>Membuang sampah pada tempatnya.</li>
+                <li>Menghormati tetangga yang sedang beribadah.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 5 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">5</span>Pengertian Musyawarah</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Musyawarah</strong> adalah kegiatan <strong>membahas atau merundingkan suatu masalah bersama-sama</strong> untuk mencapai <strong>keputusan bersama (mufakat)</strong>.</p>
+          <ul>
+            <li>Pengamalan <strong>Sila ke-4 Pancasila</strong>: <em>"Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan."</em> (Lambang: <strong>Kepala Banteng</strong>).</li>
+            <li><strong>Mufakat:</strong> Kesepakatan bersama yang disetujui seluruh peserta musyawarah.</li>
+            <li><strong>Voting:</strong> Pemungutan suara terbanyak apabila mufakat tidak tercapai setelah berdiskusi.</li>
+          </ul>
+          <div class="tip-box">
+            <strong>Sikap Baik dalam Musyawarah:</strong> Menghargai pendapat orang lain, tidak memotong pembicaraan, tidak memaksakan kehendak, serta menerima dan melaksanakan hasil keputusan dengan lapang dada.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 6 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">6</span>Manfaat Musyawarah</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <ul>
+            <li>Masalah bersama dapat diselesaikan dengan lebih <strong>mudah, cepat, dan adil</strong>.</li>
+            <li>Mempererat <strong>persatuan, kerukunan, dan rasa kebersamaan</strong>.</li>
+            <li>Melatih keberanian menyampaikan pendapat dengan sopan serta menghargai pendapat orang lain.</li>
+            <li>Mencegah terjadinya pertengkaran, perpecahan, atau rasa tidak puas.</li>
+            <li>Keputusan lebih berkualitas karena berasal dari gabungan banyak pemikiran.</li>
+            <li>Menumbuhkan <strong>rasa tanggung jawab bersama</strong> untuk melaksanakan hasil keputusan.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 7 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">7</span>Tujuan Musyawarah</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <ul>
+            <li><strong>Mencapai kata mufakat</strong> (kesepakatan bersama) yang diterima oleh semua pihak.</li>
+            <li><strong>Menyelesaikan persoalan bersama</strong> secara damai dan kekeluargaan.</li>
+            <li><strong>Menghasilkan keputusan yang adil</strong> dengan mengutamakan kepentingan bersama di atas kepentingan pribadi/golongan.</li>
+            <li><strong>Menyatukan berbagai perbedaan pendapat</strong> agar tidak menimbulkan konflik.</li>
+          </ul>
+          <div class="warn-box">
+            <strong>Ingat Perbedaannya:</strong><br />
+            • <strong>Tujuan</strong> = target utama yang ingin dicapai (mencapai mufakat, menyelesaikan masalah secara damai, keputusan adil bagi kepentingan bersama).<br />
+            • <strong>Manfaat</strong> = kebaikan/dampak positif yang dirasakan setelah bermusyawarah (mempererat persatuan, melatih berani berpendapat, menumbuhkan tanggung jawab bersama).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KUIS INTERAKTIF -->
+    <section id="tab-kuis" class="section">
+      <div class="card">
+        <div class="quiz-controls">
+          <div class="control-group">
+            <label for="topicFilter" style="font-weight:700;font-size:0.9rem;">Topik:</label>
+            <select id="topicFilter" onchange="applyFilter()">
+              <option value="all">Semua Topik (40 Soal)</option>
+              <option value="1">1. Pengertian Norma (5 Soal)</option>
+              <option value="2">2. Macam-Macam Norma (6 Soal)</option>
+              <option value="3">3. Penerapan Empat Norma (7 Soal)</option>
+              <option value="4">4. Norma di Keluarga, Sekolah & Masyarakat (7 Soal)</option>
+              <option value="5">5. Pengertian Musyawarah (5 Soal)</option>
+              <option value="6">6. Manfaat Musyawarah (5 Soal)</option>
+              <option value="7">7. Tujuan Musyawarah (5 Soal)</option>
+            </select>
+
+            <label for="modeSelect" style="font-weight:700;font-size:0.9rem;">Mode:</label>
+            <select id="modeSelect" onchange="changeMode()">
+              <option value="belajar">Mode Belajar (Langsung Cek)</option>
+              <option value="ujian">Mode Ujian (Nilai di Akhir)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <button class="btn btn-outline" onclick="shuffleQuestions()">🔀 Acak Soal</button>
+            <button class="btn btn-outline" onclick="resetQuiz()">🔄 Reset</button>
+            <button class="btn btn-success" id="finishBtn" onclick="finishExam()">✅ Selesai & Lihat Nilai</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill"><div class="label">Soal</div><div class="val" id="statPos">1 / 40</div></div>
+        <div class="stat-pill"><div class="label">Terjawab</div><div class="val" id="statAnswered">0 / 40</div></div>
+        <div class="stat-pill"><div class="label">Benar</div><div class="val" id="statCorrect" style="color:var(--success)">0</div></div>
+        <div class="stat-pill"><div class="label">Nilai Sementara</div><div class="val" id="statScore">0</div></div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="result-banner" id="resultBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-weight:700;color:var(--primary-dark);">Hasil Latihan Ujian PKN Kamu</div>
+            <div class="score-big" id="finalScoreText">0 / 100</div>
+            <div id="finalGradeMsg" style="font-weight:600;margin-top:4px;"></div>
+          </div>
+          <button class="btn btn-primary" onclick="resetQuiz()">Coba Latihan Lagi</button>
+        </div>
+        <div class="topic-recap-grid" id="topicRecapGrid"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card" id="questionCard">
+          <div class="topic-chip" id="qTopic"></div>
+          <div id="qPassageWrap"></div>
+          <p class="q-text" id="qText"></p>
+          <div class="options-list" id="optionsList"></div>
+          <div class="explanation-box" id="explanationBox"></div>
+          <div class="q-nav-footer">
+            <button class="btn btn-outline" id="prevBtn" onclick="moveQuestion(-1)">← Sebelumnya</button>
+            <span id="qCounterFooter" style="font-weight:700;color:var(--muted);font-size:0.9rem;"></span>
+            <button class="btn btn-primary" id="nextBtn" onclick="moveQuestion(1)">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div style="font-weight:800;font-size:0.98rem;">Navigasi Nomor Soal</div>
+          <div class="num-grid" id="numGrid"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1;"></i> Belum</span>
+            <span><i class="dot" style="background:var(--primary-soft);border:1px solid var(--primary);"></i> Dijawab</span>
+            <span><i class="dot" style="background:var(--success-bg);border:1px solid var(--success);"></i> Benar</span>
+            <span><i class="dot" style="background:var(--danger-bg);border:1px solid var(--danger);"></i> Salah</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: SEMUA SOAL & PEMBAHASAN -->
+    <section id="tab-pembahasan" class="section">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;">Daftar Lengkap 40 Soal & Pembahasan PKN</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Cocok untuk dibaca ulang bersama orang tua atau dicetak.</p>
+        </div>
+        <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      </div>
+      <div id="allReviewContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = {
+      1: "1. Pengertian Norma",
+      2: "2. Macam-Macam Norma",
+      3: "3. Penerapan Empat Norma",
+      4: "4. Norma di Keluarga, Sekolah & Masyarakat",
+      5: "5. Pengertian Musyawarah",
+      6: "6. Manfaat Musyawarah",
+      7: "7. Tujuan Musyawarah"
+    };
+
+    const QUESTIONS = [
+      // Topik 1: Pengertian Norma (1-5)
+      {
+        id: 1, topic: 1,
+        passage: "",
+        question: "Aturan atau kaidah yang berisi perintah dan larangan sebagai pedoman bertingkah laku dalam kehidupan bermasyarakat disebut ...",
+        options: ["Kebiasaan", "Norma", "Budaya", "Hukuman"],
+        answer: 1,
+        explanation: "Norma adalah aturan, kaidah, atau pedoman berperilaku yang mengikat warga masyarakat, berisi perintah dan larangan agar kehidupan berjalan tertib."
+      },
+      {
+        id: 2, topic: 1,
+        passage: "",
+        question: "Tujuan utama dibuatnya norma dalam kehidupan bermasyarakat adalah ...",
+        options: [
+          "Membatasi kebebasan warga agar tidak boleh keluar rumah",
+          "Menciptakan ketertiban, keamanan, dan kedamaian bersama",
+          "Memberikan hukuman sebanyak-banyaknya kepada masyarakat",
+          "Membuat aturan yang berbeda-beda agar sulit dipatuhi"
+        ],
+        answer: 1,
+        explanation: "Norma dibentuk untuk mengatur perilaku manusia sehingga tercipta ketertiban, keamanan, kerukunan, dan kedamaian dalam masyarakat."
+      },
+      {
+        id: 3, topic: 1,
+        passage: "",
+        question: "Apa yang akan terjadi apabila dalam suatu masyarakat tidak ada norma yang berlaku?",
+        options: [
+          "Masyarakat hidup sangat damai tanpa aturan",
+          "Semua orang menjadi lebih disiplin secara otomatis",
+          "Terjadi kekacauan, perselisihan, dan sikap saling merugikan",
+          "Tidak ada perbedaan pendapat antarwarga"
+        ],
+        answer: 2,
+        explanation: "Tanpa norma, setiap orang dapat bertindak semaunya sendiri tanpa memedulikan hak orang lain, sehingga timbul kekacauan dan konflik."
+      },
+      {
+        id: 4, topic: 1,
+        passage: "",
+        question: "Norma dalam masyarakat bersifat mengikat, artinya ...",
+        options: [
+          "Hanya berlaku untuk anak-anak sekolah saja",
+          "Boleh dipatuhi hanya saat ada petugas yang melihat",
+          "Harus dipatuhi oleh setiap anggota masyarakat yang berada di lingkungan tersebut",
+          "Dapat diubah sesuka hati oleh satu orang saja"
+        ],
+        answer: 2,
+        explanation: "Sifat mengikat berarti norma wajib ditaati oleh seluruh warga masyarakat, dan pelanggarnya akan mendapatkan sanksi sesuai jenis normanya."
+      },
+      {
+        id: 5, topic: 1,
+        passage: "",
+        question: "Berikut ini yang merupakan fungsi norma bagi kehidupan kita sehari-hari adalah ...",
+        options: [
+          "Sebagai pedoman untuk membedakan perbuatan baik dan buruk",
+          "Sebagai alat untuk memaksa orang lain mengikuti keinginan pribadi",
+          "Sebagai syarat agar seseorang menjadi kaya raya",
+          "Sebagai pengganti kegiatan gotong royong di masyarakat"
+        ],
+        answer: 0,
+        explanation: "Salah satu fungsi utama norma adalah menjadi petunjuk atau pedoman bagi manusia untuk membedakan perilaku yang baik/benar dan perilaku yang buruk/salah."
+      },
+
+      // Topik 2: Macam-Macam Norma (6-11)
+      {
+        id: 6, topic: 2,
+        passage: "",
+        question: "Norma yang bersumber dari wahyu Tuhan Yang Maha Esa dan tertulis dalam kitab suci disebut ...",
+        options: ["Norma kesusilaan", "Norma kesopanan", "Norma agama", "Norma hukum"],
+        answer: 2,
+        explanation: "Norma agama adalah peraturan hidup yang bersumber dari Tuhan Yang Maha Esa melalui wahyu yang tercantum dalam kitab suci masing-masing agama."
+      },
+      {
+        id: 7, topic: 2,
+        passage: "Seseorang yang berbohong kepada orang tuanya merasa sangat gelisah, malu, dan menyesal di dalam hatinya.",
+        question: "Perasaan gelisah dan menyesal tersebut merupakan sanksi dari pelanggaran ...",
+        options: ["Norma hukum", "Norma kesusilaan", "Norma kesopanan", "Norma adat"],
+        answer: 1,
+        explanation: "Norma kesusilaan bersumber dari hati nurani manusia. Sanksinya berupa rasa bersalah, gelisah, menyesal, dan malu terhadap diri sendiri."
+      },
+      {
+        id: 8, topic: 2,
+        passage: "",
+        question: "Norma yang bersumber dari tata pergaulan dan kebiasaan masyarakat setempat disebut ...",
+        options: ["Norma agama", "Norma kesusilaan", "Norma kesopanan", "Norma hukum"],
+        answer: 2,
+        explanation: "Norma kesopanan lahir dari pergaulan sehari-hari dan adat kebiasaan masyarakat setempat, sehingga penerapannya bisa berbeda di tiap daerah."
+      },
+      {
+        id: 9, topic: 2,
+        passage: "",
+        question: "Berikut ini yang merupakan ciri khas dari norma hukum dibandingkan norma lainnya adalah ...",
+        options: [
+          "Bersumber dari hati nurani manusia",
+          "Sanksinya hanya berupa teguran atau cemoohan tetangga",
+          "Dibuat oleh lembaga negara berwenang, bersifat tertulis, tegas, dan memaksa",
+          "Hanya berlaku untuk pemeluk agama tertentu"
+        ],
+        answer: 2,
+        explanation: "Norma hukum dibuat oleh negara/lembaga resmi, tertulis dalam peraturan perundang-undangan, serta memiliki sanksi tegas dan memaksa (denda/penjara)."
+      },
+      {
+        id: 10, topic: 2,
+        passage: "",
+        question: "Sanksi yang diterima oleh seseorang yang melanggar norma kesopanan di masyarakat biasanya berupa ...",
+        options: [
+          "Hukuman penjara dan denda uang",
+          "Teguran, cemoohan, atau dikucilkan oleh masyarakat",
+          "Dosa di akhirat saja",
+          "Tidak ada tanggapan apa pun dari orang sekitar"
+        ],
+        answer: 1,
+        explanation: "Pelanggar norma kesopanan mendapat sanksi sosial dari lingkungan sekitar, seperti teguran, gunjingan, cemoohan, atau dikucilkan dalam pergaulan."
+      },
+      {
+        id: 11, topic: 2,
+        passage: "",
+        question: "Pasangan jenis norma dan sumbernya yang TEPAT di bawah ini adalah ...",
+        options: [
+          "Norma kesusilaan → Lembaga negara",
+          "Norma hukum → Pergaulan masyarakat",
+          "Norma kesusilaan → Hati nurani manusia",
+          "Norma kesopanan → Wahyu Tuhan Yang Maha Esa"
+        ],
+        answer: 2,
+        explanation: "Sumber 4 norma: Agama (Tuhan/kitab suci), Kesusilaan (hati nurani), Kesopanan (pergaulan masyarakat), dan Hukum (negara/lembaga berwenang)."
+      },
+
+      // Topik 3: Contoh Perilaku Penerapan Empat Norma (12-18)
+      {
+        id: 12, topic: 3,
+        passage: "Rani selalu berdoa sebelum makan dan melaksanakan ibadah tepat waktu setiap hari.",
+        question: "Perilaku Rani merupakan contoh penerapan ...",
+        options: ["Norma agama", "Norma kesopanan", "Norma hukum", "Norma kesusilaan"],
+        answer: 0,
+        explanation: "Berdoa sebelum makan dan rajin beribadah adalah perintah ajaran agama yang termasuk penerapan norma agama."
+      },
+      {
+        id: 13, topic: 3,
+        passage: "Saat berjalan di depan beberapa ibu-ibu yang sedang duduk di teras, Dimas sedikit membungkukkan badan dan mengucapkan \"Permisi, Bu.\"",
+        question: "Sikap Dimas mencerminkan penerapan ...",
+        options: ["Norma hukum", "Norma kesopanan", "Norma agama", "Norma kesusilaan"],
+        answer: 1,
+        explanation: "Mengucapkan 'permisi' dan bersikap santun saat melewati orang yang lebih tua merupakan contoh nyata norma kesopanan."
+      },
+      {
+        id: 14, topic: 3,
+        passage: "Budi menemukan dompet berisi uang di halaman sekolah. Ia tidak mengambil uang tersebut, melainkan langsung menyerahkannya kepada guru piket agar dikembalikan kepada pemiliknya.",
+        question: "Tindakan Budi sesuai dengan ...",
+        options: ["Norma hukum saja", "Norma kesusilaan", "Norma kesopanan", "Norma lalu lintas"],
+        answer: 1,
+        explanation: "Bersikap jujur dan mengembalikan barang temuan berasal dari dorongan hati nurani untuk berbuat benar, sehingga termasuk norma kesusilaan."
+      },
+      {
+        id: 15, topic: 3,
+        passage: "Ayah selalu memakai helm standar (SNI) dan berhenti saat lampu lalu lintas menyala merah ketika mengendarai sepeda motor.",
+        question: "Perilaku Ayah merupakan contoh penerapan ...",
+        options: ["Norma kesopanan", "Norma kesusilaan", "Norma hukum", "Norma agama"],
+        answer: 2,
+        explanation: "Mematuhi rambu lalu lintas dan memakai helm diatur dalam Undang-Undang Lalu Lintas, sehingga merupakan penerapan norma hukum."
+      },
+      {
+        id: 16, topic: 3,
+        passage: "Perhatikan beberapa perilaku berikut:\n1) Menyontek saat ulangan berlangsung\n2) Menolong teman yang terjatuh dari sepeda\n3) Mengejek teman yang berbeda suku\n4) Berkata jujur meskipun berbuat salah",
+        question: "Perilaku yang sesuai dengan norma kesusilaan ditunjukkan oleh nomor ...",
+        options: ["1 dan 3", "2 dan 4", "1 dan 2", "3 dan 4"],
+        answer: 1,
+        explanation: "Menolong teman yang kesulitan (2) dan berkata jujur (4) adalah perilaku terpuji yang sesuai dengan hati nurani (norma kesusilaan)."
+      },
+      {
+        id: 17, topic: 3,
+        passage: "",
+        question: "Berikut ini yang merupakan contoh penerapan norma kesopanan saat makan bersama keluarga adalah ...",
+        options: [
+          "Berbicara dengan suara keras saat mulut penuh makanan",
+          "Berebut lauk terlebih dahulu sebelum orang tua mengambil",
+          "Mengambil makanan secukupnya menggunakan tangan kanan dengan rapi",
+          "Meninggalkan meja makan tanpa merapikan piring bekas sendiri"
+        ],
+        answer: 2,
+        explanation: "Makan dengan tertib menggunakan tangan kanan dan mengambil makanan secukupnya adalah tata krama yang sesuai dengan norma kesopanan."
+      },
+      {
+        id: 18, topic: 3,
+        passage: "",
+        question: "Menyeberang jalan raya melalui zebra cross atau jembatan penyeberangan serta tidak merusak fasilitas umum merupakan contoh penerapan ...",
+        options: ["Norma kesopanan", "Norma agama", "Norma hukum", "Norma kesusilaan"],
+        answer: 2,
+        explanation: "Aturan menyeberang di tempat yang ditentukan dan larangan merusak fasilitas umum diatur oleh peraturan negara, sehingga termasuk norma hukum."
+      },
+
+      // Topik 4: Perilaku Sesuai Norma di Keluarga, Sekolah, Masyarakat (19-25)
+      {
+        id: 19, topic: 4,
+        passage: "",
+        question: "Contoh perilaku yang sesuai dengan norma di lingkungan keluarga adalah ...",
+        options: [
+          "Melaksanakan piket menyapu ruang kelas",
+          "Berpamitan dan mencium tangan orang tua sebelum berangkat sekolah",
+          "Mengikuti kerja bakti membersihkan selokan RT",
+          "Memakai seragam sekolah lengkap pada hari Senin"
+        ],
+        answer: 1,
+        explanation: "Berpamitan dan mencium tangan orang tua sebelum keluar rumah merupakan penerapan norma kesopanan di lingkungan keluarga."
+      },
+      {
+        id: 20, topic: 4,
+        passage: "",
+        question: "Sikap yang sesuai dengan norma di lingkungan sekolah saat guru sedang menjelaskan pelajaran di depan kelas adalah ...",
+        options: [
+          "Mengobrol dengan teman sebangku",
+          "Bermain penggaris di bawah meja",
+          "Mendengarkan penjelasan guru dengan tenang dan penuh perhatian",
+          "Keluar kelas tanpa meminta izin terlebih dahulu"
+        ],
+        answer: 2,
+        explanation: "Memperhatikan guru yang sedang mengajar adalah wujud disiplin dan rasa hormat yang sesuai dengan norma di lingkungan sekolah."
+      },
+      {
+        id: 21, topic: 4,
+        passage: "Warga Desa Sukamaju bersama-sama membersihkan selokan dan memotong rumput liar pada hari Minggu pagi agar lingkungan bersih dan bebas banjir.",
+        question: "Kegiatan tersebut merupakan contoh penerapan norma di lingkungan ...",
+        options: ["Keluarga", "Sekolah", "Masyarakat", "Rumah sakit"],
+        answer: 2,
+        explanation: "Kerja bakti bersama tetangga untuk menjaga kebersihan desa adalah contoh perilaku sesuai norma di lingkungan masyarakat."
+      },
+      {
+        id: 22, topic: 4,
+        passage: "Saat waktu istirahat di sekolah, antrean di kantin cukup panjang.",
+        question: "Sikap Laila yang sesuai dengan norma di lingkungan sekolah adalah ...",
+        options: [
+          "Menyerobot barisan depan karena sudah sangat lapar",
+          "Ikut mengantre dengan tertib menunggu giliran",
+          "Menyuruh adik kelas untuk keluar dari antrean",
+          "Meminta teman membelikan sambil mendorong siswa lain"
+        ],
+        answer: 1,
+        explanation: "Mengantre dengan tertib menunjukkan kepatuhan terhadap norma kesopanan dan tata tertib di lingkungan sekolah."
+      },
+      {
+        id: 23, topic: 4,
+        passage: "Di rumah, adik sedang kesulitan mengerjakan pekerjaan rumah (PR), sementara kamu sudah selesai belajar.",
+        question: "Perilaku yang sesuai dengan norma di lingkungan keluarga adalah ...",
+        options: [
+          "Membiarkannya saja dan menonton televisi dengan volume keras",
+          "Mengejek adik karena tidak bisa mengerjakan soal mudah",
+          "Membantu menjelaskan kepada adik dengan sabar dan ramah",
+          "Mengerjakan semua PR adik tanpa mengajarinya"
+        ],
+        answer: 2,
+        explanation: "Menyayangi dan membantu adik belajar dengan sabar mencerminkan kerukunan dan penerapan norma di lingkungan keluarga."
+      },
+      {
+        id: 24, topic: 4,
+        passage: "Tetangga sebelah rumah sedang merayakan hari besar keagamaannya dan mengadakan ibadah bersama di rumahnya.",
+        question: "Sikap kita yang sesuai dengan norma di lingkungan masyarakat adalah ...",
+        options: [
+          "Menyalakan musik dengan suara sangat keras di halaman rumah",
+          "Menjaga ketenangan lingkungan dan menghormati jalannya ibadah mereka",
+          "Mengganggu tamu-tamu yang datang ke rumah tetangga",
+          "Melarang tetangga mengundang keluarganya"
+        ],
+        answer: 1,
+        explanation: "Menghormati tetangga yang sedang beribadah merupakan wujud toleransi dan kepatuhan terhadap norma agama serta norma kesopanan di masyarakat."
+      },
+      {
+        id: 25, topic: 4,
+        passage: "",
+        question: "Berikut ini yang merupakan contoh perilaku melanggar norma di lingkungan sekolah adalah ...",
+        options: [
+          "Datang ke sekolah 10 menit sebelum bel berbunyi",
+          "Membuang bungkus jajanan ke tempat sampah",
+          "Mencoret-coret meja kelas dan dinding sekolah",
+          "Menyapa guru dengan ramah saat berpapasan"
+        ],
+        answer: 2,
+        explanation: "Mencoret-coret meja dan dinding merusak fasilitas sekolah, sehingga melanggar tata tertib (aturan) dan norma di lingkungan sekolah."
+      },
+
+      // Topik 5: Pengertian Musyawarah (26-30)
+      {
+        id: 26, topic: 5,
+        passage: "",
+        question: "Kegiatan membahas atau merundingkan suatu persoalan secara bersama-sama untuk mencapai kesepakatan disebut ...",
+        options: ["Debat", "Musyawarah", "Kampanye", "Kerja bakti"],
+        answer: 1,
+        explanation: "Musyawarah adalah pembahasan bersama yang dilakukan oleh sekelompok orang dengan maksud mencapai keputusan bersama (mufakat)."
+      },
+      {
+        id: 27, topic: 5,
+        passage: "",
+        question: "Musyawarah merupakan pengamalan nilai-nilai Pancasila, khususnya sila ke-...",
+        options: ["Kedua", "Ketiga", "Keempat", "Kelima"],
+        answer: 2,
+        explanation: "Sila ke-4 Pancasila berbunyi 'Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan', yang mengajarkan budaya musyawarah."
+      },
+      {
+        id: 28, topic: 5,
+        passage: "",
+        question: "Keputusan bersama yang disetujui oleh seluruh peserta musyawarah disebut ...",
+        options: ["Mufakat", "Usulan", "Saran", "Larangan"],
+        answer: 0,
+        explanation: "Mufakat berarti kesepakatan atau persetujuan bersama yang dicapai melalui proses musyawarah."
+      },
+      {
+        id: 29, topic: 5,
+        passage: "",
+        question: "Apabila dalam sebuah musyawarah sudah dilakukan diskusi dengan baik tetapi belum juga tercapai mufakat, maka cara pengambilan keputusan yang dapat ditempuh adalah ...",
+        options: [
+          "Membubarkan rapat tanpa keputusan",
+          "Membiarkan ketua rapat memutuskan sendirian tanpa mendengar peserta",
+          "Melakukan pemungutan suara terbanyak (voting)",
+          "Memaksa peserta yang berbeda pendapat untuk keluar ruangan"
+        ],
+        answer: 2,
+        explanation: "Jika musyawarah mufakat tidak berhasil dicapai, langkah demokratis berikutnya adalah pemungutan suara terbanyak (voting)."
+      },
+      {
+        id: 30, topic: 5,
+        passage: "",
+        question: "Sikap yang benar apabila pendapat kita tidak diterima dalam sebuah musyawarah kelas adalah ...",
+        options: [
+          "Marah dan tidak mau ikut melaksanakan hasil keputusan",
+          "Menyalahkan teman yang pendapatnya terpilih",
+          "Menerima hasil keputusan dengan lapang dada dan ikut melaksanakannya",
+          "Meminta musyawarah diulang terus sampai pendapat kita menang"
+        ],
+        answer: 2,
+        explanation: "Salah satu prinsip utama musyawarah adalah berlapang dada menerima keputusan bersama dan melaksanakannya dengan penuh tanggung jawab."
+      },
+
+      // Topik 6: Manfaat Musyawarah (31-35)
+      {
+        id: 31, topic: 6,
+        passage: "",
+        question: "Berikut ini yang merupakan salah satu manfaat musyawarah dalam kehidupan sehari-hari adalah ...",
+        options: [
+          "Masalah bersama dapat diselesaikan dengan lebih mudah dan adil",
+          "Memunculkan perselisihan antaranggota kelompok",
+          "Membuat satu orang saja yang berkuasa menentukan pilihan",
+          "Menghabiskan waktu tanpa hasil apa pun"
+        ],
+        answer: 0,
+        explanation: "Dengan bermusyawarah, berbagai ide terkumpul sehingga masalah lebih mudah dipecahkan secara adil bagi semua pihak."
+      },
+      {
+        id: 32, topic: 6,
+        passage: "Siswa kelas 5 bermusyawarah menentukan jadwal piket kelas sehingga semua siswa merasa adil dan saling membantu.",
+        question: "Hal ini menunjukkan manfaat musyawarah, yaitu ...",
+        options: [
+          "Mengurangi jumlah siswa yang masuk kelas",
+          "Mempererat rasa persatuan, kerukunan, dan kebersamaan",
+          "Membuat siswa tidak perlu membersihkan kelas",
+          "Menghilangkan tugas ketua kelas"
+        ],
+        answer: 1,
+        explanation: "Musyawarah membuat semua anggota merasa dilibatkan dan dihargai, sehingga mempererat kerukunan dan kebersamaan."
+      },
+      {
+        id: 33, topic: 6,
+        passage: "",
+        question: "Mengapa keputusan yang dihasilkan dari musyawarah biasanya lebih baik daripada keputusan yang diambil sendirian?",
+        options: [
+          "Karena diputuskan dengan suara paling keras",
+          "Karena berasal dari gabungan banyak pemikiran dan pertimbangan",
+          "Karena tidak perlu dipikirkan terlebih dahulu",
+          "Karena hanya menguntungkan ketua kelompok"
+        ],
+        answer: 1,
+        explanation: "Dalam musyawarah, banyak peserta menyumbangkan ide dan masukan, sehingga keputusan yang dihasilkan lebih matang dan berkualitas."
+      },
+      {
+        id: 34, topic: 6,
+        passage: "",
+        question: "Selain menyelesaikan masalah, mengikuti musyawarah di kelas juga bermanfaat untuk melatih siswa agar ...",
+        options: [
+          "Selalu memotong pembicaraan teman",
+          "Malu menyampaikan gagasan",
+          "Berani menyampaikan pendapat dengan sopan dan menghargai pendapat orang lain",
+          "Memaksakan kehendak kepada seluruh kelas"
+        ],
+        answer: 2,
+        explanation: "Musyawarah melatih keterampilan berkomunikasi secara santun, keberanian berpendapat, serta sikap toleransi menghargai perbedaan pendapat."
+      },
+      {
+        id: 35, topic: 6,
+        passage: "",
+        question: "Manfaat musyawarah terhadap pelaksanaan hasil keputusan yang telah disepakati adalah ...",
+        options: [
+          "Hanya sebagian orang yang mau menjalankannya",
+          "Menumbuhkan rasa tanggung jawab bersama untuk melaksanakan keputusan",
+          "Peserta bebas melanggar keputusan jika tidak suka",
+          "Keputusan mudah dilupakan oleh semua peserta"
+        ],
+        answer: 1,
+        explanation: "Karena keputusan dibuat bersama-sama, setiap peserta memiliki rasa ikut memiliki dan tanggung jawab bersama untuk melaksanakannya."
+      },
+
+      // Topik 7: Tujuan Musyawarah (36-40)
+      {
+        id: 36, topic: 7,
+        passage: "",
+        question: "Tujuan utama dilakukannya musyawarah dalam keluarga, sekolah, maupun masyarakat adalah ...",
+        options: [
+          "Menunjukkan siapa yang paling pintar berbicara",
+          "Mencapai kata mufakat atau kesepakatan bersama",
+          "Mencari kesalahan anggota lain",
+          "Memenangkan kepentingan pribadi"
+        ],
+        answer: 1,
+        explanation: "Tujuan utama musyawarah adalah mencapai mufakat, yaitu kesepakatan bersama yang dapat diterima oleh seluruh peserta."
+      },
+      {
+        id: 37, topic: 7,
+        passage: "Keluarga Pak Danu ingin menentukan tujuan wisata untuk liburan sekolah. Mereka duduk bersama di ruang tamu untuk berdiskusi.",
+        question: "Tujuan musyawarah keluarga tersebut adalah ...",
+        options: [
+          "Agar hanya keinginan ayah saja yang diikuti",
+          "Menentukan tempat liburan yang disepakati dan disukai bersama",
+          "Membatalkan rencana liburan keluarga",
+          "Membandingkan siapa yang paling banyak berbicara"
+        ],
+        answer: 1,
+        explanation: "Musyawarah keluarga bertujuan menyatukan keinginan seluruh anggota keluarga agar tercapai keputusan yang adil dan menyenangkan semua pihak."
+      },
+      {
+        id: 38, topic: 7,
+        passage: "",
+        question: "Dalam musyawarah, keputusan yang ingin dicapai harus bertujuan untuk mengutamakan ...",
+        options: [
+          "Kepentingan ketua rapat",
+          "Kepentingan golongan tertentu",
+          "Kepentingan bersama di atas kepentingan pribadi",
+          "Kepentingan peserta yang datang paling awal"
+        ],
+        answer: 2,
+        explanation: "Musyawarah bertujuan menghasilkan keputusan yang adil bagi semua dengan mendahulukan kepentingan bersama di atas kepentingan pribadi atau golongan."
+      },
+      {
+        id: 39, topic: 7,
+        passage: "Warga RT 03 mengalami perbedaan pendapat tentang lokasi pembangunan pos ronda. Ketua RT mengajak seluruh warga bermusyawarah.",
+        question: "Tujuan Ketua RT mengajak warga bermusyawarah adalah ...",
+        options: [
+          "Membiarkan warga bertengkar agar cepat selesai",
+          "Menyatukan perbedaan pendapat dan menyelesaikan masalah secara damai",
+          "Menunda pembangunan pos ronda selamanya",
+          "Menyuruh warga pindah ke RT lain"
+        ],
+        answer: 1,
+        explanation: "Salah satu tujuan musyawarah adalah menjembatani perbedaan pendapat agar masalah terselesaikan secara damai dan kekeluargaan tanpa konflik."
+      },
+      {
+        id: 40, topic: 7,
+        passage: "",
+        question: "Berikut ini yang BUKAN merupakan tujuan dari pelaksanaan musyawarah adalah ...",
+        options: [
+          "Mencapai kesepakatan bersama (mufakat)",
+          "Menyelesaikan persoalan bersama secara kekeluargaan",
+          "Menghasilkan keputusan yang adil bagi semua pihak",
+          "Memaksakan pendapat pribadi agar diikuti oleh semua orang"
+        ],
+        answer: 3,
+        explanation: "Memaksakan kehendak pribadi bertentangan dengan nilai Pancasila dan tujuan musyawarah. Musyawarah justru bertujuan mencapai mufakat secara adil dan demokratis."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let userAnswers = {}; // key: question.id, value: option index
+    let mode = "belajar"; // 'belajar' | 'ujian'
+    let examFinished = false;
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+      if (tabName === "kuis") renderQuiz();
+    }
+
+    function toggleMateri(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    function toggleAllMateri(open) {
+      document.querySelectorAll(".materi-item").forEach(item => {
+        item.classList.toggle("open", open);
+      });
+    }
+
+    function applyFilter() {
+      const val = document.getElementById("topicFilter").value;
+      if (val === "all") {
+        filteredQuestions = [...QUESTIONS];
+      } else {
+        const t = parseInt(val, 10);
+        filteredQuestions = QUESTIONS.filter(q => q.topic === t);
+      }
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function changeMode() {
+      mode = document.getElementById("modeSelect").value;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function shuffleQuestions() {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      filteredQuestions.forEach(q => delete userAnswers[q.id]);
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      saveState();
+      renderQuiz();
+    }
+
+    function selectOption(optIdx) {
+      const q = filteredQuestions[currentIndex];
+      if (mode === "belajar" && userAnswers[q.id] !== undefined) return;
+      if (mode === "ujian" && examFinished) return;
+
+      userAnswers[q.id] = optIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function moveQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < filteredQuestions.length) {
+        currentIndex = next;
+        renderQuiz();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      renderQuiz();
+    }
+
+    function finishExam() {
+      examFinished = true;
+      const total = filteredQuestions.length;
+      let correct = 0;
+      const byTopic = {};
+
+      filteredQuestions.forEach(q => {
+        if (!byTopic[q.topic]) byTopic[q.topic] = { total: 0, correct: 0 };
+        byTopic[q.topic].total++;
+        if (userAnswers[q.id] === q.answer) {
+          correct++;
+          byTopic[q.topic].correct++;
+        }
+      });
+
+      const score = Math.round((correct / total) * 100);
+      document.getElementById("finalScoreText").textContent = `${score} / 100 (${correct} dari ${total} benar)`;
+
+      let msg = "";
+      if (score >= 90) msg = "🌟 Luar biasa! Kamu sudah sangat siap menghadapi ujian PKN!";
+      else if (score >= 75) msg = "👍 Bagus sekali! Tinggal mengulang sedikit topik yang masih salah.";
+      else if (score >= 60) msg = "💪 Cukup baik! Yuk pelajari lagi pembahasan materi di Tab 1.";
+      else msg = "📖 Tetap semangat! Baca lagi ringkasan materi lalu coba latihan ulang ya.";
+      document.getElementById("finalGradeMsg").textContent = msg;
+
+      const recapGrid = document.getElementById("topicRecapGrid");
+      recapGrid.innerHTML = "";
+      Object.keys(byTopic).forEach(tKey => {
+        const item = byTopic[tKey];
+        const ok = item.correct === item.total;
+        const div = document.createElement("div");
+        div.className = "recap-item";
+        div.innerHTML = `<span>${TOPICS[tKey]}</span><strong style="color:${ok ? 'var(--success)' : 'var(--warning)'}">${item.correct}/${item.total}</strong>`;
+        recapGrid.appendChild(div);
+      });
+
+      document.getElementById("resultBanner").classList.add("show");
+      renderQuiz();
+      document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderQuiz() {
+      const total = filteredQuestions.length;
+      const q = filteredQuestions[currentIndex];
+      const chosen = userAnswers[q.id];
+      const reveal = (mode === "belajar" && chosen !== undefined) || examFinished;
+
+      // Stats
+      let answeredCount = 0;
+      let correctCount = 0;
+      filteredQuestions.forEach(item => {
+        if (userAnswers[item.id] !== undefined) {
+          answeredCount++;
+          if (userAnswers[item.id] === item.answer) correctCount++;
+        }
+      });
+
+      document.getElementById("statPos").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("statAnswered").textContent = `${answeredCount} / ${total}`;
+      document.getElementById("statCorrect").textContent = (mode === "belajar" || examFinished) ? correctCount : "-";
+      const scoreNow = Math.round((correctCount / total) * 100);
+      document.getElementById("statScore").textContent = (mode === "belajar" || examFinished) ? scoreNow : "-";
+      document.getElementById("progressFill").style.width = `${(answeredCount / total) * 100}%`;
+
+      // Question content
+      document.getElementById("qTopic").textContent = `Soal #${q.id} • ${TOPICS[q.topic]}`;
+      const passageWrap = document.getElementById("qPassageWrap");
+      passageWrap.innerHTML = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+      document.getElementById("qText").textContent = `${currentIndex + 1}. ${q.question}`;
+
+      // Options
+      const optsEl = document.getElementById("optionsList");
+      optsEl.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (reveal) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add("correct");
+          else if (idx === chosen && chosen !== q.answer) btn.classList.add("wrong");
+        } else if (idx === chosen) {
+          btn.classList.add("selected");
+        }
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optsEl.appendChild(btn);
+      });
+
+      // Explanation
+      const expBox = document.getElementById("explanationBox");
+      if (reveal) {
+        const isCorrect = chosen === q.answer;
+        expBox.className = `explanation-box show ${isCorrect ? "ok" : "err"}`;
+        const statusText = chosen === undefined
+          ? `Belum dijawab • Kunci Jawaban: ${LETTERS[q.answer]}`
+          : (isCorrect ? `✅ Benar! (Jawaban: ${LETTERS[q.answer]})` : `❌ Kurang tepat. Kunci Jawaban: ${LETTERS[q.answer]}`);
+        expBox.innerHTML = `<strong>${statusText}</strong><div style="margin-top:6px;"><strong>Pembahasan:</strong> ${q.explanation}</div>`;
+      } else {
+        expBox.className = "explanation-box";
+        expBox.innerHTML = "";
+      }
+
+      // Footer
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === total - 1;
+      document.getElementById("qCounterFooter").textContent = `Soal ${currentIndex + 1} dari ${total}`;
+
+      // Number Grid
+      const grid = document.getElementById("numGrid");
+      grid.innerHTML = "";
+      filteredQuestions.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.className = "num-btn";
+        b.textContent = i + 1;
+        if (i === currentIndex) b.classList.add("current");
+        const ans = userAnswers[item.id];
+        if (ans !== undefined) {
+          if (mode === "belajar" || examFinished) {
+            b.classList.add(ans === item.answer ? "correct" : "wrong");
+          } else {
+            b.classList.add("answered");
+          }
+        }
+        b.onclick = () => jumpTo(i);
+        grid.appendChild(b);
+      });
+    }
+
+    function renderAllReview() {
+      const container = document.getElementById("allReviewContainer");
+      container.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+        const passageHtml = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+        const optsHtml = q.options.map((o, i) => {
+          const bold = i === q.answer ? "font-weight:700;color:var(--success);" : "";
+          return `<div style="${bold}">${LETTERS[i]}. ${o}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div class="topic-chip">${TOPICS[q.topic]}</div>
+          ${passageHtml}
+          <div style="font-weight:700;margin-bottom:8px;">${idx + 1}. ${q.question}</div>
+          <div style="padding-left:6px;font-size:0.94rem;">${optsHtml}</div>
+          <div class="review-ans">
+            <strong>Kunci Jawaban: ${LETTERS[q.answer]}</strong><br />
+            <strong>Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("pkn_kls5_answers", JSON.stringify(userAnswers));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("pkn_kls5_answers");
+        if (saved) userAnswers = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    loadState();
+    renderAllReview();
+    renderQuiz();
+  </script>
+</body>
+</html>
