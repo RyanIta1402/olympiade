@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persiapan Ujian Semester Ganjil — Bahasa Inggris Kelas 5</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(29, 78, 216, 0.2);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    /* Materi Accordion */
+    .materi-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .materi-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      width: 100%;
+      background: var(--surface);
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .materi-header:hover { background: var(--primary-soft); }
+    .materi-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+    .materi-title-wrap {
+      display: flex;
+      align-items: center;
+    }
+    .lesson-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 10px;
+      white-space: nowrap;
+    }
+    .materi-chevron {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .materi-item.open .materi-chevron { transform: rotate(180deg); }
+    .materi-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .materi-item.open .materi-body { display: block; }
+    .materi-body h4 {
+      margin: 14px 0 6px;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+    .materi-body ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    .materi-body li { margin-bottom: 4px; }
+
+    .tip-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .flashcard {
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flashcard:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12);
+    }
+    .flashcard.flipped {
+      background: linear-gradient(135deg, #dcfce7, #ecfdf5);
+      border-color: #86efac;
+    }
+    .flashcard .fc-front {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+    .flashcard .fc-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .flashcard .fc-back {
+      display: none;
+      font-size: 0.92rem;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .flashcard.flipped .fc-front,
+    .flashcard.flipped .fc-hint { display: none; }
+    .flashcard.flipped .fc-back { display: block; }
+
+    /* Visual Dialogue / Menu box */
+    .visual-box {
+      background: #fffdf7;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.94rem;
+    }
+    .visual-part {
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+    }
+    .visual-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Quiz Controls */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .stat-pill .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stat-pill .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+
+    .topic-chip {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .q-passage {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+      font-size: 0.96rem;
+      white-space: pre-line;
+    }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.94rem;
+    }
+    .explanation-box.show { display: block; }
+    .explanation-box.ok {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+    .explanation-box.err {
+      background: var(--danger-bg);
+      border: 1.5px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .q-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Number Navigator */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .num-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 7px 0;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s;
+    }
+    .num-btn:hover { border-color: var(--primary); }
+    .num-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+    .num-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .num-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .num-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Result Summary */
+    .result-banner {
+      background: linear-gradient(135deg, #eff6ff, #ecfeff);
+      border: 2px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .result-banner.show { display: block; }
+    .score-big {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+    .topic-recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .recap-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+
+    /* All Questions Review Tab */
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .review-ans {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--success-bg);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #14532d;
+    }
+
+    @media print {
+      .tabs, .quiz-controls, .no-print { display: none !important; }
+      body { background: #fff; }
+      .section { display: block !important; }
+      #tab-kuis { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">Persiapan Ujian Semester Ganjil • SD Kelas 5</div>
+    <h1>Bahasa Inggris: Pembahasan Materi & 40 Soal Interaktif</h1>
+    <p>Disusun lengkap sesuai Buku <em>Basic English 5</em> — Lesson 2, Lesson 3 & Lesson 4 (10 Topik)</p>
+  </header>
+
+  <main class="container">
+    <nav class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('materi', this)">📚 Pembahasan Materi (10 Topik)</button>
+      <button class="tab-btn" onclick="switchTab('kuis', this)">✏️ Latihan 40 Soal Interaktif</button>
+      <button class="tab-btn" onclick="switchTab('pembahasan', this)">📋 Semua Soal & Pembahasan</button>
+    </nav>
+
+    <!-- TAB 1: MATERI -->
+    <section id="tab-materi" class="section active">
+      <div class="materi-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">Ringkasan Materi Lesson 2, 3 & 4 (10 Topik)</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Klik setiap topik untuk membuka penjelasan, tabel kosakata, dan kartu latihan.</p>
+        </div>
+        <div class="control-group">
+          <button class="btn btn-outline" onclick="toggleAllMateri(true)">Buka Semua</button>
+          <button class="btn btn-outline" onclick="toggleAllMateri(false)">Tutup Semua</button>
+        </div>
+      </div>
+
+      <!-- Materi 1 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">1</span>Food & Drinks + Healthy vs Unhealthy <span class="lesson-pill">Lesson 2</span></span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Kita belajar kosakata <strong>makanan dan minuman</strong> sehari-hari serta membedakan mana yang <strong>sehat</strong> (<em>healthy</em>) dan <strong>kurang sehat</strong> (<em>unhealthy</em>).</p>
+          <table>
+            <thead>
+              <tr><th>Kategori</th><th>Contoh Kosakata</th><th>Alasan</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Healthy Foods & Drinks</strong> (Sehat)</td>
+                <td><em>milk, orange juice, mineral water, vegetable soup, watermelon, porridge, fried fish, apples</em></td>
+                <td>Kaya vitamin, protein, dan nutrisi yang baik bagi tubuh.</td>
+              </tr>
+              <tr>
+                <td><strong>Unhealthy Foods & Drinks</strong> (Kurang Sehat)</td>
+                <td><em>soda/cola, candy/sweets, chips, junk food</em></td>
+                <td>Mengandung terlalu banyak gula, garam, atau lemak jika dikonsumsi berlebihan.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Materi 2 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">2</span>Quantifiers for Food (Satuan Makanan) <span class="lesson-pill">Lesson 2</span></span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Quantifier</strong> adalah kata satuan/wadah di depan kata benda makanan: <code>a / an + quantifier + of + food</code>.</p>
+          <table>
+            <thead>
+              <tr><th>Quantifier</th><th>Arti</th><th>Contoh</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>a bowl of</strong></td><td>semangkuk</td><td><em>a bowl of noodles, a bowl of soup, a bowl of meatballs</em></td></tr>
+              <tr><td><strong>a plate of</strong></td><td>sepiring</td><td><em>a plate of fried rice, a plate of gado-gado</em></td></tr>
+              <tr><td><strong>a slice of</strong></td><td>sepotong / seiris</td><td><em>a slice of bread, a slice of cake, a slice of pizza, a slice of watermelon</em></td></tr>
+              <tr><td><strong>a piece of</strong></td><td>sepotong</td><td><em>a piece of cheese, a piece of fried chicken</em></td></tr>
+              <tr><td><strong>a loaf of</strong></td><td>sebuah / seloyang roti</td><td><em>a loaf of bread</em></td></tr>
+              <tr><td><strong>a bar of</strong></td><td>sebatang</td><td><em>a bar of chocolate</em></td></tr>
+              <tr><td><strong>a jar of</strong></td><td>setoples</td><td><em>a jar of honey, a jar of strawberry jam</em></td></tr>
+              <tr><td><strong>a pack of</strong></td><td>sebungkus</td><td><em>a pack of biscuits, a pack of cornflakes</em></td></tr>
+              <tr><td><strong>a bunch of</strong></td><td>sesisir / seikat</td><td><em>a bunch of bananas, a bunch of grapes</em></td></tr>
+              <tr><td><strong>a scoop / cone of</strong></td><td>sesendok / sekerucut</td><td><em>a scoop of ice cream, a cone of ice cream</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Materi 3 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">3</span>Quantifiers for Drinks & Plural Quantifiers <span class="lesson-pill">Lesson 2</span></span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Satuan wadah yang umum dipakai untuk <strong>minuman</strong> (<em>drinks</em>):</p>
+          <table>
+            <thead>
+              <tr><th>Quantifier</th><th>Arti</th><th>Contoh</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>a glass of</strong></td><td>segelas</td><td><em>a glass of orange juice, a glass of water, a glass of iced tea</em></td></tr>
+              <tr><td><strong>a cup of</strong></td><td>secangkir</td><td><em>a cup of tea, a cup of coffee, a cup of hot chocolate</em></td></tr>
+              <tr><td><strong>a bottle of</strong></td><td>sebotol</td><td><em>a bottle of mineral water, a bottle of milk</em></td></tr>
+              <tr><td><strong>a carton of</strong></td><td>sekotak / sekarton</td><td><em>a carton of milk, a carton of orange juice</em></td></tr>
+              <tr><td><strong>a can of</strong></td><td>sekaleng</td><td><em>a can of soda, a can of cola</em></td></tr>
+            </tbody>
+          </table>
+          <div class="warn-box">
+            <strong>Aturan Bentuk Jamak (Plural):</strong> Tambahkan <code>-s / -es</code> pada <strong>quantifier-nya</strong>, BUKAN pada kata minuman/makanannya!<br />
+            • ✅ <em>two <strong>glasses</strong> of water</em> (bukan <em>two glass of waters</em>)<br />
+            • ✅ <em>three <strong>bowls</strong> of soup</em> (bukan <em>three bowl of soups</em>)<br />
+            • ✅ <em>two <strong>loaves</strong> of bread</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 4 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">4</span>Offering & Ordering Food/Drinks Politely <span class="lesson-pill">Lesson 2</span></span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Ungkapan sopan saat menawarkan dan memesan makanan/minuman:</p>
+          <div class="visual-box">
+            <div class="visual-part"><span><em>"Can I help you? What would you like to order?"</em></span><span class="visual-tag">Menawarkan / Menanyakan Pesanan</span></div>
+            <div class="visual-part"><span><em>"I'd like a plate of fried rice and a glass of iced tea, please."</em></span><span class="visual-tag">Memesan Sopan (I'd = I would)</span></div>
+            <div class="visual-part"><span><em>"Would you like a slice of cake?"</em></span><span class="visual-tag">Menawarkan Makanan</span></div>
+            <div class="visual-part"><span><em>"Yes, please. Thank you."</em></span><span class="visual-tag">Menerima Tawaran</span></div>
+            <div class="visual-part"><span><em>"No, thanks. I'm full."</em></span><span class="visual-tag">Menolak dengan Sopan</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 5 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">5</span>Indonesian Currency & Reading/Writing Prices <span class="lesson-pill">Lesson 3</span></span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Mengenal pecahan uang Rupiah (<em>coins</em> & <em>banknotes</em>) dan cara membacanya dalam bahasa Inggris:</p>
+          <table>
+            <thead>
+              <tr><th>Nominal</th><th>Cara Baca dalam Bahasa Inggris</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Rp500</strong></td><td><em>five hundred rupiah</em></td></tr>
+              <tr><td><strong>Rp1,000</strong></td><td><em>one thousand rupiah</em></td></tr>
+              <tr><td><strong>Rp2,500</strong></td><td><em>two thousand and five hundred rupiah</em></td></tr>
+              <tr><td><strong>Rp15,000</strong></td><td><em>fifteen thousand rupiah</em></td></tr>
+              <tr><td><strong>Rp50,000</strong></td><td><em>fifty thousand rupiah</em></td></tr>
+              <tr><td><strong>Rp75,000</strong></td><td><em>seventy-five thousand rupiah</em></td></tr>
+              <tr><td><strong>Rp100,000</strong></td><td><em>one hundred thousand rupiah</em></td></tr>
+              <tr><td><strong>Rp120,000</strong></td><td><em>one hundred and twenty thousand rupiah</em></td></tr>
+            </tbody>
+          </table>
+          <div class="tip-box">
+            <strong>Ingat:</strong> <code>hundred</code> = ratus, <code>thousand</code> = ribu. Kata <strong>rupiah</strong> tidak pernah ditambah <code>-s</code> (tetap <em>rupiah</em>, bukan <em>rupiahs</em>). Hati-hati membedakan <em>fifteen</em> (15) dan <em>fifty</em> (50)!
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 6 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">6</span>Asking & Answering About Prices <span class="lesson-pill">Lesson 3</span></span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Gunakan kata tanya <strong><code>How much</code></strong> untuk menanyakan harga, lalu sesuaikan dengan jumlah bendanya:</p>
+          <table>
+            <thead>
+              <tr><th>Jumlah</th><th>Pertanyaan</th><th>Jawaban</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tunggal (1 benda)</strong></td>
+                <td><em>How much <strong>is</strong> a bowl of soto?</em><br /><em>How much <strong>is</strong> it?</em></td>
+                <td><em><strong>It is</strong> eighteen thousand rupiah.</em><br /><em>A bowl of soto <strong>costs</strong> eighteen thousand rupiah.</em></td>
+              </tr>
+              <tr>
+                <td><strong>Jamak (&gt;1 benda)</strong></td>
+                <td><em>How much <strong>are</strong> two bottles of juice?</em><br /><em>How much <strong>are</strong> they?</em></td>
+                <td><em><strong>They are</strong> twenty thousand rupiah.</em><br /><em>Two bottles of juice <strong>cost</strong> twenty thousand rupiah.</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Materi 7 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">7</span>Shopping Dialogue, Menu, Total Price & Change <span class="lesson-pill">Lesson 3</span></span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Ungkapan penting saat berbelanja dan menghitung total belanja serta kembalian:</p>
+          <ul>
+            <li><em>"How much is it <strong>altogether</strong>?"</em> = Berapa total semuanya?</li>
+            <li><em>"Here is the money."</em> = Ini uangnya.</li>
+            <li><em>"Here is your <strong>change</strong>."</em> = Ini uang kembaliannya.</li>
+          </ul>
+          <div class="tip-box">
+            <strong>Rumus Kembalian (Change):</strong> <code>Change = Money Paid − Total Price</code><br />
+            Contoh: Total <strong>Rp35,000</strong>, membayar <strong>Rp50,000</strong> → <em>Change</em> = <strong>Rp15,000</strong> (<em>fifteen thousand rupiah</em>).
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 8 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">8</span>Health Problems (Illnesses) — Klik Kartu untuk Hafalan! <span class="lesson-pill">Lesson 4</span></span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Klik setiap kartu di bawah untuk berlatih menghafal kosakata masalah kesehatan (<em>health problems</em>) dari Lesson 4:</p>
+          <div class="flashcard-grid">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Headache</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Sakit kepala</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Stomachache</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Sakit perut</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Toothache</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Sakit gigi</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Earache</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Sakit telinga</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Fever</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Demam (suhu tubuh tinggi)</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Cough</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Batuk</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Sore Throat</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Sakit tenggorokan</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Sore Eyes</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Sakit mata</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 9 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">9</span>Using <code>have</code> vs <code>has</code> & Asking <code>What's wrong?</code> <span class="lesson-pill">Lesson 4</span></span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Perhatikan perbedaan penggunaan <strong><code>have</code></strong> dan <strong><code>has</code></strong> sesuai subjeknya:</p>
+          <table>
+            <thead>
+              <tr><th>Subjek</th><th>Kata Kerja</th><th>Contoh Kalimat</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>I, You, We, They</strong> (atau jamak: <em>Rani and I</em>)</td><td><strong>have</strong></td><td><em>I <strong>have</strong> a headache. / They <strong>have</strong> a fever.</em></td></tr>
+              <tr><td><strong>He, She, It</strong> (atau 1 orang: <em>Raka, My brother</em>)</td><td><strong>has</strong></td><td><em>He <strong>has</strong> a toothache. / She <strong>has</strong> a cough.</em></td></tr>
+            </tbody>
+          </table>
+          <div class="tip-box">
+            <strong>Menanyakan Keluhan Sakit:</strong><br />
+            • <em>"What's wrong with <strong>you</strong>?"</em> → <em>"I have a headache."</em><br />
+            • <em>"What's wrong with <strong>him</strong>?"</em> (laki-laki) → <em>"He has a fever."</em><br />
+            • <em>"What's wrong with <strong>her</strong>?"</em> (perempuan) → <em>"She has an earache."</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 10 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">10</span>Giving Health Advice, Imperatives & Healthy Habits <span class="lesson-pill">Lesson 4</span></span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <h4>1. Positive Instructions (Anjuran): <code>Verb 1 + Object</code></h4>
+          <ul>
+            <li><em>Take a rest. / Get enough rest.</em> (Istirahat yang cukup.)</li>
+            <li><em>Take some medicine.</em> (Minum obat.)</li>
+            <li><em>Drink warm water.</em> (Minum air hangat.)</li>
+            <li><em>Go to the dentist.</em> (Pergi ke dokter gigi — untuk <em>toothache</em>.)</li>
+            <li><em>Use eye drops.</em> (Gunakan obat tetes mata — untuk <em>sore eyes</em>.)</li>
+          </ul>
+          <h4>2. Negative Instructions (Larangan): <code>Don't / Do not + Verb 1 + Object</code></h4>
+          <ul>
+            <li><em>Don't eat spicy food!</em> (Jangan makan makanan pedas — untuk <em>stomachache</em>.)</li>
+            <li><em>Don't drink iced water!</em> (Jangan minum air es — untuk <em>cough / sore throat</em>.)</li>
+            <li><em>Don't eat too many candies!</em> (Jangan makan terlalu banyak permen — untuk <em>toothache</em>.)</li>
+          </ul>
+          <h4>3. Saran dengan <code>should / shouldn't</code> & Healthy Habits</h4>
+          <ul>
+            <li><em>You <strong>should</strong> get enough rest. / He <strong>shouldn't</strong> play in the rain.</em></li>
+            <li><strong>Healthy Habits:</strong> <em>Take a bath every day, exercise regularly, get enough sleep, eat healthy food, wash your hands properly, brush your teeth twice a day.</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KUIS INTERAKTIF -->
+    <section id="tab-kuis" class="section">
+      <div class="card">
+        <div class="quiz-controls">
+          <div class="control-group">
+            <label for="topicFilter" style="font-weight:700;font-size:0.9rem;">Topik:</label>
+            <select id="topicFilter" onchange="applyFilter()">
+              <option value="all">Semua Topik (40 Soal)</option>
+              <option value="1">1. Food & Drinks + Healthy/Unhealthy (4 Soal)</option>
+              <option value="2">2. Quantifiers for Food (4 Soal)</option>
+              <option value="3">3. Quantifiers for Drinks & Plural (4 Soal)</option>
+              <option value="4">4. Offering & Ordering Politely (4 Soal)</option>
+              <option value="5">5. Currency & Reading Prices (4 Soal)</option>
+              <option value="6">6. Asking & Answering Prices (4 Soal)</option>
+              <option value="7">7. Shopping, Menu & Change (4 Soal)</option>
+              <option value="8">8. Health Problems Vocabulary (4 Soal)</option>
+              <option value="9">9. Have vs Has & What's Wrong? (4 Soal)</option>
+              <option value="10">10. Health Advice & Imperatives (4 Soal)</option>
+            </select>
+
+            <label for="modeSelect" style="font-weight:700;font-size:0.9rem;">Mode:</label>
+            <select id="modeSelect" onchange="changeMode()">
+              <option value="belajar">Mode Belajar (Langsung Cek)</option>
+              <option value="ujian">Mode Ujian (Nilai di Akhir)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <button class="btn btn-outline" onclick="shuffleQuestions()">🔀 Acak Soal</button>
+            <button class="btn btn-outline" onclick="resetQuiz()">🔄 Reset</button>
+            <button class="btn btn-success" id="finishBtn" onclick="finishExam()">✅ Selesai & Lihat Nilai</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill"><div class="label">Soal</div><div class="val" id="statPos">1 / 40</div></div>
+        <div class="stat-pill"><div class="label">Terjawab</div><div class="val" id="statAnswered">0 / 40</div></div>
+        <div class="stat-pill"><div class="label">Benar</div><div class="val" id="statCorrect" style="color:var(--success)">0</div></div>
+        <div class="stat-pill"><div class="label">Nilai Sementara</div><div class="val" id="statScore">0</div></div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="result-banner" id="resultBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-weight:700;color:var(--primary-dark);">Hasil Latihan Ujian Kamu</div>
+            <div class="score-big" id="finalScoreText">0 / 100</div>
+            <div id="finalGradeMsg" style="font-weight:600;margin-top:4px;"></div>
+          </div>
+          <button class="btn btn-primary" onclick="resetQuiz()">Coba Latihan Lagi</button>
+        </div>
+        <div class="topic-recap-grid" id="topicRecapGrid"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card" id="questionCard">
+          <div class="topic-chip" id="qTopic"></div>
+          <div id="qPassageWrap"></div>
+          <p class="q-text" id="qText"></p>
+          <div class="options-list" id="optionsList"></div>
+          <div class="explanation-box" id="explanationBox"></div>
+          <div class="q-nav-footer">
+            <button class="btn btn-outline" id="prevBtn" onclick="moveQuestion(-1)">← Sebelumnya</button>
+            <span id="qCounterFooter" style="font-weight:700;color:var(--muted);font-size:0.9rem;"></span>
+            <button class="btn btn-primary" id="nextBtn" onclick="moveQuestion(1)">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div style="font-weight:800;font-size:0.98rem;">Navigasi Nomor Soal</div>
+          <div class="num-grid" id="numGrid"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1;"></i> Belum</span>
+            <span><i class="dot" style="background:var(--primary-soft);border:1px solid var(--primary);"></i> Dijawab</span>
+            <span><i class="dot" style="background:var(--success-bg);border:1px solid var(--success);"></i> Benar</span>
+            <span><i class="dot" style="background:var(--danger-bg);border:1px solid var(--danger);"></i> Salah</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: SEMUA SOAL & PEMBAHASAN -->
+    <section id="tab-pembahasan" class="section">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;">Daftar Lengkap 40 Soal & Pembahasan</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Cocok untuk dibaca ulang bersama orang tua atau dicetak.</p>
+        </div>
+        <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      </div>
+      <div id="allReviewContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = {
+      1: "1. Food & Drinks + Healthy/Unhealthy",
+      2: "2. Quantifiers for Food",
+      3: "3. Quantifiers for Drinks & Plural",
+      4: "4. Offering & Ordering Politely",
+      5: "5. Currency & Reading Prices",
+      6: "6. Asking & Answering Prices",
+      7: "7. Shopping, Menu & Change",
+      8: "8. Health Problems Vocabulary",
+      9: "9. Have vs Has & What's Wrong?",
+      10: "10. Health Advice & Imperatives"
+    };
+
+    const QUESTIONS = [
+      // 1. Food & Drinks + Healthy/Unhealthy (1-4)
+      {
+        id: 1, topic: 1,
+        passage: "",
+        question: "Which of the following groups contains ONLY healthy foods and drinks?",
+        options: [
+          "Soda, candy, chips, and burger",
+          "Milk, vegetable soup, watermelon, and orange juice",
+          "Cola, fried rice, ice cream, and lollipop",
+          "Candy, mineral water, chips, and cake"
+        ],
+        answer: 1,
+        explanation: "Milk (susu), vegetable soup (sup sayur), watermelon (semangka), dan orange juice (jus jeruk) semuanya adalah makanan dan minuman sehat yang kaya nutrisi."
+      },
+      {
+        id: 2, topic: 1,
+        passage: "",
+        question: "Drinking too much soda and eating too many candies are unhealthy because they contain too much ...",
+        options: ["vitamins", "water", "sugar", "protein"],
+        answer: 2,
+        explanation: "Minuman bersoda (soda) dan permen (candies) mengandung terlalu banyak gula (sugar) yang tidak baik bagi kesehatan gigi dan tubuh."
+      },
+      {
+        id: 3, topic: 1,
+        passage: "Look at the menu below:\n1. Fried fish\n2. Porridge\n3. Iced tea\n4. Orange juice",
+        question: "Which items are drinks?",
+        options: ["1 and 2", "1 and 3", "2 and 4", "3 and 4"],
+        answer: 3,
+        explanation: "Fried fish (ikan goreng) dan porridge (bubur) adalah makanan (foods), sedangkan iced tea (es teh) dan orange juice (jus jeruk) adalah minuman (drinks)."
+      },
+      {
+        id: 4, topic: 1,
+        passage: "\"My mother cooks delicious porridge for breakfast.\"",
+        question: "The Indonesian meaning of the word 'porridge' is ...",
+        options: ["bubur", "bakso", "nasi goreng", "mi goreng"],
+        answer: 0,
+        explanation: "Porridge berarti bubur. Meatballs = bakso, fried rice = nasi goreng, fried noodles = mi goreng."
+      },
+
+      // 2. Quantifiers for Food (5-8)
+      {
+        id: 5, topic: 2,
+        passage: "\"Rina is very hungry. She eats ... of fried rice.\"",
+        question: "The correct quantifier to complete the sentence is ...",
+        options: ["a glass", "a plate", "a bottle", "a cup"],
+        answer: 1,
+        explanation: "Nasi goreng (fried rice) disajikan di atas piring, sehingga quantifier yang tepat adalah 'a plate of' (sepiring)."
+      },
+      {
+        id: 6, topic: 2,
+        passage: "\"My father likes to eat ... of hot meatballs (bakso) when it rains.\"",
+        question: "The correct quantifier to complete the sentence is ...",
+        options: ["a bowl", "a loaf", "a bar", "a jar"],
+        answer: 0,
+        explanation: "Bakso berkuah (meatballs) disajikan dalam mangkuk, sehingga quantifier yang tepat adalah 'a bowl of' (semangkuk)."
+      },
+      {
+        id: 7, topic: 2,
+        passage: "",
+        question: "Which pair of quantifier and food is CORRECT?",
+        options: [
+          "a loaf of chocolate",
+          "a bar of bread",
+          "a jar of strawberry jam",
+          "a slice of soup"
+        ],
+        answer: 2,
+        explanation: "'a jar of strawberry jam' (setoples selai stroberi) tepat. Seharusnya 'a bar of chocolate', 'a loaf/slice of bread', dan 'a bowl of soup'."
+      },
+      {
+        id: 8, topic: 2,
+        passage: "\"I bought ... of bananas and ... of biscuits at the supermarket.\"",
+        question: "The correct quantifiers to complete the sentence are ...",
+        options: [
+          "a bunch – a pack",
+          "a jar – a slice",
+          "a bowl – a bar",
+          "a bottle – a loaf"
+        ],
+        answer: 0,
+        explanation: "Pisang menggunakan satuan 'a bunch of' (sesisir) dan biskuit kemasan menggunakan 'a pack of' (sebungkus)."
+      },
+
+      // 3. Quantifiers for Drinks & Plural Quantifiers (9-12)
+      {
+        id: 9, topic: 3,
+        passage: "\"Every morning, Grandpa drinks ... of hot coffee.\"",
+        question: "The correct quantifier to complete the sentence is ...",
+        options: ["a plate", "a cup", "a bowl", "a slice"],
+        answer: 1,
+        explanation: "Kopi panas (hot coffee) biasa diminum menggunakan cangkir, sehingga quantifier yang tepat adalah 'a cup of' (secangkir)."
+      },
+      {
+        id: 10, topic: 3,
+        passage: "\"Budi brings ... of mineral water in his school bag.\"",
+        question: "The correct quantifier to complete the sentence is ...",
+        options: ["a bottle", "a loaf", "a bar", "a bunch"],
+        answer: 0,
+        explanation: "Air mineral yang dibawa di dalam tas sekolah biasanya berbentuk botol, sehingga menggunakan 'a bottle of mineral water'."
+      },
+      {
+        id: 11, topic: 3,
+        passage: "\"Mother buys a carton of milk at the grocery store.\"",
+        question: "The phrase 'a carton of' means ...",
+        options: ["segelas", "sekaleng", "sekotak / sekarton", "setoples"],
+        answer: 2,
+        explanation: "'a carton of' berarti sekotak/sekarton (seperti susu kotak atau jus kemasan kotak)."
+      },
+      {
+        id: 12, topic: 3,
+        passage: "",
+        question: "Which sentence uses the plural quantifier CORRECTLY?",
+        options: [
+          "I drink two glass of waters every morning.",
+          "She eats two bowls of soups for lunch.",
+          "They order three glasses of orange juice.",
+          "He buys two bottle of milks."
+        ],
+        answer: 2,
+        explanation: "Pada bentuk jamak, akhiran -s/-es ditambahkan pada quantifier-nya (glasses), bukan pada kata benda yang tidak bisa dihitung (orange juice)."
+      },
+
+      // 4. Offering & Ordering Food/Drinks Politely (13-16)
+      {
+        id: 13, topic: 4,
+        passage: "Waiter: \"Good afternoon. ...\"\nSiti: \"I'd like a bowl of chicken soup and a glass of iced tea, please.\"",
+        question: "The best expression to complete the dialogue is ...",
+        options: [
+          "How old are you?",
+          "What would you like to order?",
+          "Where do you live?",
+          "What is your name?"
+        ],
+        answer: 1,
+        explanation: "Siti menjawab dengan menyebutkan pesanan makanan dan minumannya (I'd like...), sehingga pertanyaan pelayan yang tepat adalah 'What would you like to order?'."
+      },
+      {
+        id: 14, topic: 4,
+        passage: "Dina: \"Would you like a slice of cake?\"\nRaka: \"No, thanks. ...\"",
+        question: "Which sentence is the best reason to politely refuse?",
+        options: [
+          "I am very hungry.",
+          "I am full.",
+          "Give me two slices.",
+          "Yes, please."
+        ],
+        answer: 1,
+        explanation: "Untuk menolak tawaran makanan secara sopan, kita bisa mengatakan 'No, thanks. I am full.' (Tidak, terima kasih. Saya sudah kenyang)."
+      },
+      {
+        id: 15, topic: 4,
+        passage: "\"I'd like a glass of orange juice, please.\"",
+        question: "The contraction \"I'd\" stands for ...",
+        options: ["I did", "I had", "I would", "I do"],
+        answer: 2,
+        explanation: "Dalam ungkapan sopan memesan makanan/minuman, \"I'd like\" merupakan singkatan dari \"I would like\" (Saya ingin...)."
+      },
+      {
+        id: 16, topic: 4,
+        passage: "Mother: \"Do you want a cup of warm milk before sleeping?\"\nAyu: \"...\"",
+        question: "If Ayu accepts the offer politely, she should say ...",
+        options: [
+          "No, thank you.",
+          "Yes, please. Thank you, Mom.",
+          "I don't like milk.",
+          "Never mind."
+        ],
+        answer: 1,
+        explanation: "Untuk menerima tawaran secara sopan (accepting an offer), digunakan ungkapan 'Yes, please. Thank you.'."
+      },
+
+      // 5. Indonesian Currency & Reading/Writing Prices (17-20)
+      {
+        id: 17, topic: 5,
+        passage: "Price Tag: Rp15,000",
+        question: "How do we say this price in English?",
+        options: [
+          "Fifty thousand rupiah",
+          "Fifteen thousand rupiah",
+          "Five thousand rupiah",
+          "Fifteen hundred rupiah"
+        ],
+        answer: 1,
+        explanation: "15 = fifteen, 000 = thousand. Jadi Rp15,000 dibaca 'fifteen thousand rupiah'. (Hati-hati: fifty thousand = Rp50,000)."
+      },
+      {
+        id: 18, topic: 5,
+        passage: "Price Tag: Rp2,500",
+        question: "How do we write this price in words?",
+        options: [
+          "Two thousand and five hundred rupiah",
+          "Twenty-five thousand rupiah",
+          "Two hundred and fifty rupiah",
+          "Twelve thousand five hundred rupiah"
+        ],
+        answer: 0,
+        explanation: "2,000 = two thousand, 500 = five hundred. Jadi Rp2,500 = 'two thousand and five hundred rupiah'."
+      },
+      {
+        id: 19, topic: 5,
+        passage: "\"A kilo of apples is seventy-five thousand rupiah.\"",
+        question: "The correct number for the price is ...",
+        options: ["Rp17,500", "Rp57,000", "Rp75,000", "Rp70,500"],
+        answer: 2,
+        explanation: "Seventy-five = 75, thousand = ribu (000). Jadi seventy-five thousand rupiah = Rp75,000."
+      },
+      {
+        id: 20, topic: 5,
+        passage: "\"This school bag costs one hundred and twenty thousand rupiah.\"",
+        question: "The correct price is ...",
+        options: ["Rp12,000", "Rp102,000", "Rp120,000", "Rp210,000"],
+        answer: 2,
+        explanation: "One hundred and twenty = 120, thousand = 000. Jadi harganya Rp120,000."
+      },
+
+      // 6. Asking & Answering About Prices (21-24)
+      {
+        id: 21, topic: 6,
+        passage: "Buyer: \"... is a plate of fried rice?\"\nSeller: \"It is twelve thousand rupiah.\"",
+        question: "The correct question words to complete the dialogue are ...",
+        options: ["How many", "How much", "How old", "How long"],
+        answer: 1,
+        explanation: "Untuk menanyakan harga dalam bahasa Inggris selalu digunakan kata tanya 'How much'."
+      },
+      {
+        id: 22, topic: 6,
+        passage: "Sinta: \"How much ... two bottles of orange juice?\"\nSeller: \"They are twenty thousand rupiah.\"",
+        question: "The correct word to complete Sinta's question is ...",
+        options: ["is", "am", "are", "does"],
+        answer: 2,
+        explanation: "Subjeknya adalah 'two bottles of orange juice' (jamak / lebih dari satu), sehingga menggunakan to be 'are'."
+      },
+      {
+        id: 23, topic: 6,
+        passage: "\"A bowl of soto ... eighteen thousand rupiah.\"",
+        question: "The correct verb to complete the sentence is ...",
+        options: ["cost", "costs", "costing", "are"],
+        answer: 1,
+        explanation: "'A bowl of soto' adalah subjek tunggal (1 mangkuk), sehingga kata kerja 'cost' mendapat tambahan -s menjadi 'costs'."
+      },
+      {
+        id: 24, topic: 6,
+        passage: "Rudi: \"How much is a loaf of bread?\"\nBaker: \"...\"",
+        question: "Which answer is grammatically CORRECT?",
+        options: [
+          "They are ten thousand rupiah.",
+          "It are ten thousand rupiah.",
+          "It is ten thousand rupiah.",
+          "It is ten thousand rupiahs."
+        ],
+        answer: 2,
+        explanation: "'A loaf of bread' adalah tunggal sehingga kata gantinya 'It is', dan kata 'rupiah' tidak pernah ditambah akhiran -s."
+      },
+
+      // 7. Shopping Dialogue, Menu, Total Price & Change (25-28)
+      {
+        id: 25, topic: 7,
+        passage: "Yummy Restaurant Menu:\n• Fried rice: Rp15,000\n• Chicken noodles: Rp12,000\n• Iced tea: Rp5,000\n• Orange juice: Rp8,000",
+        question: "If Andi orders a plate of fried rice and a glass of iced tea, how much must he pay altogether?",
+        options: ["Rp17,000", "Rp20,000", "Rp23,000", "Rp27,000"],
+        answer: 1,
+        explanation: "Fried rice (Rp15,000) + Iced tea (Rp5,000) = Rp20,000 (twenty thousand rupiah)."
+      },
+      {
+        id: 26, topic: 7,
+        passage: "Yummy Restaurant Menu:\n• Fried rice: Rp15,000\n• Chicken noodles: Rp12,000\n• Iced tea: Rp5,000\n• Orange juice: Rp8,000",
+        question: "Lina buys two bowls of chicken noodles and a glass of orange juice. What is the total price?",
+        options: [
+          "Twenty thousand rupiah",
+          "Twenty-four thousand rupiah",
+          "Thirty-two thousand rupiah",
+          "Thirty-five thousand rupiah"
+        ],
+        answer: 2,
+        explanation: "2 × Chicken noodles (2 × Rp12,000 = Rp24,000) + Orange juice (Rp8,000) = Rp32,000 (thirty-two thousand rupiah)."
+      },
+      {
+        id: 27, topic: 7,
+        passage: "Budi: \"How much is it altogether?\"\nSeller: \"It is thirty-five thousand rupiah.\"\nBudi: \"Here is fifty thousand rupiah.\"\nSeller: \"Thank you. Here is your change.\"",
+        question: "How much change does Budi get?",
+        options: [
+          "Five thousand rupiah",
+          "Ten thousand rupiah",
+          "Fifteen thousand rupiah",
+          "Twenty-five thousand rupiah"
+        ],
+        answer: 2,
+        explanation: "Kembalian (change) = uang dibayar (Rp50,000) − total belanja (Rp35,000) = Rp15,000 (fifteen thousand rupiah)."
+      },
+      {
+        id: 28, topic: 7,
+        passage: "Seller: \"Thank you. Here is your change.\"",
+        question: "In a shopping dialogue, the word 'change' means ...",
+        options: ["daftar harga", "uang kembalian", "potongan harga", "nota belanja"],
+        answer: 1,
+        explanation: "Dalam konteks jual beli, 'change' berarti uang kembalian."
+      },
+
+      // 8. Health Problems / Illnesses Vocabulary (29-32)
+      {
+        id: 29, topic: 8,
+        passage: "\"Doni ate too many candies and forgot to brush his teeth. Now his tooth hurts very much.\"",
+        question: "Doni has a ...",
+        options: ["headache", "toothache", "stomachache", "backache"],
+        answer: 1,
+        explanation: "Gigi Doni sakit (his tooth hurts), berarti ia mengalami sakit gigi (toothache)."
+      },
+      {
+        id: 30, topic: 8,
+        passage: "\"Siti ate very spicy bakso at lunch. Now her belly hurts.\"",
+        question: "Siti has a ...",
+        options: ["stomachache", "sore throat", "sore eyes", "earache"],
+        answer: 0,
+        explanation: "Perutnya sakit (her belly hurts) setelah makan pedas, artinya ia mengalami sakit perut (stomachache)."
+      },
+      {
+        id: 31, topic: 8,
+        passage: "\"Raka's body temperature is very high. His forehead feels very hot.\"",
+        question: "Raka has a ...",
+        options: ["cough", "fever", "toothache", "backache"],
+        answer: 1,
+        explanation: "Suhu tubuh tinggi dan dahi terasa panas adalah gejala demam (fever)."
+      },
+      {
+        id: 32, topic: 8,
+        passage: "\"Ayu cannot speak loudly because her throat hurts when she swallows food.\"",
+        question: "Ayu has a ...",
+        options: ["headache", "earache", "sore throat", "runny nose"],
+        answer: 2,
+        explanation: "Tenggorokan sakit saat menelan (her throat hurts) disebut radang/sakit tenggorokan (sore throat)."
+      },
+
+      // 9. Using Have vs Has & Asking What's Wrong? (33-36)
+      {
+        id: 33, topic: 9,
+        passage: "\"My little brother ... a fever today, so he stays at home.\"",
+        question: "The correct word to complete the sentence is ...",
+        options: ["have", "has", "is", "are"],
+        answer: 1,
+        explanation: "Subjek 'My little brother' adalah orang ketiga tunggal (He), sehingga menggunakan 'has'."
+      },
+      {
+        id: 34, topic: 9,
+        passage: "\"Rani and I ... a cough because we drank too much iced water yesterday.\"",
+        question: "The correct word to complete the sentence is ...",
+        options: ["has", "have", "is", "having"],
+        answer: 1,
+        explanation: "Subjek 'Rani and I' adalah jamak (We), sehingga kata kerja yang tepat adalah 'have'."
+      },
+      {
+        id: 35, topic: 9,
+        passage: "Doctor: \"What's wrong with ...?\"\nMother: \"She has an earache.\"",
+        question: "The correct pronoun to complete the doctor's question is ...",
+        options: ["him", "her", "you", "them"],
+        answer: 1,
+        explanation: "Jawabannya menggunakan 'She' (perempuan), maka kata ganti objek setelah 'with' yang tepat adalah 'her'."
+      },
+      {
+        id: 36, topic: 9,
+        passage: "Teacher: \"You look pale, Edo. ...\"\nEdo: \"I have a headache, Ma'am.\"",
+        question: "The best question to complete the dialogue is ...",
+        options: [
+          "How much is it?",
+          "What would you like to eat?",
+          "What's wrong with you?",
+          "Where are you going?"
+        ],
+        answer: 2,
+        explanation: "Untuk menanyakan keluhan sakit seseorang yang terlihat pucat (pale), digunakan kalimat 'What's wrong with you?'."
+      },
+
+      // 10. Giving Health Advice & Imperative Instructions (37-40)
+      {
+        id: 37, topic: 10,
+        passage: "\"Budi has a toothache.\"",
+        question: "What is the best advice for Budi?",
+        options: [
+          "Go to the dentist and don't eat candies.",
+          "Use eye drops and don't watch TV.",
+          "Drink iced water and play football.",
+          "Eat spicy food every day."
+        ],
+        answer: 0,
+        explanation: "Untuk sakit gigi (toothache), saran yang paling tepat adalah pergi ke dokter gigi (go to the dentist) dan tidak makan permen (don't eat candies)."
+      },
+      {
+        id: 38, topic: 10,
+        passage: "\"Nadia has a stomachache. ... spicy food!\"",
+        question: "The correct negative instruction to complete the sentence is ...",
+        options: ["Eat", "Don't eat", "Doesn't eat", "Not eating"],
+        answer: 1,
+        explanation: "Kalimat larangan (negative imperative) dalam bahasa Inggris selalu dimulai dengan Don't / Do not + Verb 1 → \"Don't eat spicy food!\"."
+      },
+      {
+        id: 39, topic: 10,
+        passage: "\"Riko has a fever. The doctor says he ... take some medicine and get enough rest.\"",
+        question: "The correct modal verb to complete the sentence is ...",
+        options: ["should", "shouldn't", "don't", "isn't"],
+        answer: 0,
+        explanation: "Minum obat (take some medicine) dan istirahat cukup (get enough rest) adalah anjuran positif, sehingga menggunakan 'should' (sebaiknya)."
+      },
+      {
+        id: 40, topic: 10,
+        passage: "",
+        question: "Which of the following is NOT a healthy habit to keep our body healthy?",
+        options: [
+          "Wash your hands properly before eating.",
+          "Brush your teeth twice a day.",
+          "Exercise regularly and get enough sleep.",
+          "Stay up late every night playing games."
+        ],
+        answer: 3,
+        explanation: "'Stay up late every night playing games' (begadang setiap malam bermain game) bukanlah kebiasaan sehat karena membuat tubuh kurang tidur dan mudah sakit."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let mode = "belajar";
+    let examFinished = false;
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+      if (tabName === "kuis") renderQuiz();
+    }
+
+    function toggleMateri(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    function toggleAllMateri(open) {
+      document.querySelectorAll(".materi-item").forEach(item => {
+        item.classList.toggle("open", open);
+      });
+    }
+
+    function applyFilter() {
+      const val = document.getElementById("topicFilter").value;
+      if (val === "all") {
+        filteredQuestions = [...QUESTIONS];
+      } else {
+        const t = parseInt(val, 10);
+        filteredQuestions = QUESTIONS.filter(q => q.topic === t);
+      }
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function changeMode() {
+      mode = document.getElementById("modeSelect").value;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function shuffleQuestions() {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      filteredQuestions.forEach(q => delete userAnswers[q.id]);
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      saveState();
+      renderQuiz();
+    }
+
+    function selectOption(optIdx) {
+      const q = filteredQuestions[currentIndex];
+      if (mode === "belajar" && userAnswers[q.id] !== undefined) return;
+      if (mode === "ujian" && examFinished) return;
+
+      userAnswers[q.id] = optIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function moveQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < filteredQuestions.length) {
+        currentIndex = next;
+        renderQuiz();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      renderQuiz();
+    }
+
+    function finishExam() {
+      examFinished = true;
+      const total = filteredQuestions.length;
+      let correct = 0;
+      const byTopic = {};
+
+      filteredQuestions.forEach(q => {
+        if (!byTopic[q.topic]) byTopic[q.topic] = { total: 0, correct: 0 };
+        byTopic[q.topic].total++;
+        if (userAnswers[q.id] === q.answer) {
+          correct++;
+          byTopic[q.topic].correct++;
+        }
+      });
+
+      const score = Math.round((correct / total) * 100);
+      document.getElementById("finalScoreText").textContent = `${score} / 100 (${correct} dari ${total} benar)`;
+
+      let msg = "";
+      if (score >= 90) msg = "🌟 Luar biasa! Kamu sudah sangat siap menghadapi ujian!";
+      else if (score >= 75) msg = "👍 Bagus sekali! Tinggal mengulang sedikit topik yang masih salah.";
+      else if (score >= 60) msg = "💪 Cukup baik! Yuk pelajari lagi pembahasan materi di Tab 1.";
+      else msg = "📖 Tetap semangat! Baca lagi ringkasan materi lalu coba latihan ulang ya.";
+      document.getElementById("finalGradeMsg").textContent = msg;
+
+      const recapGrid = document.getElementById("topicRecapGrid");
+      recapGrid.innerHTML = "";
+      Object.keys(byTopic).forEach(tKey => {
+        const item = byTopic[tKey];
+        const ok = item.correct === item.total;
+        const div = document.createElement("div");
+        div.className = "recap-item";
+        div.innerHTML = `<span>${TOPICS[tKey]}</span><strong style="color:${ok ? 'var(--success)' : 'var(--warning)'}">${item.correct}/${item.total}</strong>`;
+        recapGrid.appendChild(div);
+      });
+
+      document.getElementById("resultBanner").classList.add("show");
+      renderQuiz();
+      document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderQuiz() {
+      const total = filteredQuestions.length;
+      const q = filteredQuestions[currentIndex];
+      const chosen = userAnswers[q.id];
+      const reveal = (mode === "belajar" && chosen !== undefined) || examFinished;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      filteredQuestions.forEach(item => {
+        if (userAnswers[item.id] !== undefined) {
+          answeredCount++;
+          if (userAnswers[item.id] === item.answer) correctCount++;
+        }
+      });
+
+      document.getElementById("statPos").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("statAnswered").textContent = `${answeredCount} / ${total}`;
+      document.getElementById("statCorrect").textContent = (mode === "belajar" || examFinished) ? correctCount : "-";
+      const scoreNow = Math.round((correctCount / total) * 100);
+      document.getElementById("statScore").textContent = (mode === "belajar" || examFinished) ? scoreNow : "-";
+      document.getElementById("progressFill").style.width = `${(answeredCount / total) * 100}%`;
+
+      document.getElementById("qTopic").textContent = `Soal #${q.id} • ${TOPICS[q.topic]}`;
+      const passageWrap = document.getElementById("qPassageWrap");
+      passageWrap.innerHTML = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+      document.getElementById("qText").textContent = `${currentIndex + 1}. ${q.question}`;
+
+      const optsEl = document.getElementById("optionsList");
+      optsEl.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (reveal) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add("correct");
+          else if (idx === chosen && chosen !== q.answer) btn.classList.add("wrong");
+        } else if (idx === chosen) {
+          btn.classList.add("selected");
+        }
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optsEl.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanationBox");
+      if (reveal) {
+        const isCorrect = chosen === q.answer;
+        expBox.className = `explanation-box show ${isCorrect ? "ok" : "err"}`;
+        const statusText = chosen === undefined
+          ? `Belum dijawab • Kunci Jawaban: ${LETTERS[q.answer]}`
+          : (isCorrect ? `✅ Benar! (Jawaban: ${LETTERS[q.answer]})` : `❌ Kurang tepat. Kunci Jawaban: ${LETTERS[q.answer]}`);
+        expBox.innerHTML = `<strong>${statusText}</strong><div style="margin-top:6px;"><strong>Pembahasan:</strong> ${q.explanation}</div>`;
+      } else {
+        expBox.className = "explanation-box";
+        expBox.innerHTML = "";
+      }
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === total - 1;
+      document.getElementById("qCounterFooter").textContent = `Soal ${currentIndex + 1} dari ${total}`;
+
+      const grid = document.getElementById("numGrid");
+      grid.innerHTML = "";
+      filteredQuestions.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.className = "num-btn";
+        b.textContent = i + 1;
+        if (i === currentIndex) b.classList.add("current");
+        const ans = userAnswers[item.id];
+        if (ans !== undefined) {
+          if (mode === "belajar" || examFinished) {
+            b.classList.add(ans === item.answer ? "correct" : "wrong");
+          } else {
+            b.classList.add("answered");
+          }
+        }
+        b.onclick = () => jumpTo(i);
+        grid.appendChild(b);
+      });
+    }
+
+    function renderAllReview() {
+      const container = document.getElementById("allReviewContainer");
+      container.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+        const passageHtml = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+        const optsHtml = q.options.map((o, i) => {
+          const bold = i === q.answer ? "font-weight:700;color:var(--success);" : "";
+          return `<div style="${bold}">${LETTERS[i]}. ${o}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div class="topic-chip">${TOPICS[q.topic]}</div>
+          ${passageHtml}
+          <div style="font-weight:700;margin-bottom:8px;">${idx + 1}. ${q.question}</div>
+          <div style="padding-left:6px;font-size:0.94rem;">${optsHtml}</div>
+          <div class="review-ans">
+            <strong>Kunci Jawaban: ${LETTERS[q.answer]}</strong><br />
+            <strong>Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("bing_kls5_answers", JSON.stringify(userAnswers));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("bing_kls5_answers");
+        if (saved) userAnswers = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    loadState();
+    renderAllReview();
+    renderQuiz();
+  </script>
+</body>
+</html>

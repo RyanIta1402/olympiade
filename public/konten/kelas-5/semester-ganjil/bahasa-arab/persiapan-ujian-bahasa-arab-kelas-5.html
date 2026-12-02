@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persiapan Ujian Semester Ganjil — Bahasa Arab Kelas 5</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #0284c7;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Arabic Typography */
+    .ar {
+      font-family: "Traditional Arabic", "Amiri", "Scheherazade New", "Segoe UI", Tahoma, sans-serif;
+      font-size: 1.38em;
+      line-height: 1.9;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-weight: 600;
+    }
+    .ar-block {
+      font-family: "Traditional Arabic", "Amiri", "Scheherazade New", "Segoe UI", Tahoma, sans-serif;
+      font-size: 1.45rem;
+      line-height: 2.15;
+      direction: rtl;
+      text-align: right;
+    }
+    .ar-lg {
+      font-family: "Traditional Arabic", "Amiri", "Scheherazade New", "Segoe UI", Tahoma, sans-serif;
+      font-size: 1.65rem;
+      line-height: 1.7;
+      direction: rtl;
+      font-weight: 700;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(15, 118, 110, 0.22);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    /* Materi Accordion */
+    .materi-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .materi-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      width: 100%;
+      background: var(--surface);
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .materi-header:hover { background: var(--primary-soft); }
+    .materi-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+    .materi-title-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .materi-chevron {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .materi-item.open .materi-chevron { transform: rotate(180deg); }
+    .materi-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .materi-item.open .materi-body { display: block; }
+    .materi-body h4 {
+      margin: 14px 0 6px;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+    .materi-body ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    .materi-body li { margin-bottom: 4px; }
+
+    .tip-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.93rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Mufradat Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .flashcard {
+      background: linear-gradient(135deg, #f0fdfa, #e0f2fe);
+      border: 2px solid #99f6e4;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flashcard:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.14);
+    }
+    .flashcard.flipped {
+      background: linear-gradient(135deg, #dcfce7, #ecfdf5);
+      border-color: #86efac;
+    }
+    .flashcard .fc-front {
+      color: var(--primary-dark);
+    }
+    .flashcard .fc-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .flashcard .fc-back {
+      display: none;
+      font-size: 0.95rem;
+      color: #14532d;
+      font-weight: 700;
+    }
+    .flashcard.flipped .fc-front,
+    .flashcard.flipped .fc-hint { display: none; }
+    .flashcard.flipped .fc-back { display: block; }
+
+    /* Hiwar visual box */
+    .hiwar-box {
+      background: #fffdf7;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.94rem;
+    }
+    .hiwar-part {
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+    }
+    .hiwar-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Quiz Controls */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .stat-pill .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stat-pill .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+
+    .topic-chip {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .q-passage {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+      font-size: 0.98rem;
+      white-space: pre-line;
+    }
+    .q-passage.rtl-box {
+      border-left: none;
+      border-right: 4px solid var(--primary);
+      direction: rtl;
+      text-align: right;
+      font-family: "Traditional Arabic", "Amiri", "Scheherazade New", "Segoe UI", Tahoma, sans-serif;
+      font-size: 1.45rem;
+      line-height: 2.1;
+    }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.94rem;
+    }
+    .explanation-box.show { display: block; }
+    .explanation-box.ok {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+    .explanation-box.err {
+      background: var(--danger-bg);
+      border: 1.5px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .q-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Number Navigator */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .num-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 7px 0;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s;
+    }
+    .num-btn:hover { border-color: var(--primary); }
+    .num-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.25);
+    }
+    .num-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .num-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .num-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Result Summary */
+    .result-banner {
+      background: linear-gradient(135deg, #f0fdfa, #ecfeff);
+      border: 2px solid #5eead4;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .result-banner.show { display: block; }
+    .score-big {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+    .topic-recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .recap-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+
+    /* All Questions Review Tab */
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .review-ans {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--success-bg);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #14532d;
+    }
+
+    @media print {
+      .tabs, .quiz-controls, .no-print { display: none !important; }
+      body { background: #fff; }
+      .section { display: block !important; }
+      #tab-kuis { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">Persiapan Ujian Semester Ganjil • MI/SD Kelas 5 (Buku Salam 5)</div>
+    <h1>Bahasa Arab: Pembahasan Materi & 40 Soal Interaktif</h1>
+    <p>Mencakup Bab 1 (Anggota Tubuh), Bab 2 (Profesi), Bab 3 (Kebun Binatang), Gramatika & Asesmen Sumatif</p>
+  </header>
+
+  <main class="container">
+    <nav class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('materi', this)">📚 Pembahasan Materi (10 Topik)</button>
+      <button class="tab-btn" onclick="switchTab('kuis', this)">✏️ Latihan 40 Soal Interaktif</button>
+      <button class="tab-btn" onclick="switchTab('pembahasan', this)">📋 Semua Soal & Pembahasan</button>
+    </nav>
+
+    <!-- TAB 1: MATERI -->
+    <section id="tab-materi" class="section active">
+      <div class="materi-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">Ringkasan Materi Semester Ganjil (10 Topik Inti)</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Klik setiap topik untuk membuka kosakata (mufradat), gramatika (tarakib), dan contohnya.</p>
+        </div>
+        <div class="control-group">
+          <button class="btn btn-outline" onclick="toggleAllMateri(true)">Buka Semua</button>
+          <button class="btn btn-outline" onclick="toggleAllMateri(false)">Tutup Semua</button>
+        </div>
+      </div>
+
+      <!-- Materi 1 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">1</span>Kosakata Anggota Tubuh (<span class="ar">أَعْضَاءُ الْجِسْمِ</span>)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Materi Bab 1 yang diujikan kembali pada Asesmen Sumatif Semester Ganjil mencakup nama-nama anggota tubuh manusia:</p>
+          <table>
+            <thead>
+              <tr><th>Bahasa Arab</th><th>Cara Baca</th><th>Arti</th><th>Jenis</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="ar">رَأْسٌ</td><td>ra'sun</td><td>Kepala</td><td>Mudzakkar</td></tr>
+              <tr><td class="ar">شَعْرٌ</td><td>sya'run</td><td>Rambut</td><td>Mudzakkar</td></tr>
+              <tr><td class="ar">عَيْنٌ</td><td>'ainun</td><td>Mata</td><td><strong>Muannats*</strong></td></tr>
+              <tr><td class="ar">أُذُنٌ</td><td>udzunun</td><td>Telinga</td><td><strong>Muannats*</strong></td></tr>
+              <tr><td class="ar">أَنْفٌ</td><td>anfun</td><td>Hidung</td><td>Mudzakkar</td></tr>
+              <tr><td class="ar">فَمٌ</td><td>famun</td><td>Mulut</td><td>Mudzakkar</td></tr>
+              <tr><td class="ar">سِنٌّ / أَسْنَانٌ</td><td>sinnun / asnaanun</td><td>Gigi / Gigi-gigi</td><td>Mudzakkar</td></tr>
+              <tr><td class="ar">لِسَانٌ</td><td>lisaanun</td><td>Lidah</td><td>Mudzakkar</td></tr>
+              <tr><td class="ar">يَدٌ</td><td>yadun</td><td>Tangan</td><td><strong>Muannats*</strong></td></tr>
+              <tr><td class="ar">رِجْلٌ</td><td>rijlun</td><td>Kaki</td><td><strong>Muannats*</strong></td></tr>
+              <tr><td class="ar">بَطْنٌ / صَدْرٌ</td><td>bathnun / shadrun</td><td>Perut / Dada</td><td>Mudzakkar</td></tr>
+            </tbody>
+          </table>
+          <div class="warn-box">
+            <strong>Ingat Aturan Khusus (*):</strong> Anggota tubuh yang <strong>berpasangan</strong> (mata <span class="ar">عَيْنٌ</span>, telinga <span class="ar">أُذُنٌ</span>, tangan <span class="ar">يَدٌ</span>, kaki <span class="ar">رِجْلٌ</span>) dalam bahasa Arab dihukumi <strong>Muannats (perempuan)</strong>, sehingga memakai <span class="ar">هٰذِهِ</span> / <span class="ar">تِلْكَ</span>. Contoh: <span class="ar">هٰذِهِ عَيْنٌ سَلِيمَةٌ</span> (Ini mata yang sehat).
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 2 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">2</span>Fungsi Anggota Tubuh (<span class="ar">مَنَافِعُ أَعْضَاءِ الْجِسْمِ</span>)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Pola kalimat fungsi anggota tubuh menggunakan kata kerja + huruf <span class="ar">بِـ</span> (dengan):</p>
+          <ul>
+            <li><span class="ar">نَنْظُرُ بِالْعَيْنِ</span> — Kita melihat dengan <strong>mata</strong>.</li>
+            <li><span class="ar">نَسْمَعُ بِالْأُذُنِ</span> — Kita mendengar dengan <strong>telinga</strong>.</li>
+            <li><span class="ar">نَشُمُّ بِالْأَنْفِ</span> — Kita mencium bau dengan <strong>hidung</strong>.</li>
+            <li><span class="ar">نَأْكُلُ وَنَتَكَلَّمُ بِالْفَمِ</span> — Kita makan dan berbicara dengan <strong>mulut</strong>.</li>
+            <li><span class="ar">نَكْتُبُ وَنَمْسِكُ بِالْيَدِ</span> — Kita menulis dan memegang dengan <strong>tangan</strong>.</li>
+            <li><span class="ar">نَمْشِي وَنَجْرِي بِالرِّجْلِ</span> — Kita berjalan dan berlari dengan <strong>kaki</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 3 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">3</span>Kosakata Profesi (<span class="ar">الْمِهْنَةُ</span>) — Mudzakkar & Muannats</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Pada Bab 2 (<span class="ar">الْمِهْنَةُ</span>), nama profesi dibedakan antara laki-laki (<strong>Mudzakkar</strong>) dan perempuan (<strong>Muannats</strong>, ditandai akhiran ta' marbuthah <span class="ar">ة</span>):</p>
+          <table>
+            <thead>
+              <tr><th>Mudzakkar (Lk)</th><th>Muannats (Pr)</th><th>Arti Profesi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="ar">طَبِيبٌ</td><td class="ar">طَبِيبَةٌ</td><td>Dokter</td></tr>
+              <tr><td class="ar">مُمَرِّضٌ</td><td class="ar">مُمَرِّضَةٌ</td><td>Perawat</td></tr>
+              <tr><td class="ar">مُدَرِّسٌ</td><td class="ar">مُدَرِّسَةٌ</td><td>Guru</td></tr>
+              <tr><td class="ar">فَلَّاحٌ</td><td class="ar">فَلَّاحَةٌ</td><td>Petani</td></tr>
+              <tr><td class="ar">تَاجِرٌ</td><td class="ar">تَاجِرَةٌ</td><td>Pedagang</td></tr>
+              <tr><td class="ar">شُرْطِيٌّ</td><td class="ar">شُرْطِيَّةٌ</td><td>Polisi</td></tr>
+              <tr><td class="ar">مُهَنْدِسٌ</td><td class="ar">مُهَنْدِسَةٌ</td><td>Insinyur / Arsitek</td></tr>
+              <tr><td class="ar">مُوَظَّفٌ</td><td class="ar">مُوَظَّفَةٌ</td><td>Pegawai / Karyawan</td></tr>
+              <tr><td class="ar">طَيَّارٌ / جُنْدِيٌّ</td><td class="ar">طَيَّارَةٌ / جُنْدِيَّةٌ</td><td>Pilot / Tentara</td></tr>
+              <tr><td class="ar">سَائِقٌ / طَبَّاخٌ</td><td class="ar">سَائِقَةٌ / طَبَّاخَةٌ</td><td>Sopir / Koki</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Materi 4 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">4</span>Tempat Kerja & Tugas Profesi (<span class="ar">أَيْنَ يَعْمَلُ...؟</span>)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Untuk menanyakan tempat kerja, digunakan <span class="ar">أَيْنَ يَعْمَلُ ...؟</span> (untuk laki-laki) dan <span class="ar">أَيْنَ تَعْمَلُ ...؟</span> (untuk perempuan):</p>
+          <table>
+            <thead>
+              <tr><th>Profesi</th><th>Tempat Kerja</th><th>Tugas Utama</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="ar">الطَّبِيبُ / الْمُمَرِّضَةُ</td><td><span class="ar">فِي الْمُسْتَشْفَى</span> (di rumah sakit)</td><td>Mengobati & merawat pasien (<span class="ar">يُعَالِجُ الْمَرْضَى</span>)</td></tr>
+              <tr><td class="ar">الْمُدَرِّسُ / الْمُدَرِّسَةُ</td><td><span class="ar">فِي الْمَدْرَسَةِ</span> (di sekolah)</td><td>Mengajar murid (<span class="ar">يُدَرِّسُ التَّلَامِيذَ</span>)</td></tr>
+              <tr><td class="ar">الْفَلَّاحُ</td><td><span class="ar">فِي الْمَزْرَعَةِ</span> (di sawah/ladang)</td><td>Menanam padi (<span class="ar">يَزْرَعُ الرُّزَّ</span>)</td></tr>
+              <tr><td class="ar">التَّاجِرُ / التَّاجِرَةُ</td><td><span class="ar">فِي السُّوقِ / الْمَقْصَفِ</span> (di pasar/kantin)</td><td>Menjual barang/makanan (<span class="ar">يَبِيعُ الْبَضَائِعَ</span>)</td></tr>
+              <tr><td class="ar">الشُّرْطِيُّ</td><td><span class="ar">فِي الشَّارِعِ</span> (di jalan raya)</td><td>Mengatur lalu lintas (<span class="ar">يُنَظِّمُ الْمُرُورَ</span>)</td></tr>
+              <tr><td class="ar">الْمُوَظَّفُ</td><td><span class="ar">فِي الْمَكْتَبِ / الْإِدَارَةِ</span> (di kantor)</td><td>Bekerja di kantor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Materi 5 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">5</span>Gramatika Profesi (<span class="ar">اِسْمُ الْإِشَارَةِ + الضَّمِيرُ + الصِّفَةُ</span>)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Sesuai tabel Gramatika Bab 2, semua unsur kalimat harus <strong>selaras (mudzakkar dengan mudzakkar, muannats dengan muannats)</strong>:</p>
+          <table>
+            <thead>
+              <tr><th>Isim Isyarah</th><th>Keluarga</th><th>Dhamir</th><th>Profesi</th><th>Sifat (Na'at)</th><th>Arti</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="ar">هٰذَا</td><td class="ar">أَخِي</td><td class="ar">هُوَ</td><td class="ar">طَبِيبٌ</td><td class="ar">مَاهِرٌ</td><td>Ini saudaraku (lk), dia dokter yang pandai.</td></tr>
+              <tr><td class="ar">هٰذِهِ</td><td class="ar">أُخْتِي</td><td class="ar">هِيَ</td><td class="ar">مُدَرِّسَةٌ</td><td class="ar">نَشِيطَةٌ</td><td>Ini saudariku (pr), dia guru yang rajin.</td></tr>
+              <tr><td class="ar">ذٰلِكَ</td><td class="ar">عَمِّي</td><td class="ar">هُوَ</td><td class="ar">تَاجِرٌ</td><td class="ar">أَمِينٌ</td><td>Itu pamanku, dia pedagang yang jujur.</td></tr>
+              <tr><td class="ar">تِلْكَ</td><td class="ar">عَمَّتِي</td><td class="ar">هِيَ</td><td class="ar">مُمَرِّضَةٌ</td><td class="ar">مُجْتَهِدَةٌ</td><td>Itu bibiku, dia perawat yang bersungguh-sungguh.</td></tr>
+            </tbody>
+          </table>
+          <div class="tip-box">
+            <strong>Kunci Cepat:</strong><br />
+            • Laki-laki (Mudzakkar): <span class="ar">هٰذَا / ذٰلِكَ</span> + <span class="ar">هُوَ</span> + profesi tanpa <span class="ar">ة</span> + sifat tanpa <span class="ar">ة</span>.<br />
+            • Perempuan (Muannats): <span class="ar">هٰذِهِ / تِلْكَ</span> + <span class="ar">هِيَ</span> + profesi ber-<span class="ar">ة</span> + sifat ber-<span class="ar">ة</span>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 6 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">6</span>Kosakata Kebun Binatang (<span class="ar">حَدِيقَةُ الْحَيَوَانَاتِ</span>)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Materi Bab 3 (<span class="ar">حَدِيقَةُ الْحَيَوَانَاتِ</span>) memuat nama-nama hewan dan istilah di kebun binatang:</p>
+          <table>
+            <thead>
+              <tr><th>Bahasa Arab</th><th>Arti</th><th>Bahasa Arab</th><th>Arti</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="ar">أَسَدٌ</td><td>Singa</td><td class="ar">فِيلٌ</td><td>Gajah</td></tr>
+              <tr><td class="ar">زَرَافَةٌ</td><td>Jerapah</td><td class="ar">نَمِرٌ</td><td>Harimau</td></tr>
+              <tr><td class="ar">قِرْدٌ</td><td>Monyet / Kera</td><td class="ar">جَمَلٌ</td><td>Unta</td></tr>
+              <tr><td class="ar">حِصَانٌ</td><td>Kuda</td><td class="ar">غَزَالٌ</td><td>Rusa / Kijang</td></tr>
+              <tr><td class="ar">تِمْسَاحٌ</td><td>Buaya</td><td class="ar">ثُعْبَانٌ</td><td>Ular</td></tr>
+              <tr><td class="ar">طَيْرٌ (طُيُورٌ)</td><td>Burung</td><td class="ar">سَمَكٌ</td><td>Ikan</td></tr>
+              <tr><td class="ar">بَقَرَةٌ</td><td>Sapi</td><td class="ar">دَجَاجَةٌ</td><td>Ayam betina</td></tr>
+              <tr><td class="ar">حِمَارٌ وَحْشِيٌّ</td><td>Zebra</td><td class="ar">قَفَصٌ</td><td>Kandang / Sangkar</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Materi 7 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">7</span>Ciri, Sifat & Makanan Hewan</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <ul>
+            <li><span class="ar">حَيَوَانٌ مُفْتَرِسٌ</span> (hewan buas): <span class="ar">الْأَسَدُ، النَّمِرُ، التِّمْسَاحُ</span> — biasanya berada di dalam kandang (<span class="ar">فِي الْقَفَصِ</span>).</li>
+            <li><span class="ar">حَيَوَانٌ أَلِيفٌ</span> (hewan jinak): <span class="ar">الْبَقَرَةُ، الْحِصَانُ، الدَّجَاجَةُ، الْغَزَالُ</span>.</li>
+            <li><span class="ar">الْفِيلُ جِسْمُهُ كَبِيرٌ</span> — Gajah tubuhnya <strong>besar</strong>.</li>
+            <li><span class="ar">الزَّرَافَةُ رَقَبَتُهَا طَوِيلَةٌ</span> — Jerapah lehernya <strong>panjang</strong>.</li>
+            <li><span class="ar">الْأَسَدُ يَأْكُلُ اللَّحْمَ</span> — Singa memakan <strong>daging</strong>.</li>
+            <li><span class="ar">الْقِرْدُ يَأْكُلُ الْمَوْزَ</span> — Monyet memakan <strong>pisang</strong>.</li>
+            <li><span class="ar">الْبَقَرَةُ تَأْكُلُ الْعُشْبَ</span> — Sapi memakan <strong>rumput</strong>.</li>
+            <li><span class="ar">السَّمَكُ يَعِيشُ فِي الْمَاءِ</span> — Ikan hidup di <strong>air</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 8 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">8</span>Gramatika Kebun Binatang (<span class="ar">اِسْمُ الْإِشَارَةِ + اِسْمٌ + صِفَةٌ</span>)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Sesuai tabel Gramatika Bab 3, sifat (<span class="ar">صِفَةٌ / نَعْتٌ</span>) harus mengikuti jenis (mudzakkar/muannats) nama hewannya:</p>
+          <table>
+            <thead>
+              <tr><th>Isim Isyarah</th><th>Nama Hewan</th><th>Sifat</th><th>Kalimat Lengkap & Arti</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="ar">هٰذَا</td><td class="ar">فِيلٌ</td><td class="ar">كَبِيرٌ</td><td><span class="ar">هٰذَا فِيلٌ كَبِيرٌ</span> (Ini gajah yang besar)</td></tr>
+              <tr><td class="ar">هٰذِهِ</td><td class="ar">زَرَافَةٌ</td><td class="ar">طَوِيلَةٌ</td><td><span class="ar">هٰذِهِ زَرَافَةٌ طَوِيلَةٌ</span> (Ini jerapah yang tinggi)</td></tr>
+              <tr><td class="ar">ذٰلِكَ</td><td class="ar">أَسَدٌ</td><td class="ar">مُفْتَرِسٌ</td><td><span class="ar">ذٰلِكَ أَسَدٌ مُفْتَرِسٌ</span> (Itu singa yang buas)</td></tr>
+              <tr><td class="ar">تِلْكَ</td><td class="ar">بَقَرَةٌ</td><td class="ar">سَمِينَةٌ</td><td><span class="ar">تِلْكَ بَقَرَةٌ سَمِينَةٌ</span> (Itu sapi yang gemuk)</td></tr>
+            </tbody>
+          </table>
+          <div class="tip-box">
+            <strong>Pola Mubtada' + Khabar:</strong> Jika diawali <span class="ar">الْـ</span>, maka sifatnya menjadi khabar tanpa <span class="ar">الْـ</span>.<br />
+            Contoh: <span class="ar">الْفِيلُ كَبِيرٌ</span> (Gajah itu besar), <span class="ar">الزَّرَافَةُ طَوِيلَةٌ</span> (Jerapah itu tinggi).
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 9 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">9</span>Percakapan (<span class="ar">الْحِوَارُ</span>) & Kata Tanya (<span class="ar">أَدَوَاتُ الْاِسْتِفْهَامِ</span>)</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Kata tanya yang sering keluar pada percakapan Bab 1–3:</p>
+          <ul>
+            <li><span class="ar">مَا / مَاذَا</span> (Apa) — untuk menanyakan benda, hewan, atau profesi.</li>
+            <li><span class="ar">مَنْ</span> (Siapa) — untuk menanyakan orang.</li>
+            <li><span class="ar">أَيْنَ / إِلَى أَيْنَ</span> (Di mana / Ke mana) — untuk menanyakan tempat.</li>
+            <li><span class="ar">هَلْ</span> (Apakah) — dijawab dengan <span class="ar">نَعَمْ</span> (Ya) atau <span class="ar">لَا</span> (Tidak).</li>
+          </ul>
+          <div class="hiwar-box">
+            <div class="hiwar-part">
+              <span class="hiwar-tag">Tanya Profesi</span>
+              <span class="ar">مَنْ هٰذَا؟ — هٰذَا أَبِي، هُوَ فَلَّاحٌ فِي الْمَزْرَعَةِ.</span>
+            </div>
+            <div class="hiwar-part">
+              <span class="hiwar-tag">Tanya Tempat Kerja</span>
+              <span class="ar">أَيْنَ يَعْمَلُ الطَّبِيبُ؟ — هُوَ يَعْمَلُ فِي الْمُسْتَشْفَى.</span>
+            </div>
+            <div class="hiwar-part">
+              <span class="hiwar-tag">Tanya Liburan</span>
+              <span class="ar">إِلَى أَيْنَ تَذْهَبُ فِي الْعُطْلَةِ؟ — أَذْهَبُ إِلَى حَدِيقَةِ الْحَيَوَانَاتِ.</span>
+            </div>
+            <div class="hiwar-part">
+              <span class="hiwar-tag">Tanya Ya/Tidak</span>
+              <span class="ar">هَلْ تِلْكَ أُمُّكَ؟ — نَعَمْ، تِلْكَ أُمِّي، هِيَ مُدَرِّسَةٌ.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 10 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">10</span>Kartu Hafalan Mufradat Penting — Klik Kartu untuk Melihat Arti!</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Klik setiap kartu di bawah ini untuk melatih hafalan kosakata kunci dari Bab 1, Bab 2, dan Bab 3 sebelum mengerjakan 40 soal latihan:</p>
+          <div class="flashcard-grid">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front ar-lg">أُذُنٌ</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Telinga (Muannats)</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front ar-lg">أَنْفٌ</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Hidung (untuk mencium bau)</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front ar-lg">مُمَرِّضَةٌ</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Perawat perempuan</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front ar-lg">الْمَزْرَعَةُ</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Sawah / Ladang</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front ar-lg">الْمُسْتَشْفَى</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Rumah Sakit</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front ar-lg">زَرَافَةٌ</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Jerapah (lehernya panjang)</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front ar-lg">تِمْسَاحٌ</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Buaya (hewan buas)</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front ar-lg">حَيَوَانٌ مُفْتَرِسٌ</div>
+              <div class="fc-hint">Klik untuk lihat arti</div>
+              <div class="fc-back">Hewan buas (pemakan daging)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KUIS INTERAKTIF -->
+    <section id="tab-kuis" class="section">
+      <div class="card">
+        <div class="quiz-controls">
+          <div class="control-group">
+            <label for="topicFilter" style="font-weight:700;font-size:0.9rem;">Topik:</label>
+            <select id="topicFilter" onchange="applyFilter()">
+              <option value="all">Semua Topik (40 Soal)</option>
+              <option value="1">1. Kosakata Anggota Tubuh (4 Soal)</option>
+              <option value="2">2. Fungsi Anggota Tubuh (4 Soal)</option>
+              <option value="3">3. Kosakata Profesi (4 Soal)</option>
+              <option value="4">4. Tempat Kerja & Tugas Profesi (4 Soal)</option>
+              <option value="5">5. Gramatika Profesi (4 Soal)</option>
+              <option value="6">6. Kosakata Kebun Binatang (4 Soal)</option>
+              <option value="7">7. Ciri, Sifat & Makanan Hewan (4 Soal)</option>
+              <option value="8">8. Gramatika Kebun Binatang (4 Soal)</option>
+              <option value="9">9. Percakapan & Kata Tanya (4 Soal)</option>
+              <option value="10">10. Bacaan (AKMI) & Terjemahan (4 Soal)</option>
+            </select>
+
+            <label for="modeSelect" style="font-weight:700;font-size:0.9rem;">Mode:</label>
+            <select id="modeSelect" onchange="changeMode()">
+              <option value="belajar">Mode Belajar (Langsung Cek)</option>
+              <option value="ujian">Mode Ujian (Nilai di Akhir)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <button class="btn btn-outline" onclick="shuffleQuestions()">🔀 Acak Soal</button>
+            <button class="btn btn-outline" onclick="resetQuiz()">🔄 Reset</button>
+            <button class="btn btn-success" id="finishBtn" onclick="finishExam()">✅ Selesai & Lihat Nilai</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill"><div class="label">Soal</div><div class="val" id="statPos">1 / 40</div></div>
+        <div class="stat-pill"><div class="label">Terjawab</div><div class="val" id="statAnswered">0 / 40</div></div>
+        <div class="stat-pill"><div class="label">Benar</div><div class="val" id="statCorrect" style="color:var(--success)">0</div></div>
+        <div class="stat-pill"><div class="label">Nilai Sementara</div><div class="val" id="statScore">0</div></div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="result-banner" id="resultBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-weight:700;color:var(--primary-dark);">Hasil Latihan Ujian Bahasa Arab Kamu</div>
+            <div class="score-big" id="finalScoreText">0 / 100</div>
+            <div id="finalGradeMsg" style="font-weight:600;margin-top:4px;"></div>
+          </div>
+          <button class="btn btn-primary" onclick="resetQuiz()">Coba Latihan Lagi</button>
+        </div>
+        <div class="topic-recap-grid" id="topicRecapGrid"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card" id="questionCard">
+          <div class="topic-chip" id="qTopic"></div>
+          <div id="qPassageWrap"></div>
+          <p class="q-text" id="qText"></p>
+          <div class="options-list" id="optionsList"></div>
+          <div class="explanation-box" id="explanationBox"></div>
+          <div class="q-nav-footer">
+            <button class="btn btn-outline" id="prevBtn" onclick="moveQuestion(-1)">← Sebelumnya</button>
+            <span id="qCounterFooter" style="font-weight:700;color:var(--muted);font-size:0.9rem;"></span>
+            <button class="btn btn-primary" id="nextBtn" onclick="moveQuestion(1)">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div style="font-weight:800;font-size:0.98rem;">Navigasi Nomor Soal</div>
+          <div class="num-grid" id="numGrid"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1;"></i> Belum</span>
+            <span><i class="dot" style="background:var(--primary-soft);border:1px solid var(--primary);"></i> Dijawab</span>
+            <span><i class="dot" style="background:var(--success-bg);border:1px solid var(--success);"></i> Benar</span>
+            <span><i class="dot" style="background:var(--danger-bg);border:1px solid var(--danger);"></i> Salah</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: SEMUA SOAL & PEMBAHASAN -->
+    <section id="tab-pembahasan" class="section">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;">Daftar Lengkap 40 Soal & Pembahasan</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Cocok untuk dibaca ulang bersama orang tua atau dicetak.</p>
+        </div>
+        <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      </div>
+      <div id="allReviewContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = {
+      1: "1. Kosakata Anggota Tubuh",
+      2: "2. Fungsi Anggota Tubuh",
+      3: "3. Kosakata Profesi",
+      4: "4. Tempat Kerja & Tugas Profesi",
+      5: "5. Gramatika Profesi",
+      6: "6. Kosakata Kebun Binatang",
+      7: "7. Ciri, Sifat & Makanan Hewan",
+      8: "8. Gramatika Kebun Binatang",
+      9: "9. Percakapan & Kata Tanya",
+      10: "10. Bacaan (AKMI) & Terjemahan"
+    };
+
+    const QUESTIONS = [
+      // 1. Kosakata Anggota Tubuh (1-4)
+      {
+        id: 1, topic: 1,
+        passage: "",
+        question: "Arti dari kata <span class='ar'>أَنْفٌ</span> dan <span class='ar'>أُذُنٌ</span> secara berurutan adalah ...",
+        options: [
+          "Mata dan mulut",
+          "Hidung dan telinga",
+          "Tangan dan kaki",
+          "Kepala dan rambut"
+        ],
+        answer: 1,
+        explanation: "<span class='ar'>أَنْفٌ</span> (anfun) artinya hidung, sedangkan <span class='ar'>أُذُنٌ</span> (udzunun) artinya telinga."
+      },
+      {
+        id: 2, topic: 1,
+        passage: "",
+        question: "Bahasa Arab dari 'gigi' dan 'lidah' adalah ...",
+        options: [
+          "<span class='ar'>سِنٌّ وَ لِسَانٌ</span>",
+          "<span class='ar'>شَعْرٌ وَ رَأْسٌ</span>",
+          "<span class='ar'>يَدٌ وَ رِجْلٌ</span>",
+          "<span class='ar'>بَطْنٌ وَ صَدْرٌ</span>"
+        ],
+        answer: 0,
+        explanation: "<span class='ar'>سِنٌّ</span> (jamaknya <span class='ar'>أَسْنَانٌ</span>) artinya gigi, dan <span class='ar'>لِسَانٌ</span> artinya lidah."
+      },
+      {
+        id: 3, topic: 1,
+        passage: "<span class='ar'>... عَيْنٌ جَمِيلَةٌ.</span>",
+        rtlPassage: true,
+        question: "Kata tunjuk (isim isyarah) yang tepat untuk melengkapi kalimat di atas adalah ...",
+        options: [
+          "<span class='ar'>هٰذَا</span>",
+          "<span class='ar'>ذٰلِكَ</span>",
+          "<span class='ar'>هٰذِهِ</span>",
+          "<span class='ar'>هُوَ</span>"
+        ],
+        answer: 2,
+        explanation: "Kata <span class='ar'>عَيْنٌ</span> (mata) adalah anggota tubuh yang berpasangan sehingga dihukumi muannats. Oleh karena itu menggunakan <span class='ar'>هٰذِهِ</span>."
+      },
+      {
+        id: 4, topic: 1,
+        passage: "",
+        question: "Kelompok anggota tubuh berikut yang SEMUANYA dihukumi muannats (berpasangan) adalah ...",
+        options: [
+          "<span class='ar'>رَأْسٌ، أَنْفٌ، فَمٌ</span>",
+          "<span class='ar'>عَيْنٌ، أُذُنٌ، يَدٌ</span>",
+          "<span class='ar'>شَعْرٌ، بَطْنٌ، صَدْرٌ</span>",
+          "<span class='ar'>فَمٌ، لِسَانٌ، رَأْسٌ</span>"
+        ],
+        answer: 1,
+        explanation: "Mata (<span class='ar'>عَيْنٌ</span>), telinga (<span class='ar'>أُذُنٌ</span>), dan tangan (<span class='ar'>يَدٌ</span>) adalah anggota tubuh yang berpasangan sehingga semuanya dihukumi muannats."
+      },
+
+      // 2. Fungsi Anggota Tubuh (5-8)
+      {
+        id: 5, topic: 2,
+        passage: "<span class='ar'>نَحْنُ نَسْمَعُ صَوْتَ الْمُدَرِّسِ بِـ ...</span>",
+        rtlPassage: true,
+        question: "Kata yang tepat untuk melengkapi kalimat di atas adalah ...",
+        options: [
+          "<span class='ar'>الْعَيْنِ</span>",
+          "<span class='ar'>الْأُذُنِ</span>",
+          "<span class='ar'>الْأَنْفِ</span>",
+          "<span class='ar'>الرِّجْلِ</span>"
+        ],
+        answer: 1,
+        explanation: "<span class='ar'>نَسْمَعُ</span> artinya 'kita mendengar'. Kita mendengar suara guru dengan telinga (<span class='ar'>بِالْأُذُنِ</span>)."
+      },
+      {
+        id: 6, topic: 2,
+        passage: "<span class='ar'>نَشُمُّ رَائِحَةَ الْوَرْدَةِ بِالْأَنْفِ.</span>",
+        rtlPassage: true,
+        question: "Arti dari kalimat bahasa Arab di atas adalah ...",
+        options: [
+          "Kita melihat bunga mawar dengan mata",
+          "Kita memetik bunga mawar dengan tangan",
+          "Kita mencium harum bunga mawar dengan hidung",
+          "Kita berjalan menuju taman bunga dengan kaki"
+        ],
+        answer: 2,
+        explanation: "<span class='ar'>نَشُمُّ</span> (kita mencium bau), <span class='ar'>رَائِحَةَ الْوَرْدَةِ</span> (harum bunga mawar), <span class='ar'>بِالْأَنْفِ</span> (dengan hidung)."
+      },
+      {
+        id: 7, topic: 2,
+        passage: "<span class='ar'>نَحْنُ نَمْشِي إِلَى الْمَدْرَسَةِ بِـ ...</span>",
+        rtlPassage: true,
+        question: "Anggota tubuh yang tepat untuk melengkapi kalimat tersebut adalah ...",
+        options: [
+          "<span class='ar'>الْفَمِ</span>",
+          "<span class='ar'>الْيَدِ</span>",
+          "<span class='ar'>الرِّجْلِ</span>",
+          "<span class='ar'>الشَّعْرِ</span>"
+        ],
+        answer: 2,
+        explanation: "<span class='ar'>نَمْشِي</span> artinya 'kita berjalan'. Kita berjalan ke sekolah menggunakan kaki (<span class='ar'>بِالرِّجْلِ</span>)."
+      },
+      {
+        id: 8, topic: 2,
+        passage: "",
+        question: "Pasangan kegiatan dan anggota tubuh yang PALING TEPAT adalah ...",
+        options: [
+          "<span class='ar'>نَنْظُرُ بِالْأُذُنِ</span>",
+          "<span class='ar'>نَأْكُلُ بِالْأَنْفِ</span>",
+          "<span class='ar'>نَكْتُبُ بِالْيَدِ</span>",
+          "<span class='ar'>نَسْمَعُ بِالْعَيْنِ</span>"
+        ],
+        answer: 2,
+        explanation: "<span class='ar'>نَكْتُبُ بِالْيَدِ</span> artinya 'kita menulis dengan tangan', yang merupakan pasangan yang benar."
+      },
+
+      // 3. Kosakata Profesi (9-12)
+      {
+        id: 9, topic: 3,
+        passage: "",
+        question: "Bahasa Arab dari 'perawat perempuan' adalah ...",
+        options: [
+          "<span class='ar'>طَبِيبَةٌ</span>",
+          "<span class='ar'>مُمَرِّضَةٌ</span>",
+          "<span class='ar'>مُدَرِّسَةٌ</span>",
+          "<span class='ar'>تَاجِرَةٌ</span>"
+        ],
+        answer: 1,
+        explanation: "<span class='ar'>مُمَرِّضَةٌ</span> artinya perawat perempuan. Sedangkan <span class='ar'>طَبِيبَةٌ</span> dokter perempuan, <span class='ar'>مُدَرِّسَةٌ</span> guru perempuan, dan <span class='ar'>تَاجِرَةٌ</span> pedagang perempuan."
+      },
+      {
+        id: 10, topic: 3,
+        passage: "",
+        question: "Arti dari kata <span class='ar'>فَلَّاحٌ</span> dan <span class='ar'>مُهَنْدِسٌ</span> secara berurutan adalah ...",
+        options: [
+          "Petani dan insinyur",
+          "Polisi dan tentara",
+          "Pedagang dan pegawai",
+          "Pilot dan sopir"
+        ],
+        answer: 0,
+        explanation: "<span class='ar'>فَلَّاحٌ</span> artinya petani, sedangkan <span class='ar'>مُهَنْدِسٌ</span> artinya insinyur / arsitek."
+      },
+      {
+        id: 11, topic: 3,
+        passage: "",
+        question: "Bentuk muannats (perempuan) dari kata <span class='ar'>شُرْطِيٌّ</span> (polisi) dan <span class='ar'>مُوَظَّفٌ</span> (pegawai) adalah ...",
+        options: [
+          "<span class='ar'>شُرْطِيَّةٌ وَ مُوَظَّفَةٌ</span>",
+          "<span class='ar'>شُرْطِيٌّ وَ مُوَظَّفَةٌ</span>",
+          "<span class='ar'>شُرْطِيَّةٌ وَ مُوَظَّفٌ</span>",
+          "<span class='ar'>شُرْطَةٌ وَ وَظِيفَةٌ</span>"
+        ],
+        answer: 0,
+        explanation: "Untuk mengubah profesi mudzakkar menjadi muannats, ditambahkan huruf ta' marbuthah (<span class='ar'>ة</span>) di akhir kata: <span class='ar'>شُرْطِيَّةٌ</span> dan <span class='ar'>مُوَظَّفَةٌ</span>."
+      },
+      {
+        id: 12, topic: 3,
+        passage: "",
+        question: "Profesi yang bertugas mengemudikan pesawat terbang dalam bahasa Arab disebut ...",
+        options: [
+          "<span class='ar'>سَائِقٌ</span>",
+          "<span class='ar'>جُنْدِيٌّ</span>",
+          "<span class='ar'>طَيَّارٌ</span>",
+          "<span class='ar'>طَبَّاخٌ</span>"
+        ],
+        answer: 2,
+        explanation: "<span class='ar'>طَيَّارٌ</span> artinya pilot. Sedangkan <span class='ar'>سَائِقٌ</span> sopir, <span class='ar'>جُنْدِيٌّ</span> tentara, dan <span class='ar'>طَبَّاخٌ</span> koki."
+      },
+
+      // 4. Tempat Kerja & Tugas Profesi (13-16)
+      {
+        id: 13, topic: 4,
+        passage: "<span class='ar'>أَيْنَ يَعْمَلُ الْفَلَّاحُ؟ هُوَ يَعْمَلُ فِي ...</span>",
+        rtlPassage: true,
+        question: "Jawaban yang tepat untuk melengkapi kalimat di atas adalah ...",
+        options: [
+          "<span class='ar'>الْمُسْتَشْفَى</span>",
+          "<span class='ar'>الْمَزْرَعَةِ</span>",
+          "<span class='ar'>الْمَدْرَسَةِ</span>",
+          "<span class='ar'>السُّوقِ</span>"
+        ],
+        answer: 1,
+        explanation: "Petani (<span class='ar'>الْفَلَّاحُ</span>) bekerja di sawah/ladang (<span class='ar'>فِي الْمَزْرَعَةِ</span>)."
+      },
+      {
+        id: 14, topic: 4,
+        passage: "<span class='ar'>أُمِّي طَبِيبَةٌ، هِيَ تَعْمَلُ فِي ...</span>",
+        rtlPassage: true,
+        question: "Tempat kerja yang sesuai dengan profesi ibu pada kalimat di atas adalah ...",
+        options: [
+          "<span class='ar'>الْمُسْتَشْفَى</span>",
+          "<span class='ar'>الشَّارِعِ</span>",
+          "<span class='ar'>الْمَزْرَعَةِ</span>",
+          "<span class='ar'>السُّوقِ</span>"
+        ],
+        answer: 0,
+        explanation: "Dokter perempuan (<span class='ar'>طَبِيبَةٌ</span>) bekerja di rumah sakit (<span class='ar'>فِي الْمُسْتَشْفَى</span>)."
+      },
+      {
+        id: 15, topic: 4,
+        passage: "<span class='ar'>التَّاجِرُ يَبِيعُ الْبَضَائِعَ فِي ...</span>",
+        rtlPassage: true,
+        question: "Kata yang tepat untuk melengkapi kalimat di atas adalah ...",
+        options: [
+          "<span class='ar'>الْمَسْجِدِ</span>",
+          "<span class='ar'>الْمَكْتَبَةِ</span>",
+          "<span class='ar'>السُّوقِ</span>",
+          "<span class='ar'>الْمَلْعَبِ</span>"
+        ],
+        answer: 2,
+        explanation: "Pedagang (<span class='ar'>التَّاجِرُ</span>) menjual barang dagangan (<span class='ar'>يَبِيعُ الْبَضَائِعَ</span>) di pasar (<span class='ar'>فِي السُّوقِ</span>)."
+      },
+      {
+        id: 16, topic: 4,
+        passage: "",
+        question: "Profesi yang bekerja mengatur ketertiban lalu lintas di jalan raya (<span class='ar'>فِي الشَّارِعِ</span>) adalah ...",
+        options: [
+          "<span class='ar'>الشُّرْطِيُّ</span>",
+          "<span class='ar'>الطَّبَّاخُ</span>",
+          "<span class='ar'>الْمُدَرِّسُ</span>",
+          "<span class='ar'>الْخَيَّاطُ</span>"
+        ],
+        answer: 0,
+        explanation: "Polisi (<span class='ar'>الشُّرْطِيُّ</span>) bertugas mengatur lalu lintas dan menjaga keamanan di jalan raya (<span class='ar'>فِي الشَّارِعِ</span>)."
+      },
+
+      // 5. Gramatika Profesi (17-20)
+      {
+        id: 17, topic: 5,
+        passage: "<span class='ar'>هٰذِهِ أُخْتِي، ... مُدَرِّسَةٌ نَشِيطَةٌ.</span>",
+        rtlPassage: true,
+        question: "Kata ganti (dhamir) yang tepat untuk melengkapi kalimat tersebut adalah ...",
+        options: [
+          "<span class='ar'>هُوَ</span>",
+          "<span class='ar'>هِيَ</span>",
+          "<span class='ar'>أَنْتَ</span>",
+          "<span class='ar'>نَحْنُ</span>"
+        ],
+        answer: 1,
+        explanation: "<span class='ar'>أُخْتِي</span> (saudara perempuanku) adalah muannats, sehingga kata ganti 'dia perempuan' yang tepat adalah <span class='ar'>هِيَ</span>."
+      },
+      {
+        id: 18, topic: 5,
+        passage: "<span class='ar'>ذٰلِكَ عَمِّي، هُوَ تَاجِرٌ ...</span>",
+        rtlPassage: true,
+        question: "Kata sifat (na'at) yang tepat untuk melengkapi kalimat di atas adalah ...",
+        options: [
+          "<span class='ar'>أَمِينَةٌ</span>",
+          "<span class='ar'>نَشِيطَةٌ</span>",
+          "<span class='ar'>أَمِينٌ</span>",
+          "<span class='ar'>مَاهِرَةٌ</span>"
+        ],
+        answer: 2,
+        explanation: "<span class='ar'>تَاجِرٌ</span> adalah mudzakkar (tanpa ة), sehingga kata sifatnya juga harus mudzakkar (tanpa ة), yaitu <span class='ar'>أَمِينٌ</span> (jujur)."
+      },
+      {
+        id: 19, topic: 5,
+        passage: "<span class='ar'>... عَمَّتِي، هِيَ مُمَرِّضَةٌ مُجْتَهِدَةٌ.</span>",
+        rtlPassage: true,
+        question: "Kata tunjuk jauh (isim isyarah lil ba'id) yang tepat untuk kalimat tersebut adalah ...",
+        options: [
+          "<span class='ar'>هٰذَا</span>",
+          "<span class='ar'>ذٰلِكَ</span>",
+          "<span class='ar'>تِلْكَ</span>",
+          "<span class='ar'>هٰذِهِ</span>"
+        ],
+        answer: 2,
+        explanation: "Kata tunjuk jauh ('itu') untuk perempuan (<span class='ar'>عَمَّتِي</span> = bibiku) adalah <span class='ar'>تِلْكَ</span>."
+      },
+      {
+        id: 20, topic: 5,
+        passage: "",
+        question: "Susunan kalimat gramatika profesi di bawah ini yang PALING BENAR adalah ...",
+        options: [
+          "<span class='ar'>هٰذَا أَخِي، هِيَ طَبِيبٌ مَاهِرٌ</span>",
+          "<span class='ar'>هٰذِهِ أَخِي، هُوَ طَبِيبَةٌ مَاهِرَةٌ</span>",
+          "<span class='ar'>هٰذَا أَخِي، هُوَ طَبِيبٌ مَاهِرٌ</span>",
+          "<span class='ar'>هٰذَا أُخْتِي، هُوَ طَبِيبٌ مَاهِرَةٌ</span>"
+        ],
+        answer: 2,
+        explanation: "Semua unsur pada <span class='ar'>هٰذَا أَخِي، هُوَ طَبِيبٌ مَاهِرٌ</span> selaras dalam bentuk mudzakkar: <span class='ar'>هٰذَا</span> + <span class='ar'>أَخِي</span> + <span class='ar'>هُوَ</span> + <span class='ar'>طَبِيبٌ</span> + <span class='ar'>مَاهِرٌ</span>."
+      },
+
+      // 6. Kosakata Kebun Binatang (21-24)
+      {
+        id: 21, topic: 6,
+        passage: "",
+        question: "Arti dari <span class='ar'>حَدِيقَةُ الْحَيَوَانَاتِ</span> adalah ...",
+        options: [
+          "Taman bunga",
+          "Kebun binatang",
+          "Hutan belantara",
+          "Kandang burung"
+        ],
+        answer: 1,
+        explanation: "<span class='ar'>حَدِيقَةٌ</span> artinya taman/kebun dan <span class='ar'>الْحَيَوَانَاتِ</span> artinya binatang-binatang, sehingga artinya kebun binatang."
+      },
+      {
+        id: 22, topic: 6,
+        passage: "",
+        question: "Bahasa Arab dari 'gajah' dan 'jerapah' secara berurutan adalah ...",
+        options: [
+          "<span class='ar'>أَسَدٌ وَ نَمِرٌ</span>",
+          "<span class='ar'>فِيلٌ وَ زَرَافَةٌ</span>",
+          "<span class='ar'>قِرْدٌ وَ غَزَالٌ</span>",
+          "<span class='ar'>جَمَلٌ وَ حِصَانٌ</span>"
+        ],
+        answer: 1,
+        explanation: "<span class='ar'>فِيلٌ</span> artinya gajah dan <span class='ar'>زَرَافَةٌ</span> artinya jerapah."
+      },
+      {
+        id: 23, topic: 6,
+        passage: "",
+        question: "Arti dari kata <span class='ar'>تِمْسَاحٌ</span> dan <span class='ar'>ثُعْبَانٌ</span> adalah ...",
+        options: [
+          "Buaya dan ular",
+          "Singa dan harimau",
+          "Ikan dan burung",
+          "Kuda dan unta"
+        ],
+        answer: 0,
+        explanation: "<span class='ar'>تِمْسَاحٌ</span> artinya buaya, sedangkan <span class='ar'>ثُعْبَانٌ</span> artinya ular."
+      },
+      {
+        id: 24, topic: 6,
+        passage: "",
+        question: "Hewan yang disebut <span class='ar'>حِمَارٌ وَحْشِيٌّ</span> dalam bahasa Indonesia adalah ...",
+        options: [
+          "Kuda nil",
+          "Unta",
+          "Zebra",
+          "Beruang"
+        ],
+        answer: 2,
+        explanation: "<span class='ar'>حِمَارٌ وَحْشِيٌّ</span> adalah nama bahasa Arab untuk hewan zebra."
+      },
+
+      // 7. Ciri, Sifat & Makanan Hewan (25-28)
+      {
+        id: 25, topic: 7,
+        passage: "<span class='ar'>الزَّرَافَةُ رَقَبَتُهَا ...</span>",
+        rtlPassage: true,
+        question: "Kata sifat yang paling sesuai untuk ciri jerapah pada kalimat di atas adalah ...",
+        options: [
+          "<span class='ar'>قَصِيرَةٌ</span> (pendek)",
+          "<span class='ar'>طَوِيلَةٌ</span> (panjang)",
+          "<span class='ar'>صَغِيرَةٌ</span> (kecil)",
+          "<span class='ar'>مُفْتَرِسَةٌ</span> (buas)"
+        ],
+        answer: 1,
+        explanation: "Jerapah (<span class='ar'>الزَّرَافَةُ</span>) memiliki ciri khas leher (<span class='ar'>رَقَبَتُهَا</span>) yang panjang (<span class='ar'>طَوِيلَةٌ</span>)."
+      },
+      {
+        id: 26, topic: 7,
+        passage: "<span class='ar'>الْأَسَدُ حَيَوَانٌ مُفْتَرِسٌ، هُوَ يَأْكُلُ ...</span>",
+        rtlPassage: true,
+        question: "Makanan singa yang tepat untuk melengkapi kalimat tersebut adalah ...",
+        options: [
+          "<span class='ar'>الْعُشْبَ</span> (rumput)",
+          "<span class='ar'>الْمَوْزَ</span> (pisang)",
+          "<span class='ar'>اللَّحْمَ</span> (daging)",
+          "<span class='ar'>الرُّزَّ</span> (nasi)"
+        ],
+        answer: 2,
+        explanation: "Singa (<span class='ar'>الْأَسَدُ</span>) adalah hewan buas (<span class='ar'>حَيَوَانٌ مُفْتَرِسٌ</span>) yang memakan daging (<span class='ar'>اللَّحْمَ</span>)."
+      },
+      {
+        id: 27, topic: 7,
+        passage: "<span class='ar'>الْقِرْدُ يَأْكُلُ الْمَوْزَ، وَالسَّمَكُ يَعِيشُ فِي ...</span>",
+        rtlPassage: true,
+        question: "Kata yang tepat untuk melengkapi kalimat di atas adalah ...",
+        options: [
+          "<span class='ar'>الْمَاءِ</span> (air)",
+          "<span class='ar'>السَّمَاءِ</span> (langit)",
+          "<span class='ar'>الشَّجَرِ</span> (pohon)",
+          "<span class='ar'>الْمَدْرَسَةِ</span> (sekolah)"
+        ],
+        answer: 0,
+        explanation: "Ikan (<span class='ar'>السَّمَكُ</span>) hidup (<span class='ar'>يَعِيشُ</span>) di dalam air (<span class='ar'>فِي الْمَاءِ</span>)."
+      },
+      {
+        id: 28, topic: 7,
+        passage: "",
+        question: "Kelompok hewan berikut yang SEMUANYA termasuk hewan buas (<span class='ar'>حَيَوَانٌ مُفْتَرِسٌ</span>) adalah ...",
+        options: [
+          "<span class='ar'>الْبَقَرَةُ، الدَّجَاجَةُ، الْغَزَالُ</span>",
+          "<span class='ar'>الْأَسَدُ، النَّمِرُ، التِّمْسَاحُ</span>",
+          "<span class='ar'>الْحِصَانُ، الْجَمَلُ، السَّمَكُ</span>",
+          "<span class='ar'>الزَّرَافَةُ، الْقِرْدُ، الطَّيْرُ</span>"
+        ],
+        answer: 1,
+        explanation: "Singa (<span class='ar'>الْأَسَدُ</span>), harimau (<span class='ar'>النَّمِرُ</span>), dan buaya (<span class='ar'>التِّمْسَاحُ</span>) semuanya adalah hewan buas."
+      },
+
+      // 8. Gramatika Kebun Binatang (29-32)
+      {
+        id: 29, topic: 8,
+        passage: "<span class='ar'>هٰذَا فِيلٌ ...</span>",
+        rtlPassage: true,
+        question: "Kata sifat yang tepat untuk melengkapi kalimat di atas adalah ...",
+        options: [
+          "<span class='ar'>كَبِيرَةٌ</span>",
+          "<span class='ar'>كَبِيرٌ</span>",
+          "<span class='ar'>صَغِيرَةٌ</span>",
+          "<span class='ar'>طَوِيلَةٌ</span>"
+        ],
+        answer: 1,
+        explanation: "<span class='ar'>فِيلٌ</span> (gajah) adalah mudzakkar, sehingga sifatnya juga harus mudzakkar tanpa ة, yaitu <span class='ar'>كَبِيرٌ</span> (besar)."
+      },
+      {
+        id: 30, topic: 8,
+        passage: "<span class='ar'>تِلْكَ بَقَرَةٌ ...</span>",
+        rtlPassage: true,
+        question: "Kata sifat yang sesuai dengan kaidah muannats untuk kalimat di atas adalah ...",
+        options: [
+          "<span class='ar'>سَمِينٌ</span>",
+          "<span class='ar'>كَبِيرٌ</span>",
+          "<span class='ar'>سَمِينَةٌ</span>",
+          "<span class='ar'>سَرِيعٌ</span>"
+        ],
+        answer: 2,
+        explanation: "<span class='ar'>بَقَرَةٌ</span> (sapi betina) adalah muannats (berakhiran ة), maka sifatnya harus berakhiran ة juga, yaitu <span class='ar'>سَمِينَةٌ</span> (gemuk)."
+      },
+      {
+        id: 31, topic: 8,
+        passage: "<span class='ar'>... زَرَافَةٌ طَوِيلَةٌ.</span>",
+        rtlPassage: true,
+        question: "Isim isyarah (kata tunjuk dekat) yang tepat untuk kalimat tersebut adalah ...",
+        options: [
+          "<span class='ar'>هٰذَا</span>",
+          "<span class='ar'>هٰذِهِ</span>",
+          "<span class='ar'>ذٰلِكَ</span>",
+          "<span class='ar'>هُوَ</span>"
+        ],
+        answer: 1,
+        explanation: "<span class='ar'>زَرَافَةٌ</span> adalah muannats, sehingga kata tunjuk dekat ('ini') yang tepat adalah <span class='ar'>هٰذِهِ</span>."
+      },
+      {
+        id: 32, topic: 8,
+        passage: "",
+        question: "Kalimat berpola Mubtada' + Khabar yang BENAR di bawah ini adalah ...",
+        options: [
+          "<span class='ar'>الْفِيلُ كَبِيرَةٌ</span>",
+          "<span class='ar'>الزَّرَافَةُ طَوِيلٌ</span>",
+          "<span class='ar'>الْأَسَدُ مُفْتَرِسٌ</span>",
+          "<span class='ar'>الْبَقَرَةُ أَلِيفٌ</span>"
+        ],
+        answer: 2,
+        explanation: "<span class='ar'>الْأَسَدُ</span> (mudzakkar) berpasangan dengan khabar mudzakkar <span class='ar'>مُفْتَرِسٌ</span>. Pilihan lainnya tidak selaras antara mudzakkar dan muannats."
+      },
+
+      // 9. Percakapan & Kata Tanya (33-36)
+      {
+        id: 33, topic: 9,
+        passage: "<span class='ar'>حَسَنٌ : ... تَذْهَبُ فِي الْعُطْلَةِ يَا عَلِيُّ؟\nعَلِيٌّ : أَذْهَبُ إِلَى حَدِيقَةِ الْحَيَوَانَاتِ.</span>",
+        rtlPassage: true,
+        question: "Kata tanya yang tepat untuk melengkapi percakapan di atas adalah ...",
+        options: [
+          "<span class='ar'>مَنْ</span>",
+          "<span class='ar'>إِلَى أَيْنَ</span>",
+          "<span class='ar'>مَاذَا</span>",
+          "<span class='ar'>هَلْ</span>"
+        ],
+        answer: 1,
+        explanation: "Jawaban Ali menyebutkan tempat tujuan (<span class='ar'>إِلَى حَدِيقَةِ الْحَيَوَانَاتِ</span> = ke kebun binatang), sehingga kata tanya yang tepat adalah <span class='ar'>إِلَى أَيْنَ</span> (Ke mana)."
+      },
+      {
+        id: 34, topic: 9,
+        passage: "<span class='ar'>فَاطِمَةُ : هَلْ أَبُوكِ مُدَرِّسٌ؟\nعَائِشَةُ : ...، أَبِي طَبِيبٌ فِي الْمُسْتَشْفَى.</span>",
+        rtlPassage: true,
+        question: "Kata yang tepat untuk melengkapi jawaban Aisyah adalah ...",
+        options: [
+          "<span class='ar'>نَعَمْ</span>",
+          "<span class='ar'>لَا</span>",
+          "<span class='ar'>أَيْنَ</span>",
+          "<span class='ar'>مَا</span>"
+        ],
+        answer: 1,
+        explanation: "Fatimah bertanya apakah ayah Aisyah seorang guru, namun Aisyah menjawab ayahnya seorang dokter. Karena berbeda, jawaban diawali dengan <span class='ar'>لَا</span> (Tidak)."
+      },
+      {
+        id: 35, topic: 9,
+        passage: "<span class='ar'>أَحْمَدُ : ... هٰذَا الرَّجُلُ؟\nسَالِمٌ : هٰذَا عَمِّي، هُوَ شُرْطِيٌّ.</span>",
+        rtlPassage: true,
+        question: "Kata tanya yang tepat untuk menanyakan orang pada dialog tersebut adalah ...",
+        options: [
+          "<span class='ar'>مَا</span>",
+          "<span class='ar'>أَيْنَ</span>",
+          "<span class='ar'>مَنْ</span>",
+          "<span class='ar'>هَلْ</span>"
+        ],
+        answer: 2,
+        explanation: "Untuk menanyakan siapa orangnya ('Siapa laki-laki ini?'), digunakan kata tanya <span class='ar'>مَنْ</span>."
+      },
+      {
+        id: 36, topic: 9,
+        passage: "<span class='ar'>زَيْدٌ : مَاذَا فِي حَدِيقَةِ الْحَيَوَانَاتِ؟\nعُمَرُ : ...</span>",
+        rtlPassage: true,
+        question: "Jawaban yang paling sesuai untuk pertanyaan Zaid adalah ...",
+        options: [
+          "<span class='ar'>فِيهَا حَيَوَانَاتٌ كَثِيرَةٌ مِثْلُ الْفِيلِ وَالْأَسَدِ.</span>",
+          "<span class='ar'>هُوَ يَعْمَلُ فِي الْمُسْتَشْفَى.</span>",
+          "<span class='ar'>أَذْهَبُ إِلَى الْمَدْرَسَةِ صَبَاحًا.</span>",
+          "<span class='ar'>نَعَمْ، هٰذِهِ عَيْنٌ جَمِيلَةٌ.</span>"
+        ],
+        answer: 0,
+        explanation: "Pertanyaan menanyakan 'Ada apa di kebun binatang?', maka jawaban yang tepat adalah 'Di dalamnya ada banyak hewan seperti gajah dan singa'."
+      },
+
+      // 10. Pemahaman Bacaan (AKMI) & Terjemahan (37-40)
+      {
+        id: 37, topic: 10,
+        passage: "<span class='ar'>فِي يَوْمِ الْعُطْلَةِ، ذَهَبَ أَحْمَدُ مَعَ أُسْرَتِهِ إِلَى حَدِيقَةِ الْحَيَوَانَاتِ. رَأَى أَحْمَدُ هُنَاكَ فِيلًا كَبِيرًا وَزَرَافَةً طَوِيلَةً وَأَسَدًا مُفْتَرِسًا فِي الْقَفَصِ. كَانَ أَحْمَدُ مَسْرُورًا جِدًّا.</span>",
+        rtlPassage: true,
+        question: "Berdasarkan teks bacaan di atas, di manakah singa buas itu berada?",
+        options: [
+          "Di sawah (<span class='ar'>فِي الْمَزْرَعَةِ</span>)",
+          "Di dalam kandang (<span class='ar'>فِي الْقَفَصِ</span>)",
+          "Di dalam air (<span class='ar'>فِي الْمَاءِ</span>)",
+          "Di pasar (<span class='ar'>فِي السُّوقِ</span>)"
+        ],
+        answer: 1,
+        explanation: "Pada teks tertulis <span class='ar'>وَأَسَدًا مُفْتَرِسًا فِي الْقَفَصِ</span> yang artinya 'dan singa yang buas di dalam kandang'."
+      },
+      {
+        id: 38, topic: 10,
+        passage: "<span class='ar'>فِي يَوْمِ الْعُطْلَةِ، ذَهَبَ أَحْمَدُ مَعَ أُسْرَتِهِ إِلَى حَدِيقَةِ الْحَيَوَانَاتِ. رَأَى أَحْمَدُ هُنَاكَ فِيلًا كَبِيرًا وَزَرَافَةً طَوِيلَةً وَأَسَدًا مُفْتَرِسًا فِي الْقَفَصِ. كَانَ أَحْمَدُ مَسْرُورًا جِدًّا.</span>",
+        rtlPassage: true,
+        question: "Kapan dan bersama siapa Ahmad pergi ke kebun binatang?",
+        options: [
+          "Pada hari Senin bersama gurunya",
+          "Pada hari libur bersama keluarganya",
+          "Pada malam hari bersama teman-temannya",
+          "Pada hari Jumat sendirian"
+        ],
+        answer: 1,
+        explanation: "<span class='ar'>فِي يَوْمِ الْعُطْلَةِ</span> artinya 'pada hari libur' dan <span class='ar'>مَعَ أُسْرَتِهِ</span> artinya 'bersama keluarganya'."
+      },
+      {
+        id: 39, topic: 10,
+        passage: "",
+        question: "Terjemahan bahasa Arab yang tepat untuk kalimat 'Guru mengajar murid-murid di sekolah' adalah ...",
+        options: [
+          "<span class='ar'>الطَّبِيبُ يُعَالِجُ الْمَرْضَى فِي الْمُسْتَشْفَى</span>",
+          "<span class='ar'>الْمُدَرِّسُ يُدَرِّسُ التَّلَامِيذَ فِي الْمَدْرَسَةِ</span>",
+          "<span class='ar'>الْفَلَّاحُ يَزْرَعُ الرُّزَّ فِي الْمَزْرَعَةِ</span>",
+          "<span class='ar'>التَّاجِرَةُ تَبِيعُ الطَّعَامَ فِي الْمَقْصَفِ</span>"
+        ],
+        answer: 1,
+        explanation: "<span class='ar'>الْمُدَرِّسُ</span> (guru), <span class='ar'>يُدَرِّسُ</span> (mengajar), <span class='ar'>التَّلَامِيذَ</span> (murid-murid), <span class='ar'>فِي الْمَدْرَسَةِ</span> (di sekolah)."
+      },
+      {
+        id: 40, topic: 10,
+        passage: "",
+        question: "Terjemahan bahasa Arab yang tepat untuk kalimat 'Pedagang perempuan itu berjualan makanan di kantin' adalah ...",
+        options: [
+          "<span class='ar'>التَّاجِرَةُ تَبِيعُ الطَّعَامَ فِي الْمَقْصَفِ</span>",
+          "<span class='ar'>التَّاجِرُ يَبِيعُ الْفَوَاكِهَ فِي السُّوقِ</span>",
+          "<span class='ar'>الْمُمَرِّضَةُ تَعْمَلُ فِي الْمُسْتَشْفَى</span>",
+          "<span class='ar'>الطَّبَّاخُ يَطْبُخُ الطَّعَامَ فِي الْمَطْبَخِ</span>"
+        ],
+        answer: 0,
+        explanation: "<span class='ar'>التَّاجِرَةُ</span> (pedagang perempuan), <span class='ar'>تَبِيعُ</span> (menjual/berjualan), <span class='ar'>الطَّعَامَ</span> (makanan), <span class='ar'>فِي الْمَقْصَفِ</span> (di kantin)."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let mode = "belajar";
+    let examFinished = false;
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+      if (tabName === "kuis") renderQuiz();
+    }
+
+    function toggleMateri(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    function toggleAllMateri(open) {
+      document.querySelectorAll(".materi-item").forEach(item => {
+        item.classList.toggle("open", open);
+      });
+    }
+
+    function applyFilter() {
+      const val = document.getElementById("topicFilter").value;
+      if (val === "all") {
+        filteredQuestions = [...QUESTIONS];
+      } else {
+        const t = parseInt(val, 10);
+        filteredQuestions = QUESTIONS.filter(q => q.topic === t);
+      }
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function changeMode() {
+      mode = document.getElementById("modeSelect").value;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function shuffleQuestions() {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      filteredQuestions.forEach(q => delete userAnswers[q.id]);
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      saveState();
+      renderQuiz();
+    }
+
+    function selectOption(optIdx) {
+      const q = filteredQuestions[currentIndex];
+      if (mode === "belajar" && userAnswers[q.id] !== undefined) return;
+      if (mode === "ujian" && examFinished) return;
+
+      userAnswers[q.id] = optIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function moveQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < filteredQuestions.length) {
+        currentIndex = next;
+        renderQuiz();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      renderQuiz();
+    }
+
+    function finishExam() {
+      examFinished = true;
+      const total = filteredQuestions.length;
+      let correct = 0;
+      const byTopic = {};
+
+      filteredQuestions.forEach(q => {
+        if (!byTopic[q.topic]) byTopic[q.topic] = { total: 0, correct: 0 };
+        byTopic[q.topic].total++;
+        if (userAnswers[q.id] === q.answer) {
+          correct++;
+          byTopic[q.topic].correct++;
+        }
+      });
+
+      const score = Math.round((correct / total) * 100);
+      document.getElementById("finalScoreText").textContent = `${score} / 100 (${correct} dari ${total} benar)`;
+
+      let msg = "";
+      if (score >= 90) msg = "🌟 Mumtaz! Luar biasa, kamu sudah sangat siap menghadapi ujian Bahasa Arab!";
+      else if (score >= 75) msg = "👍 Jayyid Jiddan! Bagus sekali, tinggal mengulang sedikit topik yang masih salah.";
+      else if (score >= 60) msg = "💪 Jayyid! Cukup baik, yuk pelajari lagi mufradat & gramatika di Tab 1.";
+      else msg = "📖 Tetap semangat! Hafalkan lagi kosakata di Tab 1 lalu coba latihan ulang ya.";
+      document.getElementById("finalGradeMsg").textContent = msg;
+
+      const recapGrid = document.getElementById("topicRecapGrid");
+      recapGrid.innerHTML = "";
+      Object.keys(byTopic).forEach(tKey => {
+        const item = byTopic[tKey];
+        const ok = item.correct === item.total;
+        const div = document.createElement("div");
+        div.className = "recap-item";
+        div.innerHTML = `<span>${TOPICS[tKey]}</span><strong style="color:${ok ? 'var(--success)' : 'var(--warning)'}">${item.correct}/${item.total}</strong>`;
+        recapGrid.appendChild(div);
+      });
+
+      document.getElementById("resultBanner").classList.add("show");
+      renderQuiz();
+      document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderQuiz() {
+      const total = filteredQuestions.length;
+      const q = filteredQuestions[currentIndex];
+      const chosen = userAnswers[q.id];
+      const reveal = (mode === "belajar" && chosen !== undefined) || examFinished;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      filteredQuestions.forEach(item => {
+        if (userAnswers[item.id] !== undefined) {
+          answeredCount++;
+          if (userAnswers[item.id] === item.answer) correctCount++;
+        }
+      });
+
+      document.getElementById("statPos").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("statAnswered").textContent = `${answeredCount} / ${total}`;
+      document.getElementById("statCorrect").textContent = (mode === "belajar" || examFinished) ? correctCount : "-";
+      const scoreNow = Math.round((correctCount / total) * 100);
+      document.getElementById("statScore").textContent = (mode === "belajar" || examFinished) ? scoreNow : "-";
+      document.getElementById("progressFill").style.width = `${(answeredCount / total) * 100}%`;
+
+      document.getElementById("qTopic").textContent = `Soal #${q.id} • ${TOPICS[q.topic]}`;
+      const passageWrap = document.getElementById("qPassageWrap");
+      if (q.passage) {
+        const rtlCls = q.rtlPassage ? " rtl-box" : "";
+        passageWrap.innerHTML = `<div class="q-passage${rtlCls}">${q.passage}</div>`;
+      } else {
+        passageWrap.innerHTML = "";
+      }
+      document.getElementById("qText").innerHTML = `${currentIndex + 1}. ${q.question}`;
+
+      const optsEl = document.getElementById("optionsList");
+      optsEl.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (reveal) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add("correct");
+          else if (idx === chosen && chosen !== q.answer) btn.classList.add("wrong");
+        } else if (idx === chosen) {
+          btn.classList.add("selected");
+        }
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optsEl.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanationBox");
+      if (reveal) {
+        const isCorrect = chosen === q.answer;
+        expBox.className = `explanation-box show ${isCorrect ? "ok" : "err"}`;
+        const statusText = chosen === undefined
+          ? `Belum dijawab • Kunci Jawaban: ${LETTERS[q.answer]}`
+          : (isCorrect ? `✅ Benar! (Jawaban: ${LETTERS[q.answer]})` : `❌ Kurang tepat. Kunci Jawaban: ${LETTERS[q.answer]}`);
+        expBox.innerHTML = `<strong>${statusText}</strong><div style="margin-top:6px;"><strong>Pembahasan:</strong> ${q.explanation}</div>`;
+      } else {
+        expBox.className = "explanation-box";
+        expBox.innerHTML = "";
+      }
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === total - 1;
+      document.getElementById("qCounterFooter").textContent = `Soal ${currentIndex + 1} dari ${total}`;
+
+      const grid = document.getElementById("numGrid");
+      grid.innerHTML = "";
+      filteredQuestions.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.className = "num-btn";
+        b.textContent = i + 1;
+        if (i === currentIndex) b.classList.add("current");
+        const ans = userAnswers[item.id];
+        if (ans !== undefined) {
+          if (mode === "belajar" || examFinished) {
+            b.classList.add(ans === item.answer ? "correct" : "wrong");
+          } else {
+            b.classList.add("answered");
+          }
+        }
+        b.onclick = () => jumpTo(i);
+        grid.appendChild(b);
+      });
+    }
+
+    function renderAllReview() {
+      const container = document.getElementById("allReviewContainer");
+      container.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+        const rtlCls = q.rtlPassage ? " rtl-box" : "";
+        const passageHtml = q.passage ? `<div class="q-passage${rtlCls}">${q.passage}</div>` : "";
+        const optsHtml = q.options.map((o, i) => {
+          const bold = i === q.answer ? "font-weight:700;color:var(--success);" : "";
+          return `<div style="${bold}">${LETTERS[i]}. ${o}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div class="topic-chip">${TOPICS[q.topic]}</div>
+          ${passageHtml}
+          <div style="font-weight:700;margin-bottom:8px;">${idx + 1}. ${q.question}</div>
+          <div style="padding-left:6px;font-size:0.95rem;">${optsHtml}</div>
+          <div class="review-ans">
+            <strong>Kunci Jawaban: ${LETTERS[q.answer]}</strong><br />
+            <strong>Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("ba_kls5_answers", JSON.stringify(userAnswers));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("ba_kls5_answers");
+        if (saved) userAnswers = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    loadState();
+    renderAllReview();
+    renderQuiz();
+  </script>
+</body>
+</html>
