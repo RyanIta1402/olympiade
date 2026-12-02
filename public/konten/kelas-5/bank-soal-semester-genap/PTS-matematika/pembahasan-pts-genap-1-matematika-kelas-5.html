@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persiapan PTS Genap 1 — Matematika Kelas 5</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(29, 78, 216, 0.2);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    /* Materi Accordion */
+    .materi-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .materi-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      width: 100%;
+      background: var(--surface);
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .materi-header:hover { background: var(--primary-soft); }
+    .materi-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+    .materi-title-wrap {
+      display: flex;
+      align-items: center;
+    }
+    .materi-chevron {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .materi-item.open .materi-chevron { transform: rotate(180deg); }
+    .materi-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .materi-item.open .materi-body { display: block; }
+    .materi-body h4 {
+      margin: 14px 0 6px;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+    .materi-body ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    .materi-body li { margin-bottom: 4px; }
+
+    .tip-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Flashcards Rumus */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .flashcard {
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flashcard:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12);
+    }
+    .flashcard.flipped {
+      background: linear-gradient(135deg, #dcfce7, #ecfdf5);
+      border-color: #86efac;
+    }
+    .flashcard .fc-front {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+    .flashcard .fc-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .flashcard .fc-back {
+      display: none;
+      font-size: 0.92rem;
+      color: #14532d;
+      font-weight: 700;
+    }
+    .flashcard.flipped .fc-front,
+    .flashcard.flipped .fc-hint { display: none; }
+    .flashcard.flipped .fc-back { display: block; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Quiz Controls */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .stat-pill .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stat-pill .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+
+    .topic-chip {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .q-visual {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 8px 0 14px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .q-visual svg { max-width: 100%; height: auto; }
+    .q-note {
+      font-size: 0.82rem;
+      color: var(--warning);
+      background: var(--warning-bg);
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.94rem;
+    }
+    .explanation-box.show { display: block; }
+    .explanation-box.ok {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+    .explanation-box.err {
+      background: var(--danger-bg);
+      border: 1.5px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .q-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Number Navigator */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .num-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 7px 0;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s;
+    }
+    .num-btn:hover { border-color: var(--primary); }
+    .num-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+    .num-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .num-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .num-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Result Summary */
+    .result-banner {
+      background: linear-gradient(135deg, #eff6ff, #ecfeff);
+      border: 2px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .result-banner.show { display: block; }
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.15;
+    }
+    .topic-recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .recap-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+
+    /* All Questions Review Tab */
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .review-ans {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--success-bg);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #14532d;
+    }
+    .opt-svg-wrap { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    @media print {
+      .tabs, .quiz-controls, .no-print { display: none !important; }
+      body { background: #fff; }
+      .section { display: block !important; }
+      #tab-kuis { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">Latihan Tengah Semester Genap (PTS Genap 1) • SD Kelas 5</div>
+    <h1>Matematika: Pembahasan Materi & 40 Soal Interaktif</h1>
+    <p>Disusun lengkap dari Video Latihan PTS Genap 1 — Denah & Skala serta Kubus & Balok</p>
+  </header>
+
+  <main class="container">
+    <nav class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('materi', this)">📚 Pembahasan Materi (7 Topik)</button>
+      <button class="tab-btn" onclick="switchTab('kuis', this)">✏️ Latihan 40 Soal Interaktif</button>
+      <button class="tab-btn" onclick="switchTab('pembahasan', this)">📋 Semua Soal & Pembahasan</button>
+    </nav>
+
+    <!-- TAB 1: MATERI -->
+    <section id="tab-materi" class="section active">
+      <div class="materi-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">Ringkasan Materi PTS Genap 1 Matematika</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Klik setiap topik untuk membuka rumus, cara cepat, dan ilustrasi.</p>
+        </div>
+        <div class="control-group">
+          <button class="btn btn-outline" onclick="toggleAllMateri(true)">Buka Semua</button>
+          <button class="btn btn-outline" onclick="toggleAllMateri(false)">Tutup Semua</button>
+        </div>
+      </div>
+
+      <!-- Materi 1 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">1</span>Denah dan Arah Mata Angin</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Arah mata angin</strong> digunakan untuk menentukan letak suatu tempat pada denah atau peta.</p>
+          <table>
+            <thead><tr><th>Arah Utama</th><th>Arah Antara (45°)</th><th>Letaknya</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Utara (U)</strong> — Atas</td><td><strong>Timur Laut (TL)</strong></td><td>Di antara Utara dan Timur</td></tr>
+              <tr><td><strong>Timur (T)</strong> — Kanan</td><td><strong>Tenggara (TG)</strong></td><td>Di antara Timur dan Selatan</td></tr>
+              <tr><td><strong>Selatan (S)</strong> — Bawah</td><td><strong>Barat Daya (BD)</strong></td><td>Di antara Selatan dan Barat</td></tr>
+              <tr><td><strong>Barat (B)</strong> — Kiri</td><td><strong>Barat Laut (BL)</strong></td><td>Di antara Barat dan Utara</td></tr>
+            </tbody>
+          </table>
+          <div class="tip-box">
+            <strong>Tips Menentukan Kiri/Kanan pada Rute:</strong> Bayangkan kamu berdiri dan berjalan mengikuti arah panah pada denah. Jika berjalan ke <strong>Selatan (bawah)</strong>, maka sebelah <strong>kiri</strong> adalah Timur (kanan layar) dan sebelah <strong>kanan</strong> adalah Barat (kiri layar)!
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 2 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">2</span>Posisi Benda pada Bidang Koordinat</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <h4>A. Koordinat Petak (Garis Bujur & Lintang)</h4>
+          <ul>
+            <li>Penulisan selalu <strong>(kolom / garis bujur, baris / garis lintang)</strong>.</li>
+            <li>Contoh: <code>(7, C)</code> berarti berada di kolom 7 dan baris C.</li>
+          </ul>
+          <h4>B. Bidang Koordinat Kartesius</h4>
+          <ul>
+            <li>Ditulis <code>(x, y)</code>: <strong>x</strong> = sumbu mendatar (kanan positif, kiri negatif), <strong>y</strong> = sumbu tegak (atas positif, bawah negatif).</li>
+            <li><strong>Kuadran I:</strong> <code>(+, +)</code> • <strong>Kuadran II:</strong> <code>(-, +)</code> • <strong>Kuadran III:</strong> <code>(-, -)</code> • <strong>Kuadran IV:</strong> <code>(+, -)</code>.</li>
+          </ul>
+          <div class="warn-box">
+            <strong>Hati-Hati!</strong> Jangan terbalik antara <code>(x, y)</code> dengan <code>(y, x)</code>. Selalu baca angka mendatar (sumbu-x / kolom) terlebih dahulu, baru tegak (sumbu-y / baris).
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 3 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">3</span>Skala Peta dan Denah</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Skala</strong> adalah perbandingan antara jarak pada peta/gambar (<code>JP</code>) dengan jarak sebenarnya (<code>JS</code>).</p>
+          <table>
+            <thead><tr><th>Yang Dicari</th><th>Rumus</th><th>Catatan Satuan</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Skala (S)</strong></td><td><code>S = JP : JS</code></td><td>Samakan satuan ke <strong>cm</strong> terlebih dahulu</td></tr>
+              <tr><td><strong>Jarak pada Peta (JP)</strong></td><td><code>JP = S × JS</code></td><td>Hasil biasanya dalam <strong>cm</strong></td></tr>
+              <tr><td><strong>Jarak Sebenarnya (JS)</strong></td><td><code>JS = JP : S</code></td><td>Ubah ke <strong>m</strong> (÷100) atau <strong>km</strong> (÷100.000)</td></tr>
+            </tbody>
+          </table>
+          <div class="tip-box">
+            <strong>Tangga Satuan Wajib Hafal:</strong> <code>1 km = 100.000 cm</code> dan <code>1 m = 100 cm</code>.<br />
+            Untuk mencari <strong>luas gambar</strong> atau <strong>luas sebenarnya</strong>, ubah panjang dan lebar satu per satu dengan skala, lalu kalikan (<code>p × l</code>).
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 4 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">4</span>Volume Kubus</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Kubus memiliki 6 sisi persegi yang sama besar dan 12 rusuk sama panjang (<code>s</code>).</p>
+          <ul>
+            <li><strong>Volume Kubus:</strong> <code>V = s × s × s = s³</code></li>
+            <li><strong>Luas Alas Kubus:</strong> <code>L = s × s = s²</code> → <code>s = √L</code></li>
+            <li><strong>Panjang Rusuk / Tinggi Kubus:</strong> <code>s = ∛V</code></li>
+          </ul>
+          <div class="tip-box">
+            <strong>Bilangan Kubik Sering Keluar di Ujian:</strong><br />
+            <code>4³ = 64</code> • <code>6³ = 216</code> • <code>9³ = 729</code> • <code>12³ = 1.728</code> • <code>14³ = 2.744</code> • <code>15³ = 3.375</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 5 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">5</span>Volume Balok</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Balok memiliki ukuran <strong>panjang (p)</strong>, <strong>lebar (l)</strong>, dan <strong>tinggi (t)</strong>.</p>
+          <ul>
+            <li><strong>Volume Balok:</strong> <code>V = p × l × t</code> atau <code>V = Luas Alas × t</code></li>
+            <li><strong>Mencari Tinggi:</strong> <code>t = V : (p × l)</code> atau <code>t = V : Luas Alas</code></li>
+            <li><strong>Alas Berbentuk Persegi:</strong> <code>Luas Alas = V : t</code>, lalu panjang sisi alas <code>s = √(Luas Alas)</code>.</li>
+            <li><strong>Air Tumpah (Hukum Archimedes sederhana):</strong> Jika benda dicelupkan ke bak penuh air, maka <code>Volume Benda = Volume Air yang Tumpah = V_bak - V_sisa</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 6 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">6</span>Jaring-Jaring Kubus & Balok</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <h4>Syarat Jaring-Jaring Kubus yang Benar:</h4>
+          <ul>
+            <li>Jumlah sisi tepat <strong>6 persegi</strong> (tidak kurang/lebih).</li>
+            <li>Maksimal <strong>4 persegi</strong> berderet lurus (tidak boleh 5 sejajar).</li>
+            <li>Pola paling umum <strong>1–4–1</strong>: 1 sayap di kiri dan 1 sayap di kanan (jika 2 sayap di sisi yang sama → tumpang tindih/salah).</li>
+            <li><strong>Sisi Berhadapan (Alas–Tutup):</strong> Pada barisan lurus, sisi berhadapan selalu <strong>melompati 1 persegi</strong>. Dua sayap di sisi berlawanan selalu saling berhadapan.</li>
+          </ul>
+          <h4>Syarat Jaring-Jaring Balok yang Benar:</h4>
+          <ul>
+            <li>Terdiri dari <strong>3 pasang sisi persegi panjang yang kongruen</strong> (ukuran sama).</li>
+            <li>Panjang tepi/rusuk yang akan bertemu saat dilipat harus <strong>sama panjang</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Materi 7: Flashcards Rumus -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">7</span>Kartu Hafalan Rumus Cepat — Klik untuk Lihat!</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p>Klik setiap kartu di bawah ini untuk melatih hafalan rumus penting PTS Genap 1 Matematika Kelas 5:</p>
+          <div class="flashcard-grid">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Jarak pada Peta (JP)</div>
+              <div class="fc-hint">Klik untuk lihat rumus</div>
+              <div class="fc-back">JP = Skala × Jarak Sebenarnya</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Skala (S)</div>
+              <div class="fc-hint">Klik untuk lihat rumus</div>
+              <div class="fc-back">S = JP : JS (satuan sama-sama cm)</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Volume Kubus</div>
+              <div class="fc-hint">Klik untuk lihat rumus</div>
+              <div class="fc-back">V = s × s × s = s³</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Volume Balok</div>
+              <div class="fc-hint">Klik untuk lihat rumus</div>
+              <div class="fc-back">V = p × l × t = Luas Alas × t</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">∛1.728 dan ∛216</div>
+              <div class="fc-hint">Klik untuk lihat hasil</div>
+              <div class="fc-back">∛1.728 = 12 &nbsp;|&nbsp; ∛216 = 6</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Antara Timur & Selatan</div>
+              <div class="fc-hint">Klik untuk lihat arah</div>
+              <div class="fc-back">Tenggara (TG)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KUIS INTERAKTIF -->
+    <section id="tab-kuis" class="section">
+      <div class="card">
+        <div class="quiz-controls">
+          <div class="control-group">
+            <label for="topicFilter" style="font-weight:700;font-size:0.9rem;">Topik:</label>
+            <select id="topicFilter" onchange="applyFilter()">
+              <option value="all">Semua Topik (40 Soal)</option>
+              <option value="1">1. Denah & Arah Mata Angin (6 Soal)</option>
+              <option value="2">2. Bidang Koordinat (7 Soal)</option>
+              <option value="3">3. Skala Peta & Denah (7 Soal)</option>
+              <option value="4">4. Volume Kubus (6 Soal)</option>
+              <option value="5">5. Volume Balok (6 Soal)</option>
+              <option value="6">6. Jaring-Jaring Kubus (4 Soal)</option>
+              <option value="7">7. Jaring-Jaring Balok (4 Soal)</option>
+            </select>
+
+            <label for="modeSelect" style="font-weight:700;font-size:0.9rem;">Mode:</label>
+            <select id="modeSelect" onchange="changeMode()">
+              <option value="belajar">Mode Belajar (Langsung Cek)</option>
+              <option value="ujian">Mode Ujian (Nilai di Akhir)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <button class="btn btn-outline" onclick="shuffleQuestions()">🔀 Acak Soal</button>
+            <button class="btn btn-outline" onclick="resetQuiz()">🔄 Reset</button>
+            <button class="btn btn-success" id="finishBtn" onclick="finishExam()">✅ Selesai & Lihat Nilai</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill"><div class="label">Soal</div><div class="val" id="statPos">1 / 40</div></div>
+        <div class="stat-pill"><div class="label">Terjawab</div><div class="val" id="statAnswered">0 / 40</div></div>
+        <div class="stat-pill"><div class="label">Benar</div><div class="val" id="statCorrect" style="color:var(--success)">0</div></div>
+        <div class="stat-pill"><div class="label">Nilai Sementara</div><div class="val" id="statScore">0</div></div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="result-banner" id="resultBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-weight:700;color:var(--primary-dark);">Hasil Latihan PTS Genap 1 Matematika</div>
+            <div class="score-big" id="finalScoreText">0 / 100</div>
+            <div id="finalGradeMsg" style="font-weight:600;margin-top:4px;"></div>
+          </div>
+          <button class="btn btn-primary" onclick="resetQuiz()">Coba Latihan Lagi</button>
+        </div>
+        <div class="topic-recap-grid" id="topicRecapGrid"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card" id="questionCard">
+          <div class="topic-chip" id="qTopic"></div>
+          <div id="qNoteWrap"></div>
+          <div id="qVisualWrap"></div>
+          <p class="q-text" id="qText"></p>
+          <div class="options-list" id="optionsList"></div>
+          <div class="explanation-box" id="explanationBox"></div>
+          <div class="q-nav-footer">
+            <button class="btn btn-outline" id="prevBtn" onclick="moveQuestion(-1)">← Sebelumnya</button>
+            <span id="qCounterFooter" style="font-weight:700;color:var(--muted);font-size:0.9rem;"></span>
+            <button class="btn btn-primary" id="nextBtn" onclick="moveQuestion(1)">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div style="font-weight:800;font-size:0.98rem;">Navigasi Nomor Soal</div>
+          <div class="num-grid" id="numGrid"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1;"></i> Belum</span>
+            <span><i class="dot" style="background:var(--primary-soft);border:1px solid var(--primary);"></i> Dijawab</span>
+            <span><i class="dot" style="background:var(--success-bg);border:1px solid var(--success);"></i> Benar</span>
+            <span><i class="dot" style="background:var(--danger-bg);border:1px solid var(--danger);"></i> Salah</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: SEMUA SOAL & PEMBAHASAN -->
+    <section id="tab-pembahasan" class="section">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;">Daftar Lengkap 40 Soal & Pembahasan PTS Genap 1</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Dilengkapi gambar denah, koordinat, bangun ruang, dan jaring-jaring. Siap dicetak atau disimpan ke PDF.</p>
+        </div>
+        <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      </div>
+      <div id="allReviewContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = {
+      1: "1. Denah & Arah Mata Angin",
+      2: "2. Bidang Koordinat",
+      3: "3. Skala Peta & Denah",
+      4: "4. Volume Kubus",
+      5: "5. Volume Balok",
+      6: "6. Jaring-Jaring Kubus",
+      7: "7. Jaring-Jaring Balok"
+    };
+
+    /* ===== INLINE SVG GENERATORS ===== */
+    function svgCompass(cx, cy, r = 22) {
+      return `
+        <g transform="translate(${cx},${cy})" font-family="Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#1e293b">
+          <line x1="0" y1="${-r}" x2="0" y2="${r}" stroke="#7c3aed" stroke-width="1.8"/>
+          <line x1="${-r}" y1="0" x2="${r}" y2="0" stroke="#7c3aed" stroke-width="1.8"/>
+          <polygon points="0,${-r-4} -4,${-r+3} 4,${-r+3}" fill="#7c3aed"/>
+          <polygon points="0,${r+4} -4,${r-3} 4,${r-3}" fill="#7c3aed"/>
+          <polygon points="${-r-4},0 ${-r+3},-4 ${-r+3},4" fill="#7c3aed"/>
+          <polygon points="${r+4},0 ${r-3},-4 ${r-3},4" fill="#7c3aed"/>
+          <text x="0" y="${-r-7}" text-anchor="middle">U</text>
+          <text x="0" y="${r+14}" text-anchor="middle">S</text>
+          <text x="${-r-11}" y="4" text-anchor="middle">B</text>
+          <text x="${r+11}" y="4" text-anchor="middle">T</text>
+        </g>`;
+    }
+
+    function svgDenahQ2() {
+      return `<svg viewBox="0 0 360 190" width="340" height="180">
+        <rect width="360" height="190" rx="10" fill="#ffffff"/>
+        ${svgCompass(305, 48, 20)}
+        <!-- Top row houses -->
+        <polygon points="45,62 65,48 85,62" fill="#65a30d"/><rect x="48" y="62" width="34" height="24" fill="#84cc16" stroke="#365314"/>
+        <text x="65" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Rumah</text>
+        <text x="65" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Fani</text>
+
+        <polygon points="115,62 135,48 155,62" fill="#2563eb"/><rect x="118" y="62" width="34" height="24" fill="#60a5fa" stroke="#1e3a8a"/>
+
+        <rect x="188" y="62" width="36" height="24" fill="#9333ea" stroke="#581c87"/>
+        <text x="206" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Pos</text>
+        <text x="206" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">ronda</text>
+
+        <!-- Road -->
+        <rect x="35" y="96" width="210" height="28" rx="3" fill="#64748b"/>
+        <text x="140" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" letter-spacing="2">JALAN</text>
+
+        <!-- Bottom row houses -->
+        <polygon points="45,148 65,134 85,148" fill="#ea580c"/><rect x="48" y="148" width="34" height="22" fill="#fb923c" stroke="#9a3412"/>
+        <rect x="118" y="148" width="34" height="22" fill="#facc15" stroke="#a16207"/>
+        <polygon points="186,148 206,134 226,148" fill="#db2777"/><rect x="189" y="148" width="34" height="22" fill="#f472b6" stroke="#831843"/>
+      </svg>`;
+    }
+
+    function svgDenahQ3() {
+      return `<svg viewBox="0 0 420 220" width="400" height="210">
+        <rect width="420" height="220" rx="10" fill="#ffffff"/>
+        <!-- Roads -->
+        <rect x="85" y="18" width="18" height="184" fill="#64748b"/>
+        <rect x="215" y="18" width="18" height="184" fill="#64748b"/>
+        <rect x="85" y="98" width="290" height="18" fill="#64748b"/>
+        <text x="94" y="128" text-anchor="middle" font-size="9" fill="#fff" transform="rotate(-90 94 128)">Jalan Mangga</text>
+        <text x="224" y="60" text-anchor="middle" font-size="9" fill="#fff" transform="rotate(-90 224 60)">Jalan Jambu</text>
+        <text x="224" y="156" text-anchor="middle" font-size="9" fill="#fff" transform="rotate(-90 224 156)">Jalan Pisang</text>
+        <text x="158" y="110" text-anchor="middle" font-size="9" fill="#fff">Jalan Anggur</text>
+        <text x="295" y="110" text-anchor="middle" font-size="9" fill="#fff">Jalan Anggur</text>
+
+        <!-- Supermarket -->
+        <rect x="22" y="100" width="52" height="32" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="48" y="120" text-anchor="middle" font-size="9" font-weight="700" fill="#991b1b">Supermarket</text>
+
+        <!-- Rumah Yani -->
+        <rect x="110" y="54" width="46" height="36" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+        <text x="133" y="70" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">Rumah</text>
+        <text x="133" y="82" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">Yani</text>
+
+        <!-- Hotel -->
+        <rect x="164" y="48" width="44" height="42" rx="4" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="186" y="73" text-anchor="middle" font-size="10" font-weight="700" fill="#312e81">Hotel</text>
+
+        <!-- Lapangan Bola -->
+        <rect x="242" y="50" width="70" height="40" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="277" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">Lapangan</text>
+        <text x="277" y="81" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">Bola</text>
+
+        <!-- Rumah Sakit -->
+        <rect x="116" y="126" width="64" height="48" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+        <text x="148" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">✚</text>
+        <text x="148" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">Rumah Sakit</text>
+
+        <!-- Sekolah -->
+        <rect x="246" y="132" width="76" height="48" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+        <text x="284" y="159" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a3412">🏫 Sekolah</text>
+
+        ${svgCompass(365, 58, 22)}
+      </svg>`;
+    }
+
+    function svgDenahQ5() {
+      return `<svg viewBox="0 0 430 220" width="410" height="210">
+        <rect width="430" height="220" rx="10" fill="#e0f2fe"/>
+        ${svgCompass(42, 46, 18)}
+        <!-- Roads -->
+        <rect x="78" y="45" width="16" height="158" fill="#cbd5e1" stroke="#475569"/>
+        <rect x="94" y="112" width="308" height="16" fill="#cbd5e1" stroke="#475569"/>
+        <rect x="232" y="128" width="16" height="75" fill="#cbd5e1" stroke="#475569"/>
+        <text x="86" y="132" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b" transform="rotate(-90 86 132)">Jalan Perjuangan</text>
+        <text x="245" y="123" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">Jalan Kemerdekaan</text>
+        <text x="240" y="166" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b" transform="rotate(-90 240 166)">Jalan Melati</text>
+
+        <!-- Rumah Sakit -->
+        <rect x="14" y="102" width="58" height="46" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="43" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">Rumah</text>
+        <text x="43" y="135" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">Sakit</text>
+
+        <!-- Top row: Lapangan Bola, Kantor Polisi, Sekolah -->
+        <rect x="112" y="56" width="76" height="46" rx="5" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/>
+        <text x="150" y="77" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">Lapangan</text>
+        <text x="150" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">Bola</text>
+
+        <rect x="206" y="56" width="76" height="46" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="244" y="77" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">Kantor</text>
+        <text x="244" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">Polisi</text>
+
+        <rect x="302" y="56" width="84" height="46" rx="5" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+        <text x="344" y="83" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c2d12">Sekolah</text>
+
+        <!-- Bottom row: Hotel, Rumah Joni -->
+        <rect x="148" y="140" width="70" height="48" rx="5" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+        <text x="183" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#713f12">Hotel</text>
+
+        <rect x="266" y="140" width="76" height="48" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="304" y="161" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">Rumah</text>
+        <text x="304" y="175" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">Joni</text>
+      </svg>`;
+    }
+
+    function svgDenahQ6() {
+      return `<svg viewBox="0 0 380 200" width="360" height="190">
+        <rect width="380" height="200" rx="10" fill="#ffffff"/>
+        <rect x="24" y="24" width="82" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+        <text x="65" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Supermarket</text>
+
+        <rect x="142" y="24" width="82" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="183" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">Rumah Salsa</text>
+
+        <rect x="24" y="116" width="82" height="40" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="65" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#312e81">Hotel</text>
+
+        <rect x="196" y="140" width="86" height="40" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="239" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Rumah Sakit</text>
+
+        ${svgCompass(318, 76, 24)}
+      </svg>`;
+    }
+
+    function svgGridCoord(items) {
+      const cols = 8, rows = 8, cell = 28, ox = 34, oy = 14;
+      const letters = ['H','G','F','E','D','C','B','A'];
+      let g = `<svg viewBox="0 0 ${ox + cols*cell + 16} ${oy + rows*cell + 26}" width="${ox + cols*cell + 16}" height="${oy + rows*cell + 26}">`;
+      g += `<rect width="100%" height="100%" rx="8" fill="#fff"/>`;
+      for (let r = 0; r < rows; r++) {
+        g += `<text x="${ox - 10}" y="${oy + r*cell + 18}" text-anchor="end" font-size="11" font-weight="700" fill="#334155">${letters[r]}</text>`;
+        for (let c = 0; c < cols; c++) {
+          g += `<rect x="${ox + c*cell}" y="${oy + r*cell}" width="${cell}" height="${cell}" fill="#f0f9ff" stroke="#94a3b8" stroke-width="0.9"/>`;
+        }
+      }
+      for (let c = 0; c < cols; c++) {
+        g += `<text x="${ox + c*cell + cell/2}" y="${oy + rows*cell + 16}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">${c+1}</text>`;
+      }
+      items.forEach(it => {
+        const rIdx = letters.indexOf(it.row);
+        const cx = ox + (it.col - 1)*cell + cell/2;
+        const cy = oy + rIdx*cell + cell/2 + 5;
+        g += `<text x="${cx}" y="${cy}" text-anchor="middle" font-size="15">${it.icon}</text>`;
+      });
+      g += `</svg>`;
+      return g;
+    }
+
+    function svgCartesian(points, w = 220, h = 210) {
+      const cx = w / 2, cy = h / 2, step = 20;
+      let s = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+      s += `<rect width="100%" height="100%" rx="8" fill="#fff"/>`;
+      for (let i = -4; i <= 4; i++) {
+        s += `<line x1="${cx + i*step}" y1="${cy - 4*step}" x2="${cx + i*step}" y2="${cy + 4*step}" stroke="#e2e8f0" stroke-width="1"/>`;
+        s += `<line x1="${cx - 4*step}" y1="${cy + i*step}" x2="${cx + 4*step}" y2="${cy + i*step}" stroke="#e2e8f0" stroke-width="1"/>`;
+      }
+      s += `<line x1="${cx - 4.4*step}" y1="${cy}" x2="${cx + 4.4*step}" y2="${cy}" stroke="#0284c7" stroke-width="1.6"/>`;
+      s += `<line x1="${cx}" y1="${cy - 4.4*step}" x2="${cx}" y2="${cy + 4.4*step}" stroke="#0284c7" stroke-width="1.6"/>`;
+      s += `<text x="${cx + 4.5*step}" y="${cy + 4}" font-size="10" font-weight="700" fill="#0284c7">x</text>`;
+      s += `<text x="${cx + 5}" y="${cy - 4.3*step}" font-size="10" font-weight="700" fill="#0284c7">y</text>`;
+      for (let i = -4; i <= 4; i++) {
+        if (i === 0) continue;
+        s += `<text x="${cx + i*step}" y="${cy + 12}" text-anchor="middle" font-size="8.5" fill="#475569">${i}</text>`;
+        s += `<text x="${cx - 8}" y="${cy - i*step + 3}" text-anchor="end" font-size="8.5" fill="#475569">${i}</text>`;
+      }
+      points.forEach(p => {
+        const px = cx + p.x * step;
+        const py = cy - p.y * step;
+        s += `<circle cx="${px}" cy="${py}" r="4" fill="#dc2626"/>`;
+        s += `<text x="${px + (p.dx || 7)}" y="${py + (p.dy || -5)}" font-size="10.5" font-weight="800" fill="#0f172a">${p.label}</text>`;
+      });
+      s += `</svg>`;
+      return s;
+    }
+
+    function svgCube4x4(colored = false) {
+      const n = 4, sz = 24, dx = 10, dy = -8, ox = 36, oy = 62;
+      const frontFill = colored ? "#ef4444" : "#93c5fd";
+      const topFill = colored ? "#facc15" : "#bfdbfe";
+      const sideFill = colored ? "#22c55e" : "#60a5fa";
+      let s = `<svg viewBox="0 0 210 185" width="195" height="172"><rect width="100%" height="100%" rx="8" fill="#fff"/>`;
+      // Top face
+      for (let d = n - 1; d >= 0; d--) {
+        for (let x = 0; x < n; x++) {
+          const x0 = ox + x*sz + d*dx, y0 = oy + d*dy;
+          s += `<polygon points="${x0},${y0} ${x0+sz},${y0} ${x0+sz+dx},${y0+dy} ${x0+dx},${y0+dy}" fill="${topFill}" stroke="#1e3a8a" stroke-width="0.9"/>`;
+        }
+      }
+      // Front face
+      for (let y = 0; y < n; y++) {
+        for (let x = 0; x < n; x++) {
+          s += `<rect x="${ox + x*sz}" y="${oy + y*sz}" width="${sz}" height="${sz}" fill="${frontFill}" stroke="#1e3a8a" stroke-width="0.9"/>`;
+        }
+      }
+      // Right face
+      for (let d = 0; d < n; d++) {
+        for (let y = 0; y < n; y++) {
+          const x0 = ox + n*sz + d*dx, y0 = oy + y*sz + d*dy;
+          s += `<polygon points="${x0},${y0} ${x0+dx},${y0+dy} ${x0+dx},${y0+sz+dy} ${x0},${y0+sz}" fill="${sideFill}" stroke="#1e3a8a" stroke-width="0.9"/>`;
+        }
+      }
+      s += `<text x="105" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">4 × 4 × 4 kubus satuan</text></svg>`;
+      return s;
+    }
+
+    function svgBalokQ28() {
+      return `<svg viewBox="0 0 270 150" width="260" height="145">
+        <rect width="100%" height="100%" rx="8" fill="#fff"/>
+        <rect x="36" y="46" width="140" height="72" fill="#eff6ff" stroke="#7c3aed" stroke-width="2"/>
+        <polygon points="36,46 76,20 216,20 176,46" fill="#dbeafe" stroke="#7c3aed" stroke-width="2"/>
+        <polygon points="176,46 216,20 216,92 176,118" fill="#bfdbfe" stroke="#7c3aed" stroke-width="2"/>
+        <line x1="76" y1="20" x2="76" y2="92" stroke="#7c3aed" stroke-dasharray="4,3"/>
+        <line x1="36" y1="118" x2="76" y2="92" stroke="#7c3aed" stroke-dasharray="4,3"/>
+        <line x1="76" y1="92" x2="216" y2="92" stroke="#7c3aed" stroke-dasharray="4,3"/>
+        <text x="106" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">14 cm</text>
+        <text x="206" y="114" font-size="12" font-weight="700" fill="#1e293b">5 cm</text>
+        <text x="224" y="60" font-size="12" font-weight="700" fill="#1e293b">7 cm</text>
+      </svg>`;
+    }
+
+    function svgNet(cells, cellSize = 24, labels = {}) {
+      const xs = cells.map(c => c[0]), ys = cells.map(c => c[1]);
+      const minX = Math.min(...xs), maxX = Math.max(...xs);
+      const minY = Math.min(...ys), maxY = Math.max(...ys);
+      const w = (maxX - minX + 1) * cellSize + 16;
+      const h = (maxY - minY + 1) * cellSize + 16;
+      let s = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+      cells.forEach(([x, y]) => {
+        const px = 8 + (x - minX) * cellSize;
+        const py = 8 + (y - minY) * cellSize;
+        const key = `${x},${y}`;
+        s += `<rect x="${px}" y="${py}" width="${cellSize}" height="${cellSize}" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.6"/>`;
+        if (labels[key]) {
+          s += `<text x="${px + cellSize/2}" y="${py + cellSize/2 + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">${labels[key]}</text>`;
+        }
+      });
+      s += `</svg>`;
+      return s;
+    }
+
+    function svgBalokNet(rects, w, h) {
+      let s = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+      rects.forEach(r => {
+        s += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${r.fill || '#f8fafc'}" stroke="#7c3aed" stroke-width="1.6"/>`;
+        if (r.label) {
+          s += `<text x="${r.x + r.w/2}" y="${r.y + r.h/2 + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">${r.label}</text>`;
+        }
+      });
+      s += `</svg>`;
+      return s;
+    }
+
+    function svgQ34Nets() {
+      const n1 = svgNet([[1,0],[2,0],[1,1],[1,2],[1,3],[0,3]], 18);
+      const n2 = svgNet([[0,0],[0,1],[1,1],[0,2],[0,3],[1,3]], 18);
+      const n3 = svgNet([[1,0],[0,1],[1,1],[1,2],[2,2],[1,3]], 18);
+      const n4 = svgNet([[0,0],[0,1],[0,2],[0,3],[1,3]], 18);
+      return `<div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:flex-end;">
+        <div style="text-align:center">${n1}<div style="font-weight:700;font-size:0.85rem">(i)</div></div>
+        <div style="text-align:center">${n2}<div style="font-weight:700;font-size:0.85rem">(ii)</div></div>
+        <div style="text-align:center">${n3}<div style="font-weight:700;font-size:0.85rem">(iii)</div></div>
+        <div style="text-align:center">${n4}<div style="font-weight:700;font-size:0.85rem">(iv)</div></div>
+      </div>`;
+    }
+
+    function svgQ39Nets() {
+      // Net 1 (valid): col 4 alternating (36x18, 36x34, 36x18, 36x34) + right wing (18x34) at 2nd + left wing (18x34) at 4th
+      const b1 = svgBalokNet([
+        {x:24,y:8,w:36,h:18},{x:24,y:26,w:36,h:34},{x:24,y:60,w:36,h:18},{x:24,y:78,w:36,h:34},
+        {x:60,y:26,w:18,h:34},{x:6,y:78,w:18,h:34}
+      ], 86, 120);
+      // Net 2 (invalid): both wings on right
+      const b2 = svgBalokNet([
+        {x:10,y:8,w:36,h:18},{x:10,y:26,w:36,h:34},{x:10,y:60,w:36,h:18},{x:10,y:78,w:36,h:34},
+        {x:46,y:26,w:18,h:34},{x:46,y:78,w:18,h:34}
+      ], 74, 120);
+      // Net 3 (invalid): wings too small (18x18 on short faces)
+      const b3 = svgBalokNet([
+        {x:24,y:8,w:36,h:18},{x:24,y:26,w:36,h:34},{x:24,y:60,w:36,h:18},{x:24,y:78,w:36,h:34},
+        {x:60,y:8,w:18,h:18},{x:6,y:60,w:18,h:18}
+      ], 86, 120);
+      return `<div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:center;align-items:flex-end;">
+        <div style="text-align:center">${b1}<div style="font-weight:700;font-size:0.85rem">1</div></div>
+        <div style="text-align:center">${b2}<div style="font-weight:700;font-size:0.85rem">2</div></div>
+        <div style="text-align:center">${b3}<div style="font-weight:700;font-size:0.85rem">3</div></div>
+      </div>`;
+    }
+
+    const QUESTIONS = [
+      // ===== 1. DENAH & ARAH MATA ANGIN (1-6) =====
+      {
+        id: 1, topic: 1,
+        question: "Di antara arah timur dan selatan adalah ....",
+        options: ["timur laut", "tenggara", "barat laut", "barat daya"],
+        answer: 1,
+        explanation: "Urutan 8 arah mata angin searah jarum jam: Utara → Timur Laut → Timur → Tenggara → Selatan → Barat Daya → Barat → Barat Laut. Jadi di antara timur dan selatan adalah tenggara."
+      },
+      {
+        id: 2, topic: 1,
+        note: "Catatan video: Kalimat tanya di bawah gambar terpotong batas scroll; dilengkapi sesuai denah yang tampil.",
+        visual: svgDenahQ2(),
+        question: "Perhatikan denah rumah di atas! Rumah Fani terletak di sebelah ... pos ronda.",
+        options: ["utara", "barat", "timur", "selatan"],
+        answer: 1,
+        explanation: "Sesuai arah kompas (U atas, S bawah, B kiri, T kanan), Rumah Fani berada di sebelah kiri dari Pos ronda, artinya terletak di sebelah barat Pos ronda."
+      },
+      {
+        id: 3, topic: 1,
+        visual: svgDenahQ3(),
+        question: "Perhatikan denah di atas! Rute yang harus dilewati Yani jika ia ingin pergi ke sekolah adalah ....",
+        options: [
+          "Dari Jalan Anggur, Yani harus berjalan ke arah timur. Sesampainya di perempatan, Yani harus belok kanan menuju Jalan Pisang. Saat menyusuri Jalan Pisang, sekolah berada di sebelah kanan Jalan Pisang.",
+          "Dari Jalan Anggur, Yani harus berjalan ke arah timur. Sesampainya di perempatan, Yani harus belok kanan menuju Jalan Pisang. Saat menyusuri Jalan Pisang, sekolah berada di sebelah kiri Jalan Pisang.",
+          "Dari Jalan Anggur, Yani harus berjalan ke arah timur. Sesampainya di perempatan, Yani harus belok kiri menuju Jalan Pisang. Saat menyusuri Jalan Pisang, sekolah berada di sebelah kanan Jalan Pisang.",
+          "Dari Jalan Anggur, Yani harus berjalan ke arah timur. Sesampainya di perempatan, Yani harus belok kiri menuju Jalan Pisang. Saat menyusuri Jalan Pisang, sekolah berada di sebelah kiri Jalan Pisang."
+        ],
+        answer: 1,
+        explanation: "Dari Rumah Yani di Jalan Anggur, Yani berjalan ke timur (kanan). Di perempatan, untuk masuk ke Jalan Pisang (ke selatan/bawah), Yani belok kanan. Saat menghadap ke selatan, Sekolah yang ada di timur jalan berada di sebelah kiri Yani."
+      },
+      {
+        id: 4, topic: 1,
+        note: "Catatan video: Kalimat tanya di bawah gambar terpotong batas scroll; dilengkapi sesuai denah dan opsi jawaban.",
+        visual: svgDenahQ3(),
+        question: "Perhatikan denah di atas! Lapangan bola terletak di sebelah ... dari ....",
+        options: ["selatan, rumah sakit", "tenggara, rumah Yani", "timur laut, rumah sakit", "timur laut, hotel"],
+        answer: 2,
+        explanation: "Jika titik acuannya adalah Rumah Sakit (kiri bawah), maka Lapangan Bola (kanan atas) berada di arah timur laut. (Dari Hotel, Lapangan Bola tepat di sebelah timur, bukan timur laut.)"
+      },
+      {
+        id: 5, topic: 1,
+        visual: svgDenahQ5(),
+        question: "Perhatikan denah di atas! Berikut ini pernyataan yang benar mengenai denah di atas adalah ....",
+        options: [
+          "Hotel terletak di sebelah barat daya kantor polisi dan rumah Joni terletak di sebelah timur sekolah.",
+          "Kantor polisi terletak di sebelah timur laut rumah Joni dan hotel terletak di sebelah barat rumah Joni.",
+          "Lapangan bola terletak di sebelah barat daya hotel dan kantor polisi terletak di sebelah utara hotel.",
+          "Rumah sakit terletak di sebelah barat laut hotel dan sekolah berada di sebelah timur lapangan bola."
+        ],
+        answer: 3,
+        explanation: "Rumah sakit berada di kiri-atas (barat laut) hotel, dan sekolah berada di kanan (timur) lapangan bola. Pilihan A, B, dan C masing-masing memiliki bagian pernyataan yang salah."
+      },
+      {
+        id: 6, topic: 1,
+        visual: svgDenahQ6(),
+        question: "Perhatikan gambar di atas! Berikut ini pernyataan yang benar adalah ....",
+        options: [
+          "Rumah Salsa berada di sebelah timur laut hotel, rumah sakit berada di sebelah tenggara supermarket, dan hotel berada di sebelah selatan supermarket.",
+          "Hotel berada di sebelah selatan supermarket, rumah Salsa berada di sebelah tenggara hotel, dan hotel berada di sebelah barat laut rumah sakit.",
+          "Supermarket berada di sebelah barat rumah Salsa, hotel berada di sebelah selatan supermarket, dan rumah sakit berada di sebelah barat daya hotel.",
+          "Rumah sakit berada di sebelah tenggara supermarket, hotel berada di sebelah barat daya rumah sakit, dan rumah Salsa berada di sebelah utara rumah sakit."
+        ],
+        answer: 0,
+        explanation: "Rumah Salsa di kanan-atas Hotel (timur laut), Rumah Sakit di kanan-bawah Supermarket (tenggara), dan Hotel tepat di bawah Supermarket (selatan). Ketiga pernyataan pada A semuanya benar."
+      },
+
+      // ===== 2. BIDANG KOORDINAT (7-13) =====
+      {
+        id: 7, topic: 2,
+        note: "Catatan video: Kalimat tanya di bawah gambar terpotong batas scroll; dilengkapi sesuai petak koordinat yang tampil.",
+        visual: svgGridCoord([{col:2,row:'E',icon:'💻'},{col:3,row:'G',icon:'🛵'},{col:5,row:'D',icon:'🚗'},{col:6,row:'E',icon:'📺'}]),
+        question: "Perhatikan gambar petak koordinat di atas! Benda yang terletak pada koordinat (3, G) adalah ....",
+        options: ["mobil", "motor", "becak", "televisi"],
+        answer: 1,
+        explanation: "Koordinat dibaca (kolom, baris): Laptop = (2, E), Motor = (3, G), Mobil = (5, D), Televisi = (6, E). Jadi benda pada (3, G) adalah motor."
+      },
+      {
+        id: 8, topic: 2,
+        note: "Catatan video: Kalimat tanya di bawah gambar terpotong batas scroll; dilengkapi sesuai petak koordinat dan opsi jawaban.",
+        visual: svgGridCoord([{col:2,row:'E',icon:'💻'},{col:3,row:'G',icon:'🛵'},{col:5,row:'D',icon:'🚗'},{col:6,row:'E',icon:'📺'}]),
+        question: "Perhatikan gambar di atas! Koordinat letak televisi adalah ....",
+        options: ["(2, E)", "(E, 2)", "(6, E)", "(E, 6)"],
+        answer: 2,
+        explanation: "Penulisan koordinat selalu (kolom, baris). Televisi berada pada kolom 6 dan baris E sehingga ditulis (6, E). (Sedangkan laptop berada pada koordinat (2, E).)"
+      },
+      {
+        id: 9, topic: 2,
+        note: "Catatan video: Opsi C dan D di video berada di bawah batas scroll; dilengkapi dengan 4 gambar bidang kartesius.",
+        question: "Pada koordinat kartesius, letak titik A(-2, 2) dan B(3, -3) yang tepat adalah ....",
+        optionsHtml: [
+          `<div class="opt-svg-wrap">${svgCartesian([{x:2,y:2,label:'A'},{x:3,y:-3,label:'B'}], 170, 160)}<span>A(2, 2) & B(3, -3)</span></div>`,
+          `<div class="opt-svg-wrap">${svgCartesian([{x:2,y:-2,label:'A'},{x:-3,y:3,label:'B'}], 170, 160)}<span>A(2, -2) & B(-3, 3)</span></div>`,
+          `<div class="opt-svg-wrap">${svgCartesian([{x:-2,y:2,label:'A'},{x:3,y:-3,label:'B'}], 170, 160)}<span>A(-2, 2) & B(3, -3)</span></div>`,
+          `<div class="opt-svg-wrap">${svgCartesian([{x:-2,y:-2,label:'A'},{x:3,y:3,label:'B'}], 170, 160)}<span>A(-2, -2) & B(3, 3)</span></div>`
+        ],
+        options: ["Grafik A: A(2, 2) dan B(3, -3)", "Grafik B: A(2, -2) dan B(-3, 3)", "Grafik C: A(-2, 2) dan B(3, -3)", "Grafik D: A(-2, -2) dan B(3, 3)"],
+        answer: 2,
+        explanation: "Titik A(-2, 2) berada 2 satuan ke kiri dan 2 satuan ke atas (Kuadran II). Titik B(3, -3) berada 3 satuan ke kanan dan 3 satuan ke bawah (Kuadran IV)."
+      },
+      {
+        id: 10, topic: 2,
+        note: "Catatan video: Kalimat tanya di bawah gambar terpotong batas scroll; dilengkapi sesuai bidang kartesius yang tampil.",
+        visual: svgCartesian([{x:-2,y:3,label:'A',dx:6,dy:12},{x:-3,y:3,label:'B',dx:-14,dy:-4},{x:3,y:2,label:'C'},{x:2,y:-2,label:'D'},{x:-3,y:-2,label:'E',dx:-6,dy:-8}]),
+        question: "Perhatikan gambar koordinat kartesius di atas! Titik yang memiliki koordinat (2, -2) adalah titik ....",
+        options: ["A", "C", "D", "E"],
+        answer: 2,
+        explanation: "Daftar koordinat semua titik: A(-2, 3), B(-3, 3), C(3, 2), D(2, -2), dan E(-3, -2). Jadi titik (2, -2) adalah titik D."
+      },
+      {
+        id: 11, topic: 2,
+        question: "Titik A(-3, 2), B(-3, -2), C(2, -1), dan D(2, 3) membentuk salah satu bangun datar. Bangun yang dimaksud adalah ....",
+        options: ["persegi", "trapesium", "jajaran genjang", "persegi panjang"],
+        answer: 2,
+        explanation: "Sisi AB sejajar sumbu-y (x = -3) sepanjang 4 satuan, dan sisi CD sejajar sumbu-y (x = 2) sepanjang 4 satuan. Sisi AD dan BC juga sejajar dan sama panjang, namun miring (tidak siku-siku). Jadi bangun tersebut adalah jajaran genjang."
+      },
+      {
+        id: 12, topic: 2,
+        question: "Bangun PQRS merupakan bangun trapesium sama kaki. Jika diketahui titik P(-3, -2), R(1, 3), dan S(1, -4), maka koordinat titik Q adalah ....",
+        options: ["(-3, 5)", "(-3, 1)", "(2, -3)", "(1, -3)"],
+        answer: 1,
+        explanation: "R(1, 3) dan S(1, -4) berada pada garis vertikal x = 1. Agar PQ // SR, maka Q berada pada garis x = -3 (sama dengan P). Karena simetris (sama kaki), P berada 2 satuan di atas S (-2 - (-4) = 2), maka Q harus 2 satuan di bawah R: y = 3 - 2 = 1. Jadi Q(-3, 1)."
+      },
+      {
+        id: 13, topic: 2,
+        visual: svgGridCoord([{col:1,row:'B',icon:'🛺'},{col:3,row:'G',icon:'🛵'},{col:4,row:'D',icon:'💻'},{col:5,row:'C',icon:'📺'},{col:7,row:'G',icon:'🚗'},{col:7,row:'C',icon:'📱'}]),
+        question: "Perhatikan gambar petak koordinat di atas! Pernyataan yang benar adalah ....",
+        options: [
+          "Laptop terletak pada garis bujur 4 dan pada garis lintang E sehingga koordinatnya adalah (4, E).",
+          "Televisi terletak pada garis bujur 7 dan pada garis lintang G sehingga koordinatnya adalah (7, G).",
+          "Mobil terletak pada garis bujur 5 dan pada garis lintang G sehingga koordinatnya adalah (5, G).",
+          "Handphone terletak pada garis bujur 7 dan pada garis lintang C sehingga koordinatnya adalah (7, C)."
+        ],
+        answer: 3,
+        explanation: "Cek gambar: Laptop di (4, D), Televisi di (5, C), Mobil di (7, G), dan Handphone tepat di kolom 7 baris C yaitu (7, C). Jadi pernyataan D yang benar."
+      },
+
+      // ===== 3. SKALA PETA & DENAH (14-20) =====
+      {
+        id: 14, topic: 3,
+        question: "Jarak sebenarnya kota A ke kota B adalah 120 km. Jika Sarah ingin membuat jarak kota A ke kota B pada peta adalah 25 cm, maka skala yang Sarah pakai adalah ....",
+        options: ["1 : 240.000", "1 : 480.000", "1 : 1.800.000", "1 : 4.800.000"],
+        answer: 1,
+        explanation: "JS = 120 km = 12.000.000 cm. Skala = JP : JS = 25 : 12.000.000 = 1 : (12.000.000 ÷ 25) = 1 : 480.000."
+      },
+      {
+        id: 15, topic: 3,
+        question: "Perumusan yang tepat dalam menentukan jarak pada peta jika diketahui skala dan jarak sebenarnya adalah ....",
+        options: [
+          "jarak pada peta = skala × jarak sebenarnya",
+          "jarak pada peta = skala / jarak sebenarnya",
+          "jarak pada peta = jarak sebenarnya / skala",
+          "jarak pada peta = jarak sebenarnya / (skala)²"
+        ],
+        answer: 0,
+        explanation: "Dari rumus Skala = JP / JS, diperoleh rumus: Jarak pada peta (JP) = Skala × Jarak sebenarnya (JS)."
+      },
+      {
+        id: 16, topic: 3,
+        question: "Dian mengukur jarak kota Surabaya dan kota Bandung pada peta adalah 16 cm. Jika pada peta tersebut tertulis skala 1 : 4.850.000, jarak sebenarnya antara kota Surabaya dan kota Bandung adalah ....",
+        options: ["76,6 km", "303 km", "468 km", "776 km"],
+        answer: 3,
+        explanation: "JS = 16 × 4.850.000 cm = 77.600.000 cm. Ubah ke km (bagi 100.000) = 776 km."
+      },
+      {
+        id: 17, topic: 3,
+        question: "Diketahui skala pada peta adalah 1 : 256.000. Jika jarak yang sebenarnya dari kota A ke kota B adalah 18 km, jarak dari kota A ke kota B pada peta tersebut adalah ... cm.",
+        options: ["6,96", "7,03", "9,75", "14,2"],
+        answer: 1,
+        explanation: "JS = 18 km = 1.800.000 cm. JP = 1.800.000 ÷ 256.000 = 1.800 ÷ 256 = 7,03125 ≈ 7,03 cm."
+      },
+      {
+        id: 18, topic: 3,
+        question: "Sebuah gedung memiliki tinggi 21 m. Jika Tati ingin menggambar gedung tersebut dengan menggunakan skala 1 : 250, tinggi gedung yang Tati gambar adalah ... cm.",
+        options: ["0,084", "7,5", "8,4", "84"],
+        answer: 2,
+        explanation: "Tinggi sebenarnya = 21 m = 2.100 cm. Tinggi pada gambar = 2.100 ÷ 250 = 8,4 cm."
+      },
+      {
+        id: 19, topic: 3,
+        question: "Sebuah bingkai foto berbentuk persegi panjang dan memiliki ukuran 1,2 m × 1,5 m. Jika bingkai foto tersebut digambar di atas selembar kertas dengan skala 1 : 24, luas gambar bingkai tersebut adalah ....",
+        options: ["1,8 cm²", "7,5 cm²", "12,5 cm²", "31,25 cm²"],
+        answer: 3,
+        explanation: "p = 1,2 m = 120 cm → p_gambar = 120 ÷ 24 = 5 cm. l = 1,5 m = 150 cm → l_gambar = 150 ÷ 24 = 6,25 cm. Luas gambar = 5 × 6,25 = 31,25 cm²."
+      },
+      {
+        id: 20, topic: 3,
+        question: "Di atas selembar kertas, Wina menggambar sebuah kolam yang memiliki alas berbentuk persegi panjang dengan ukuran panjang 12 cm dan lebar 7 cm. Jika skala yang dipakai Wina adalah 1 : 420, luas sebenarnya dari dasar kolam tersebut adalah ... m².",
+        options: ["1.418,67", "1.481,76", "1.814,67", "1.841,76"],
+        answer: 1,
+        explanation: "p_sebenarnya = 12 × 420 = 5.040 cm = 50,4 m. l_sebenarnya = 7 × 420 = 2.940 cm = 29,4 m. Luas sebenarnya = 50,4 × 29,4 = 1.481,76 m²."
+      },
+
+      // ===== 4. VOLUME KUBUS (21-26) =====
+      {
+        id: 21, topic: 4,
+        question: "Diketahui panjang sisi sebuah kubus adalah 15 cm. Volume dari kubus tersebut adalah ... cm³.",
+        options: ["225", "625", "1.350", "3.375"],
+        answer: 3,
+        explanation: "V = s × s × s = 15 × 15 × 15 = 225 × 15 = 3.375 cm³."
+      },
+      {
+        id: 22, topic: 4,
+        visual: svgCube4x4(false),
+        question: "Perhatikan gambar kubus satuan di atas! Volume bangun kubus tersebut adalah ... kubus satuan.",
+        options: ["16", "32", "48", "64"],
+        answer: 3,
+        explanation: "Kubus memiliki panjang 4, lebar 4, dan tinggi 4 kubus satuan. Jadi V = 4 × 4 × 4 = 64 kubus satuan."
+      },
+      {
+        id: 23, topic: 4,
+        question: "Volume sebuah kubus adalah 1.728 cm³. Tinggi kubus tersebut adalah ....",
+        options: ["24 cm", "16 cm", "14 cm", "12 cm"],
+        answer: 3,
+        explanation: "Tinggi kubus sama dengan panjang rusuknya: s = ∛1.728 = 12 cm (karena 12 × 12 × 12 = 1.728)."
+      },
+      {
+        id: 24, topic: 4,
+        question: "Diketahui luas alas sebuah kubus adalah 81 cm². Volume dari kubus tersebut adalah ... cm³.",
+        options: ["162", "486", "729", "982"],
+        answer: 2,
+        explanation: "Luas alas = s² = 81 → s = √81 = 9 cm. Maka Volume = 9 × 9 × 9 = 729 cm³."
+      },
+      {
+        id: 25, topic: 4,
+        question: "Sebuah kubus memiliki luas alas 196 cm². Jika kubus tersebut diisi air hingga 3/7 tingginya, volume air dalam kubus tersebut adalah ... cm³.",
+        options: ["1.176", "1.372", "1.568", "2.744"],
+        answer: 0,
+        explanation: "Panjang rusuk (tinggi kubus) s = √196 = 14 cm. Tinggi air = (3/7) × 14 = 6 cm. Volume air = Luas alas × tinggi air = 196 × 6 = 1.176 cm³."
+      },
+      {
+        id: 26, topic: 4,
+        note: "Catatan video: Kalimat tanya di bawah gambar terpotong batas scroll; baik banyak kubus tidak terkena cat maupun terkena cat 3 sisi sama-sama bernilai 8.",
+        visual: svgCube4x4(true),
+        question: "Perhatikan gambar kubus 4 × 4 × 4 yang permukaan luarnya dicat! Banyak kubus satuan yang tidak terkena cat sama sekali (di bagian dalam) adalah ....",
+        options: ["4", "6", "8", "12"],
+        answer: 2,
+        explanation: "Pada kubus 4×4×4 yang dicat bagian luarnya: kubus bagian dalam (tidak terkena cat) = (4 - 2)³ = 2³ = 8 kubus satuan. (Banyak kubus pojok yang terkena cat 3 sisi juga 8.)"
+      },
+
+      // ===== 5. VOLUME BALOK (27-32) =====
+      {
+        id: 27, topic: 5,
+        question: "Jika suatu balok memiliki ukuran panjang adalah p, ukuran lebar adalah l, dan ukuran tinggi adalah t, maka perumusan untuk menentukan volume balok adalah ....",
+        options: ["2(p × l + p × t + l × t)", "p × l + p × t + l × t", "p × l × t", "6 × p × l × t"],
+        answer: 2,
+        explanation: "Rumus volume balok adalah V = p × l × t. (Pilihan A adalah rumus luas permukaan balok.)"
+      },
+      {
+        id: 28, topic: 5,
+        visual: svgBalokQ28(),
+        question: "Perhatikan gambar balok di atas! Volume bangun ruang di atas adalah ... cm³.",
+        options: ["490", "406", "390", "203"],
+        answer: 0,
+        explanation: "Diketahui p = 14 cm, l = 5 cm, t = 7 cm. Volume = 14 × 5 × 7 = 70 × 7 = 490 cm³."
+      },
+      {
+        id: 29, topic: 5,
+        question: "Diketahui volume sebuah balok adalah 2.304 cm³. Jika alas balok tersebut berbentuk persegi dengan luas 144 cm², maka tinggi balok tersebut adalah ... cm.",
+        options: ["12", "14", "16", "18"],
+        answer: 2,
+        explanation: "V = Luas alas × t → t = V ÷ Luas alas = 2.304 ÷ 144 = 16 cm."
+      },
+      {
+        id: 30, topic: 5,
+        question: "Sebuah balok memiliki volume 2.535 cm³ dan tinggi 15 cm. Jika alas balok berbentuk persegi, maka panjang sisi alas balok tersebut adalah ... cm.",
+        options: ["11", "13", "16", "19"],
+        answer: 1,
+        explanation: "Luas alas = V ÷ t = 2.535 ÷ 15 = 169 cm². Karena alas berbentuk persegi, maka sisi alas s = √169 = 13 cm."
+      },
+      {
+        id: 31, topic: 5,
+        question: "Sebuah balok berukuran 14 cm × 6 cm × 4 cm akan diisi oleh kubus dengan panjang sisi 2 cm. Jumlah terbesar dari kubus yang dapat dimasukkan ke dalam balok tersebut adalah ....",
+        options: ["42", "48", "56", "72"],
+        answer: 0,
+        explanation: "Sepanjang panjang: 14 ÷ 2 = 7 kubus; lebar: 6 ÷ 2 = 3 kubus; tinggi: 4 ÷ 2 = 2 kubus. Total kubus = 7 × 3 × 2 = 42 kubus."
+      },
+      {
+        id: 32, topic: 5,
+        question: "Sebuah bak berbentuk balok dengan ukuran 35 cm × 12 cm × 17 cm terisi penuh oleh air. Sebuah benda berbentuk kubus dimasukkan ke dalam bak tersebut sehingga air dalam bak tumpah dan sisa volume air dalam bak adalah 6.924 cm³. Panjang sisi kubus tersebut adalah ... cm.",
+        options: ["4", "6", "12", "15"],
+        answer: 1,
+        explanation: "V_bak = 35 × 12 × 17 = 7.140 cm³. V_kubus = V_air tumpah = 7.140 - 6.924 = 216 cm³. Maka panjang sisi kubus s = ∛216 = 6 cm."
+      },
+
+      // ===== 6. JARING-JARING KUBUS (33-36) =====
+      {
+        id: 33, topic: 6,
+        note: "Catatan video: Opsi C dan D di video berada di bawah batas scroll; dilengkapi 4 gambar jaring-jaring kubus.",
+        question: "Berikut ini yang merupakan gambar dari jaring-jaring kubus yang tepat adalah ....",
+        optionsHtml: [
+          `<div class="opt-svg-wrap">${svgNet([[1,0],[1,1],[1,2],[0,3],[1,3],[1,4]], 18)}<span>5 persegi sejajar (Salah)</span></div>`,
+          `<div class="opt-svg-wrap">${svgNet([[2,0],[2,1],[2,2],[0,3],[1,3],[2,3]], 18)}<span>Bentuk L, 2 sayap di kiri (Salah)</span></div>`,
+          `<div class="opt-svg-wrap">${svgNet([[1,0],[0,1],[1,1],[2,1],[1,2],[1,3]], 18)}<span>Pola 1–4–1 seimbang</span></div>`,
+          `<div class="opt-svg-wrap">${svgNet([[0,0],[0,1],[1,1],[0,2],[1,2],[0,3]], 18)}<span>2 sayap di kanan semua (Salah)</span></div>`
+        ],
+        options: ["Gambar A (5 persegi sejajar)", "Gambar B (bentuk L)", "Gambar C (pola 1–4–1)", "Gambar D (2 sayap di sisi sama)"],
+        answer: 2,
+        explanation: "Jaring-jaring kubus tidak boleh memiliki 5 persegi sejajar (A) atau 2 sayap pada sisi yang sama (B & D). Pola 1–4–1 dengan 1 sayap kiri dan 1 sayap kanan (C) dapat dilipat membentuk kubus sempurna."
+      },
+      {
+        id: 34, topic: 6,
+        visual: svgQ34Nets(),
+        question: "Perhatikan gambar di atas! Gambar yang merupakan jaring-jaring kubus ditunjukkan pada nomor ....",
+        options: ["(i) dan (iii)", "(i) dan (iv)", "(i), (ii), dan (iii)", "(i), (ii), (iii), dan (iv)"],
+        answer: 0,
+        explanation: "(i) dan (iii) adalah pola 1–4–1 yang sah. (ii) salah karena kedua sayap di kanan semua (saling menumpuk). (iv) salah karena hanya terdiri dari 5 persegi."
+      },
+      {
+        id: 35, topic: 6,
+        visual: svgNet([[1,0],[1,1],[0,2],[1,2],[2,2],[0,3],[1,3],[1,4]], 24, {'1,0':'1','2,2':'2','0,2':'3','0,3':'4'}),
+        question: "Perhatikan gambar di atas! Supaya menjadi jaring-jaring kubus yang benar, maka bagian yang perlu dihilangkan adalah nomor ....",
+        options: ["1 dan 2", "2 dan 4", "1 dan 4", "3 dan 4"],
+        answer: 2,
+        explanation: "Kolom tengah memiliki 5 persegi sehingga nomor 1 harus dihilangkan agar tinggal 4. Di kiri ada dua sayap (3 dan 4) padahal kanan sudah ada 2, sehingga nomor 4 dihilangkan agar menjadi pola 1–4–1 yang benar."
+      },
+      {
+        id: 36, topic: 6,
+        visual: svgNet([[1,0],[1,1],[2,1],[1,2],[0,3],[1,3]], 26, {'1,0':'1','1,1':'2','2,1':'3','1,2':'4','1,3':'5','0,3':'6'}),
+        question: "Perhatikan gambar jaring-jaring kubus di atas! Jika nomor 4 merupakan sisi alas kubus, tutup kubus ditunjukkan oleh nomor ....",
+        options: ["1", "2", "3", "6"],
+        answer: 0,
+        explanation: "Pada deretan vertikal 1 – 2 – 4 – 5, sisi yang berhadapan selalu dipisahkan 1 persegi: 1 berhadapan dengan 4, 2 dengan 5, dan 3 dengan 6. Jadi jika 4 adalah alas, tutupnya adalah 1."
+      },
+
+      // ===== 7. JARING-JARING BALOK (37-40) =====
+      {
+        id: 37, topic: 7,
+        note: "Catatan video: Opsi C dan D di video berada di bawah batas scroll; dilengkapi 4 gambar jaring-jaring balok.",
+        question: "Di bawah ini yang merupakan gambar jaring-jaring balok adalah ....",
+        optionsHtml: [
+          `<div class="opt-svg-wrap">${svgBalokNet([{x:26,y:6,w:32,h:14},{x:26,y:20,w:32,h:28},{x:26,y:48,w:32,h:14},{x:12,y:20,w:14,h:28},{x:58,y:20,w:30,h:28},{x:26,y:62,w:32,h:14}], 96, 82)}<span>Sayap kiri ≠ kanan (Salah)</span></div>`,
+          `<div class="opt-svg-wrap">${svgBalokNet([{x:52,y:6,w:28,h:14},{x:52,y:20,w:28,h:26},{x:52,y:46,w:28,h:14},{x:52,y:60,w:28,h:26},{x:36,y:20,w:16,h:26},{x:8,y:20,w:28,h:26}], 88, 92)}<span>2 sayap di kiri semua (Salah)</span></div>`,
+          `<div class="opt-svg-wrap">${svgBalokNet([{x:26,y:6,w:34,h:16},{x:26,y:22,w:34,h:28},{x:26,y:50,w:34,h:16},{x:26,y:66,w:34,h:28},{x:10,y:22,w:16,h:28},{x:60,y:66,w:16,h:28}], 86, 100)}<span>3 pasang kongruen & seimbang</span></div>`,
+          `<div class="opt-svg-wrap">${svgBalokNet([{x:26,y:6,w:34,h:16},{x:26,y:22,w:34,h:28},{x:26,y:50,w:34,h:16},{x:26,y:66,w:34,h:28},{x:60,y:22,w:16,h:28},{x:60,y:66,w:16,h:28}], 86, 100)}<span>2 sayap di kanan semua (Salah)</span></div>`
+        ],
+        options: ["Gambar A (sayap tidak sama besar)", "Gambar B (dua sayap di sisi kiri)", "Gambar C (pola 1–4–1 kongruen)", "Gambar D (dua sayap di sisi kanan)"],
+        answer: 2,
+        explanation: "Jaring-jaring balok yang sah (C) memiliki 4 sisi selimut berselang-seling (pendek–panjang–pendek–panjang) serta 1 sayap kiri dan 1 sayap kanan yang sama besar (kongruen)."
+      },
+      {
+        id: 38, topic: 7,
+        visual: svgBalokNet([
+          {x:10,y:46,w:40,h:34,label:'5'},
+          {x:50,y:46,w:20,h:34,label:'2'},
+          {x:70,y:46,w:40,h:34,label:'4'},
+          {x:110,y:46,w:20,h:34,label:'6'},
+          {x:50,y:6,w:20,h:40,label:'1'},
+          {x:70,y:80,w:40,h:20,label:'3'}
+        ], 140, 108),
+        question: "Perhatikan gambar jaring-jaring balok di atas! Jika nomor 3 merupakan sisi alas balok, maka sisi tutup balok ditunjukkan oleh nomor ....",
+        options: ["1", "2", "4", "6"],
+        answer: 0,
+        explanation: "Pada jaring-jaring pola 1–4–1 tersebut, pasangan sisi berhadapan adalah: 5 dengan 4, 2 dengan 6, dan sayap atas (1) dengan sayap bawah (3). Jadi jika 3 adalah alas, tutupnya adalah 1."
+      },
+      {
+        id: 39, topic: 7,
+        visual: svgQ39Nets(),
+        question: "Perhatikan ketiga gambar di atas! Gambar yang termasuk jaring-jaring balok ditunjukkan oleh nomor ....",
+        options: ["1", "1 dan 2", "1 dan 3", "1, 2, dan 3"],
+        answer: 0,
+        explanation: "Gambar 1 benar (sayap kiri-kanan berlawanan dan ukuran cocok). Gambar 2 salah (kedua sayap di sisi kanan semua). Gambar 3 salah (sayap terlalu kecil untuk menutup sisi panjang)."
+      },
+      {
+        id: 40, topic: 7,
+        note: "Catatan video: Kalimat tanya di bawah gambar terpotong batas scroll; dilengkapi sesuai gambar 7 sisi yang tampil.",
+        visual: svgBalokNet([
+          {x:28,y:8,w:44,h:18},
+          {x:28,y:26,w:44,h:38},
+          {x:28,y:64,w:44,h:18},
+          {x:28,y:82,w:44,h:38,label:'3'},
+          {x:10,y:8,w:18,h:18,label:'1'},
+          {x:10,y:82,w:18,h:38,label:'2'},
+          {x:72,y:26,w:18,h:38,label:'4'}
+        ], 100, 128),
+        question: "Perhatikan gambar di atas! Supaya menjadi jaring-jaring balok yang benar, sisi yang harus dihilangkan adalah nomor ....",
+        options: ["1", "2", "3", "4"],
+        answer: 0,
+        explanation: "Balok hanya memiliki 6 sisi, sedangkan gambar memiliki 7 sisi. Sisi 2 (kiri) dan 4 (kanan) sudah menjadi pasangan penutup yang tepat, sedangkan sisi nomor 1 adalah kelebihan yang harus dihilangkan."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let mode = "belajar";
+    let examFinished = false;
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+      if (tabName === "kuis") renderQuiz();
+    }
+
+    function toggleMateri(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    function toggleAllMateri(open) {
+      document.querySelectorAll(".materi-item").forEach(item => {
+        item.classList.toggle("open", open);
+      });
+    }
+
+    function applyFilter() {
+      const val = document.getElementById("topicFilter").value;
+      filteredQuestions = val === "all"
+        ? [...QUESTIONS]
+        : QUESTIONS.filter(q => q.topic === parseInt(val, 10));
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function changeMode() {
+      mode = document.getElementById("modeSelect").value;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function shuffleQuestions() {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      filteredQuestions.forEach(q => delete userAnswers[q.id]);
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      saveState();
+      renderQuiz();
+    }
+
+    function selectOption(optIdx) {
+      const q = filteredQuestions[currentIndex];
+      if (mode === "belajar" && userAnswers[q.id] !== undefined) return;
+      if (mode === "ujian" && examFinished) return;
+
+      userAnswers[q.id] = optIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function moveQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < filteredQuestions.length) {
+        currentIndex = next;
+        renderQuiz();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      renderQuiz();
+    }
+
+    function finishExam() {
+      examFinished = true;
+      const total = filteredQuestions.length;
+      let correct = 0;
+      const byTopic = {};
+
+      filteredQuestions.forEach(q => {
+        if (!byTopic[q.topic]) byTopic[q.topic] = { total: 0, correct: 0 };
+        byTopic[q.topic].total++;
+        if (userAnswers[q.id] === q.answer) {
+          correct++;
+          byTopic[q.topic].correct++;
+        }
+      });
+
+      const score = Math.round((correct / total) * 100);
+      document.getElementById("finalScoreText").textContent = `${score} / 100 (${correct} dari ${total} benar)`;
+
+      let msg = "";
+      if (score >= 90) msg = "🌟 Luar biasa! Kamu sudah sangat siap menghadapi PTS Genap Matematika!";
+      else if (score >= 75) msg = "👍 Bagus sekali! Tinggal mengulang sedikit topik yang masih salah.";
+      else if (score >= 60) msg = "💪 Cukup baik! Yuk pelajari lagi ringkasan rumus di Tab 1.";
+      else msg = "📖 Tetap semangat! Baca lagi pembahasan materi lalu coba latihan ulang ya.";
+      document.getElementById("finalGradeMsg").textContent = msg;
+
+      const recapGrid = document.getElementById("topicRecapGrid");
+      recapGrid.innerHTML = "";
+      Object.keys(byTopic).forEach(tKey => {
+        const item = byTopic[tKey];
+        const ok = item.correct === item.total;
+        const div = document.createElement("div");
+        div.className = "recap-item";
+        div.innerHTML = `<span>${TOPICS[tKey]}</span><strong style="color:${ok ? 'var(--success)' : 'var(--warning)'}">${item.correct}/${item.total}</strong>`;
+        recapGrid.appendChild(div);
+      });
+
+      document.getElementById("resultBanner").classList.add("show");
+      renderQuiz();
+      document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderQuiz() {
+      const total = filteredQuestions.length;
+      const q = filteredQuestions[currentIndex];
+      const chosen = userAnswers[q.id];
+      const reveal = (mode === "belajar" && chosen !== undefined) || examFinished;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      filteredQuestions.forEach(item => {
+        if (userAnswers[item.id] !== undefined) {
+          answeredCount++;
+          if (userAnswers[item.id] === item.answer) correctCount++;
+        }
+      });
+
+      document.getElementById("statPos").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("statAnswered").textContent = `${answeredCount} / ${total}`;
+      document.getElementById("statCorrect").textContent = (mode === "belajar" || examFinished) ? correctCount : "-";
+      const scoreNow = Math.round((correctCount / total) * 100);
+      document.getElementById("statScore").textContent = (mode === "belajar" || examFinished) ? scoreNow : "-";
+      document.getElementById("progressFill").style.width = `${(answeredCount / total) * 100}%`;
+
+      document.getElementById("qTopic").textContent = `Soal #${q.id} • ${TOPICS[q.topic]}`;
+      document.getElementById("qNoteWrap").innerHTML = q.note ? `<div class="q-note">ℹ️ ${q.note}</div>` : "";
+      document.getElementById("qVisualWrap").innerHTML = q.visual ? `<div class="q-visual">${q.visual}</div>` : "";
+      document.getElementById("qText").textContent = `${currentIndex + 1}. ${q.question}`;
+
+      const optsEl = document.getElementById("optionsList");
+      optsEl.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (reveal) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add("correct");
+          else if (idx === chosen && chosen !== q.answer) btn.classList.add("wrong");
+        } else if (idx === chosen) {
+          btn.classList.add("selected");
+        }
+        const content = q.optionsHtml ? q.optionsHtml[idx] : `<span>${optText}</span>`;
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span>${content}`;
+        btn.onclick = () => selectOption(idx);
+        optsEl.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanationBox");
+      if (reveal) {
+        const isCorrect = chosen === q.answer;
+        expBox.className = `explanation-box show ${isCorrect ? "ok" : "err"}`;
+        const statusText = chosen === undefined
+          ? `Belum dijawab • Kunci Jawaban: ${LETTERS[q.answer]}`
+          : (isCorrect ? `✅ Benar! (Jawaban: ${LETTERS[q.answer]})` : `❌ Kurang tepat. Kunci Jawaban: ${LETTERS[q.answer]}`);
+        expBox.innerHTML = `<strong>${statusText}</strong><div style="margin-top:6px;"><strong>Pembahasan:</strong> ${q.explanation}</div>`;
+      } else {
+        expBox.className = "explanation-box";
+        expBox.innerHTML = "";
+      }
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === total - 1;
+      document.getElementById("qCounterFooter").textContent = `Soal ${currentIndex + 1} dari ${total}`;
+
+      const grid = document.getElementById("numGrid");
+      grid.innerHTML = "";
+      filteredQuestions.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.className = "num-btn";
+        b.textContent = i + 1;
+        if (i === currentIndex) b.classList.add("current");
+        const ans = userAnswers[item.id];
+        if (ans !== undefined) {
+          if (mode === "belajar" || examFinished) {
+            b.classList.add(ans === item.answer ? "correct" : "wrong");
+          } else {
+            b.classList.add("answered");
+          }
+        }
+        b.onclick = () => jumpTo(i);
+        grid.appendChild(b);
+      });
+    }
+
+    function renderAllReview() {
+      const container = document.getElementById("allReviewContainer");
+      container.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+        const noteHtml = q.note ? `<div class="q-note">ℹ️ ${q.note}</div>` : "";
+        const visHtml = q.visual ? `<div class="q-visual">${q.visual}</div>` : "";
+        const optsHtml = q.options.map((o, i) => {
+          const bold = i === q.answer ? "font-weight:700;color:var(--success);" : "";
+          const inner = q.optionsHtml ? q.optionsHtml[i] : o;
+          return `<div style="${bold};margin-bottom:6px;display:flex;align-items:center;gap:8px;"><span>${LETTERS[i]}.</span> ${inner}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div class="topic-chip">Soal #${q.id} • ${TOPICS[q.topic]}</div>
+          ${noteHtml}
+          ${visHtml}
+          <div style="font-weight:700;margin-bottom:8px;">${idx + 1}. ${q.question}</div>
+          <div style="padding-left:6px;font-size:0.94rem;">${optsHtml}</div>
+          <div class="review-ans">
+            <strong>Kunci Jawaban: ${LETTERS[q.answer]}</strong><br />
+            <strong>Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("mtk_pts_genap1_kls5_answers", JSON.stringify(userAnswers));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("mtk_pts_genap1_kls5_answers");
+        if (saved) userAnswers = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    loadState();
+    renderAllReview();
+    renderQuiz();
+  </script>
+</body>
+</html>
