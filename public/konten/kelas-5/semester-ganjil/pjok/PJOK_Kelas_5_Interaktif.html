@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persiapan Ujian PJOK Kelas V — MIS Al-Anwar Medan (40 Soal)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(29, 78, 216, 0.2);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    /* Materi Accordion */
+    .materi-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .materi-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      width: 100%;
+      background: var(--surface);
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .materi-header:hover { background: var(--primary-soft); }
+    .materi-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+    .materi-title-wrap {
+      display: flex;
+      align-items: center;
+    }
+    .materi-chevron {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .materi-item.open .materi-chevron { transform: rotate(180deg); }
+    .materi-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .materi-item.open .materi-body { display: block; }
+    .materi-body h4 {
+      margin: 14px 0 6px;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+    .materi-body ul, .materi-body ol {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    .materi-body li { margin-bottom: 4px; }
+
+    .tip-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .flashcard {
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flashcard:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12);
+    }
+    .flashcard.flipped {
+      background: linear-gradient(135deg, #dcfce7, #ecfdf5);
+      border-color: #86efac;
+    }
+    .flashcard .fc-front {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+    .flashcard .fc-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .flashcard .fc-back {
+      display: none;
+      font-size: 0.9rem;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .flashcard.flipped .fc-front,
+    .flashcard.flipped .fc-hint { display: none; }
+    .flashcard.flipped .fc-back { display: block; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Quiz Controls */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .stat-pill .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stat-pill .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+
+    .topic-chip {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .q-passage {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+      font-size: 0.96rem;
+      white-space: pre-line;
+    }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.94rem;
+    }
+    .explanation-box.show { display: block; }
+    .explanation-box.ok {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+    .explanation-box.err {
+      background: var(--danger-bg);
+      border: 1.5px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .q-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Number Navigator */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .num-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 7px 0;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s;
+    }
+    .num-btn:hover { border-color: var(--primary); }
+    .num-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+    .num-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .num-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .num-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Result Summary */
+    .result-banner {
+      background: linear-gradient(135deg, #eff6ff, #ecfeff);
+      border: 2px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .result-banner.show { display: block; }
+    .score-big {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+    .topic-recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .recap-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+
+    /* All Questions Review Tab */
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .review-ans {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--success-bg);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #14532d;
+    }
+
+    @media print {
+      .tabs, .quiz-controls, .no-print { display: none !important; }
+      body { background: #fff; }
+      .section { display: block !important; }
+      #tab-kuis { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">MIS Al-Anwar Medan • PJOK Kelas V • TP 2026/2027</div>
+    <h1>PJOK Kelas V: Pembahasan Materi & 40 Soal Interaktif</h1>
+    <p>Belajar • Berlatih • Percaya Diri — Disusun lengkap sesuai 6 Kisi-Kisi Ujian PJOK</p>
+  </header>
+
+  <main class="container">
+    <nav class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('materi', this)">📚 Pembahasan Materi (6 Kisi-Kisi)</button>
+      <button class="tab-btn" onclick="switchTab('kuis', this)">✏️ Latihan 40 Soal Interaktif</button>
+      <button class="tab-btn" onclick="switchTab('pembahasan', this)">📋 Semua Soal & Pembahasan</button>
+    </nav>
+
+    <!-- TAB 1: MATERI -->
+    <section id="tab-materi" class="section active">
+      <div class="materi-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">Ringkasan Materi 6 Kisi-Kisi</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Klik setiap topik untuk membuka penjelasan, teknik, dan contohnya.</p>
+        </div>
+        <div class="control-group">
+          <button class="btn btn-outline" onclick="toggleAllMateri(true)">Buka Semua</button>
+          <button class="btn btn-outline" onclick="toggleAllMateri(false)">Tutup Semua</button>
+        </div>
+      </div>
+
+      <!-- Materi 1 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">1</span>Permainan Bola Kasti</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Permainan bola kasti</strong> termasuk ke dalam jenis <strong>permainan bola kecil</strong> yang dimainkan secara beregu (regu pemukul dan regu penjaga).</p>
+          <h4>Alat Pemukul:</h4>
+          <p>Alat untuk memukul bola kasti disebut <strong>tongkat pemukul</strong> (kayu pemukul kasti), berbentuk silinder dari kayu dengan panjang sekitar 50–60 cm.</p>
+          <h4>Teknik Dasar Bola Kasti:</h4>
+          <table>
+            <thead>
+              <tr><th>Teknik Dasar</th><th>Jenis / Cara Melakukan</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Melempar Bola</strong></td>
+                <td>
+                  • <strong>Melambung:</strong> Arah bola tinggi membentuk lengkungan (operan jarak jauh).<br />
+                  • <strong>Mendatar:</strong> Arah bola lurus sejajar dada (operan jarak sedang / mematikan lawan).<br />
+                  • <strong>Menyusur tanah:</strong> Bola menggelinding di tanah (operan jarak dekat).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Menangkap Bola</strong></td>
+                <td>
+                  • Bola melambung: kedua telapak tangan di atas membentuk corong.<br />
+                  • Bola mendatar: kedua tangan terbuka di depan dada.<br />
+                  • Bola menyusur tanah: posisi jongkok/membungkuk, tangan menghadap ke depan bawah.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Memukul Bola</strong></td>
+                <td>Berdiri menyamping, pegang tongkat pemukul, pandang arah datangnya bola, lalu ayunkan tongkat mengenai bola (pukulan melambung, mendatar, atau merendah).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Materi 2 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">2</span>Permainan Bola Voli</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Permainan bola voli</strong> adalah permainan bola besar beregu yang dimainkan oleh dua tim (masing-masing 6 orang).</p>
+          <h4>Fungsi Net & Pukulan Awal:</h4>
+          <ul>
+            <li><strong>Fungsi Net:</strong> Sebagai <strong>pembatas atau pemisah</strong> lapangan antara kedua regu yang bertanding, serta batas ketinggian yang harus dilewati bola saat servis dan serangan.</li>
+            <li><strong>Pukulan untuk Memulai Permainan:</strong> Disebut <strong>servis</strong> (dilakukan dari belakang garis akhir lapangan).</li>
+          </ul>
+          <h4>Teknik Servis Bawah:</h4>
+          <ol>
+            <li>Berdiri di belakang garis lapangan dengan kaki kiri di depan (jika memukul dengan tangan kanan).</li>
+            <li>Bola dipegang tangan kiri di depan pinggang.</li>
+            <li>Ayunkan tangan kanan dari belakang ke depan bawah untuk memukul bagian bawah-belakang bola dengan pangkal telapak tangan atau kepalan tangan.</li>
+            <li>Arahkan bola melewati atas net menuju lapangan lawan.</li>
+          </ol>
+          <div class="tip-box">
+            <strong>Tujuan Servis:</strong> Memulai jalannya permainan sekaligus menjadi <strong>serangan awal</strong> agar bola sulit dikembalikan lawan dan menghasilkan poin.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 3 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">3</span>Senam Irama</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Senam irama</strong> (atau <strong>senam ritmik</strong>) adalah gerakan senam yang dilakukan secara teratur, serasi, dan berkesinambungan <strong>mengikuti irama musik</strong>, ketukan, hitungan, atau nyanyian.</p>
+          <h4>Gerak Dasar & Kombinasi Gerakan:</h4>
+          <ul>
+            <li><strong>Gerakan Kaki:</strong> Langkah biasa, langkah rapat, langkah keseimbangan, langkah depan, dan langkah silang.</li>
+            <li><strong>Gerakan Tangan/Lengan:</strong> Mengayun satu atau dua lengan ke depan, ke belakang, ke samping, memutar lengan, dan menepuk tangan.</li>
+            <li><strong>Gerakan Kepala:</strong> Menoleh ke kanan dan kiri, mengangguk, atau menggeleng perlahan sesuai ketukan.</li>
+          </ul>
+          <div class="tip-box">
+            <strong>Contoh Kombinasi:</strong> Melangkahkan kaki ke samping kanan-kiri sambil mengayunkan kedua lengan ke samping dan menolehkan kepala ke arah gerakan sesuai hitungan 1–8.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 4 -->
+      <div class="materi-item open">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">4</span>Senam Lantai — Klik Kartu untuk Mengingat Gerakan!</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Senam lantai</strong> adalah salah satu cabang olahraga senam yang dilakukan di atas lantai dengan menggunakan alas berupa <strong>matras</strong> untuk menjaga keamanan dan mencegah cedera.</p>
+          <p>Klik setiap kartu gerakan senam lantai di bawah ini untuk melihat cara dan manfaatnya:</p>
+          <div class="flashcard-grid">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Mencium Lutut</div>
+              <div class="fc-hint">Klik untuk lihat penjelasan</div>
+              <div class="fc-back">Duduk kaki lurus ke depan, membungkuk hingga wajah mendekati lutut. Melatih kelenturan punggung & paha.</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Kayang</div>
+              <div class="fc-hint">Klik untuk lihat penjelasan</div>
+              <div class="fc-back">Badan melengkung ke atas seperti busur bertumpu pada kedua tangan & kaki. Melatih kelenturan tulang belakang.</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Sikap Pesawat Terbang</div>
+              <div class="fc-hint">Klik untuk lihat penjelasan</div>
+              <div class="fc-back">Berdiri satu kaki, kaki lain lurus ke belakang, tangan direntangkan. Melatih keseimbangan tubuh.</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Roll Depan</div>
+              <div class="fc-hint">Klik untuk lihat penjelasan</div>
+              <div class="fc-back">Berguling ke depan dengan urutan tangan → tengkuk → punggung → pinggang (dagu menempel dada).</div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="fc-front">Meroda</div>
+              <div class="fc-hint">Klik untuk lihat penjelasan</div>
+              <div class="fc-back">Memutar badan ke samping menyerupai roda bertumpu pada kedua tangan secara bergantian.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 5 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">5</span>Kebugaran Jasmani</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <p><strong>Kebugaran jasmani</strong> adalah <strong>kemampuan tubuh untuk melakukan aktivitas sehari-hari tanpa mengalami kelelahan yang berarti</strong> dan masih memiliki cadangan tenaga untuk kegiatan lainnya.</p>
+          <h4>Mengapa Latihan Kebugaran Jasmani Penting bagi Tubuh?</h4>
+          <ul>
+            <li>Meningkatkan <strong>daya tahan tubuh</strong> agar tidak mudah terserang penyakit.</li>
+            <li>Melatih <strong>kekuatan otot</strong>, kelenturan, kecepatan, dan kelincahan.</li>
+            <li>Melancarkan <strong>peredaran darah</strong> serta menjaga kesehatan jantung dan paru-paru.</li>
+            <li>Membantu menjaga berat badan tetap ideal.</li>
+            <li>Membuat tubuh tetap <strong>segar, bugar, dan bersemangat</strong> saat belajar.</li>
+          </ul>
+          <div class="tip-box">
+            <strong>Contoh Latihan:</strong> Joging (lari santai), bersepeda, lompat tali, senam pagi, dan push-up/sit-up ringan.
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi 6 -->
+      <div class="materi-item">
+        <button class="materi-header" onclick="toggleMateri(this)">
+          <span class="materi-title-wrap"><span class="materi-num">6</span>Berat Badan Ideal</span>
+          <span class="materi-chevron">▼</span>
+        </button>
+        <div class="materi-body">
+          <h4>Bagaimana Cara Mengetahui Berat Badan Ideal?</h4>
+          <ol>
+            <li>Ukur <strong>berat badan (kg)</strong> menggunakan <strong>timbangan badan</strong>.</li>
+            <li>Ukur <strong>tinggi badan (cm/m)</strong> menggunakan <strong>alat ukur tinggi badan</strong>.</li>
+            <li>Bandingkan atau hitung berat badan terhadap tinggi badan (misalnya dengan tabel pertumbuhan anak atau rumus <strong>Indeks Massa Tubuh / IMT</strong>: Berat Badan (kg) ÷ (Tinggi Badan (m) × Tinggi Badan (m))).</li>
+          </ol>
+          <h4>Mengapa Berat Badan Ideal Perlu Diketahui?</h4>
+          <ul>
+            <li>Untuk memantau <strong>status gizi dan kesehatan tubuh</strong> (kurang gizi, normal/ideal, atau kelebihan berat badan/obesitas).</li>
+            <li>Mencegah risiko penyakit akibat kekurangan gizi maupun kelebihan berat badan.</li>
+            <li>Menjadi acuan untuk mengatur <strong>pola makan bergizi seimbang</strong> dan jadwal <strong>olahraga rutin</strong>.</li>
+          </ul>
+          <div class="warn-box">
+            <strong>Ingat!</strong> Jika berat badan berlebih, cara mengatasinya bukan dengan tidak makan sama sekali, melainkan mengatur pola makan sehat dan rajin berolahraga.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KUIS INTERAKTIF -->
+    <section id="tab-kuis" class="section">
+      <div class="card">
+        <div class="quiz-controls">
+          <div class="control-group">
+            <label for="topicFilter" style="font-weight:700;font-size:0.9rem;">Topik:</label>
+            <select id="topicFilter" onchange="applyFilter()">
+              <option value="all">Semua Topik (40 Soal)</option>
+              <option value="1">1. Permainan Bola Kasti (7 Soal)</option>
+              <option value="2">2. Permainan Bola Voli (7 Soal)</option>
+              <option value="3">3. Senam Irama (6 Soal)</option>
+              <option value="4">4. Senam Lantai (8 Soal)</option>
+              <option value="5">5. Kebugaran Jasmani (6 Soal)</option>
+              <option value="6">6. Berat Badan Ideal (6 Soal)</option>
+            </select>
+
+            <label for="modeSelect" style="font-weight:700;font-size:0.9rem;">Mode:</label>
+            <select id="modeSelect" onchange="changeMode()">
+              <option value="belajar">Mode Belajar (Langsung Cek)</option>
+              <option value="ujian">Mode Ujian (Nilai di Akhir)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <button class="btn btn-outline" onclick="shuffleQuestions()">🔀 Acak Soal</button>
+            <button class="btn btn-outline" onclick="resetQuiz()">🔄 Reset</button>
+            <button class="btn btn-success" id="finishBtn" onclick="finishExam()">✅ Selesai & Lihat Nilai</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill"><div class="label">Soal</div><div class="val" id="statPos">1 / 40</div></div>
+        <div class="stat-pill"><div class="label">Terjawab</div><div class="val" id="statAnswered">0 / 40</div></div>
+        <div class="stat-pill"><div class="label">Benar</div><div class="val" id="statCorrect" style="color:var(--success)">0</div></div>
+        <div class="stat-pill"><div class="label">Nilai Sementara</div><div class="val" id="statScore">0</div></div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="result-banner" id="resultBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-weight:700;color:var(--primary-dark);">Hasil Latihan Ujian PJOK Kamu</div>
+            <div class="score-big" id="finalScoreText">0 / 100</div>
+            <div id="finalGradeMsg" style="font-weight:600;margin-top:4px;"></div>
+          </div>
+          <button class="btn btn-primary" onclick="resetQuiz()">Coba Latihan Lagi</button>
+        </div>
+        <div class="topic-recap-grid" id="topicRecapGrid"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card" id="questionCard">
+          <div class="topic-chip" id="qTopic"></div>
+          <div id="qPassageWrap"></div>
+          <p class="q-text" id="qText"></p>
+          <div class="options-list" id="optionsList"></div>
+          <div class="explanation-box" id="explanationBox"></div>
+          <div class="q-nav-footer">
+            <button class="btn btn-outline" id="prevBtn" onclick="moveQuestion(-1)">← Sebelumnya</button>
+            <span id="qCounterFooter" style="font-weight:700;color:var(--muted);font-size:0.9rem;"></span>
+            <button class="btn btn-primary" id="nextBtn" onclick="moveQuestion(1)">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div style="font-weight:800;font-size:0.98rem;">Navigasi Nomor Soal</div>
+          <div class="num-grid" id="numGrid"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1;"></i> Belum</span>
+            <span><i class="dot" style="background:var(--primary-soft);border:1px solid var(--primary);"></i> Dijawab</span>
+            <span><i class="dot" style="background:var(--success-bg);border:1px solid var(--success);"></i> Benar</span>
+            <span><i class="dot" style="background:var(--danger-bg);border:1px solid var(--danger);"></i> Salah</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: SEMUA SOAL & PEMBAHASAN -->
+    <section id="tab-pembahasan" class="section">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;">Daftar Lengkap 40 Soal & Pembahasan PJOK Kelas V</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Cocok untuk dibaca ulang bersama orang tua atau dicetak.</p>
+        </div>
+        <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      </div>
+      <div id="allReviewContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = {
+      1: "1. Permainan Bola Kasti",
+      2: "2. Permainan Bola Voli",
+      3: "3. Senam Irama",
+      4: "4. Senam Lantai",
+      5: "5. Kebugaran Jasmani",
+      6: "6. Berat Badan Ideal"
+    };
+
+    const QUESTIONS = [
+      // 1. Permainan Bola Kasti (1-7)
+      {
+        id: 1, topic: 1,
+        passage: "",
+        question: "Permainan bola kasti termasuk ke dalam jenis permainan ...",
+        options: [
+          "Bola besar",
+          "Bola kecil",
+          "Atletik",
+          "Bela diri"
+        ],
+        answer: 1,
+        explanation: "Bola kasti menggunakan bola berukuran kecil (seukuran genggaman tangan), sehingga termasuk cabang permainan bola kecil, sama seperti rounders dan bulu tangkis."
+      },
+      {
+        id: 2, topic: 1,
+        passage: "",
+        question: "Nama alat yang digunakan untuk memukul bola dalam permainan bola kasti adalah ...",
+        options: [
+          "Raket",
+          "Net",
+          "Tongkat pemukul (kayu pemukul)",
+          "Kok"
+        ],
+        answer: 2,
+        explanation: "Dalam permainan bola kasti, alat pemukulnya berupa tongkat kayu berbentuk silinder yang disebut tongkat pemukul atau kayu pemukul kasti."
+      },
+      {
+        id: 3, topic: 1,
+        passage: "",
+        question: "Untuk mengoper bola kepada teman yang berada pada jarak jauh dalam permainan kasti, teknik lemparan yang paling tepat digunakan adalah lemparan ...",
+        options: [
+          "Melambung",
+          "Menyusur tanah",
+          "Memantul",
+          "Pendek"
+        ],
+        answer: 0,
+        explanation: "Lemparan melambung menghasilkan lintasan bola tinggi dan jauh, sehingga cocok untuk mengoper bola jarak jauh."
+      },
+      {
+        id: 4, topic: 1,
+        passage: "",
+        question: "Saat menangkap bola kasti yang datang menyusur tanah, posisi tubuh yang benar adalah ...",
+        options: [
+          "Berdiri tegak dengan kedua tangan di atas kepala",
+          "Melompat setinggi mungkin sambil merentangkan tangan",
+          "Membungkuk atau jongkok dengan kedua telapak tangan menghadap ke depan bawah",
+          "Membalikkan badan membelakangi arah datangnya bola"
+        ],
+        answer: 2,
+        explanation: "Bola menyusur tanah bergerak rendah di permukaan lapangan, sehingga penangkap harus jongkok/membungkuk dan mengarahkan kedua tangan ke depan bawah untuk menangkap bola."
+      },
+      {
+        id: 5, topic: 1,
+        passage: "",
+        question: "Berikut ini yang merupakan teknik dasar dalam permainan bola kasti adalah ...",
+        options: [
+          "Menendang, menggiring, dan menyundul",
+          "Servis, passing, dan smash",
+          "Melempar, menangkap, dan memukul bola",
+          "Meluncur, mengayun, dan melompat"
+        ],
+        answer: 2,
+        explanation: "Tiga teknik dasar utama dalam permainan bola kasti adalah melempar bola, menangkap bola, dan memukul bola (ditambah berlari)."
+      },
+      {
+        id: 6, topic: 1,
+        passage: "",
+        question: "Untuk mengoper bola secara cepat dan lurus sejajar dada atau untuk mematikan pelari lawan dalam permainan kasti, teknik lemparan yang digunakan adalah lemparan ...",
+        options: [
+          "Melambung",
+          "Mendatar",
+          "Menyusur tanah",
+          "Melingkar"
+        ],
+        answer: 1,
+        explanation: "Lemparan mendatar memiliki arah bola yang lurus sejajar dada dan cepat, sehingga efektif untuk operan jarak sedang maupun mematikan lawan."
+      },
+      {
+        id: 7, topic: 1,
+        passage: "",
+        question: "Saat hendak memukul bola kasti, posisi berdiri yang tepat sebelum mengayunkan tongkat pemukul adalah ...",
+        options: [
+          "Membelakangi pelempar bola",
+          "Berdiri menyamping dengan pandangan ke arah datangnya bola",
+          "Duduk bersila di ruang pemukul",
+          "Berlari mundur menjauhi bola"
+        ],
+        answer: 1,
+        explanation: "Pemukul berdiri menyamping agar ayunan tongkat lebih leluasa dan pandangan selalu fokus ke arah datangnya bola dari pelambung."
+      },
+
+      // 2. Permainan Bola Voli (8-14)
+      {
+        id: 8, topic: 2,
+        passage: "",
+        question: "Dalam permainan bola voli, fungsi utama net adalah sebagai ...",
+        options: [
+          "Tempat duduk wasit pertandingan",
+          "Pembatas atau pemisah area lapangan kedua regu yang bertanding",
+          "Alat untuk memukul bola agar melambung tinggi",
+          "Penanda batas luar lapangan bagian belakang"
+        ],
+        answer: 1,
+        explanation: "Net dipasang membentang di tengah lapangan untuk memisahkan wilayah kedua regu sekaligus menjadi batas ketinggian yang harus dilewati bola."
+      },
+      {
+        id: 9, topic: 2,
+        passage: "",
+        question: "Nama pukulan yang dilakukan untuk memulai permainan bola voli disebut ...",
+        options: [
+          "Smash",
+          "Passing",
+          "Servis",
+          "Blocking"
+        ],
+        answer: 2,
+        explanation: "Servis adalah pukulan pertama dari belakang garis lapangan untuk memulai permainan bola voli maupun memulai kembali setelah terjadi poin."
+      },
+      {
+        id: 10, topic: 2,
+        passage: "Perhatikan langkah-langkah berikut:\n1. Berdiri di belakang garis lapangan dengan salah satu kaki di depan.\n2. Bola dipegang dengan tangan kiri di depan pinggang.\n3. Ayunkan tangan kanan dari belakang ke depan bawah untuk memukul bola.",
+        question: "Langkah-langkah di atas merupakan cara melakukan teknik ...",
+        options: [
+          "Servis atas",
+          "Servis bawah",
+          "Passing atas",
+          "Smash"
+        ],
+        answer: 1,
+        explanation: "Mengayunkan tangan pemukul dari belakang ke arah depan bawah mengenai bagian bawah bola adalah ciri khas teknik servis bawah."
+      },
+      {
+        id: 11, topic: 2,
+        passage: "",
+        question: "Selain untuk memulai permainan, tujuan utama melakukan servis dalam permainan bola voli adalah ...",
+        options: [
+          "Menghentikan pertandingan sementara waktu",
+          "Memberikan bola yang mudah ditangkap lawan",
+          "Sebagai serangan awal agar menyulitkan lawan dan menghasilkan poin",
+          "Mengganti posisi pemain di dalam lapangan"
+        ],
+        answer: 2,
+        explanation: "Servis yang baik diarahkan ke daerah kosong atau sulit dijangkau lawan sehingga menjadi serangan pembuka untuk meraih poin."
+      },
+      {
+        id: 12, topic: 2,
+        passage: "",
+        question: "Bagian tangan yang paling tepat digunakan untuk memukul bola saat melakukan servis bawah adalah ...",
+        options: [
+          "Ujung jari-jari tangan",
+          "Punggung tangan bagian luar",
+          "Pangkal telapak tangan atau tangan yang dikepalkan",
+          "Siku lengan bagian dalam"
+        ],
+        answer: 2,
+        explanation: "Memukul bola menggunakan pangkal telapak tangan atau kepalan tangan yang rapat menghasilkan pantulan bola yang kuat dan terarah melewati net."
+      },
+      {
+        id: 13, topic: 2,
+        passage: "",
+        question: "Posisi pemain saat melakukan pukulan servis dalam permainan bola voli berada di ...",
+        options: [
+          "Tepat di bawah net",
+          "Tengah lapangan lawan",
+          "Belakang garis akhir lapangan",
+          "Luar garis samping lapangan"
+        ],
+        answer: 2,
+        explanation: "Servis wajib dilakukan dari luar garis belakang (belakang garis akhir) lapangan tanpa menginjak garis saat memukul bola."
+      },
+      {
+        id: 14, topic: 2,
+        passage: "",
+        question: "Pada saat melakukan servis bawah, bola voli yang dipegang oleh tangan kiri sebaiknya ...",
+        options: [
+          "Dilempar tinggi-tinggi di atas kepala",
+          "Dilambungkan sedikit sebelum dipukul oleh tangan kanan",
+          "Dijatuhkan ke lantai terlebih dahulu",
+          "Dipegang erat-erat tanpa dilepaskan"
+        ],
+        answer: 1,
+        explanation: "Dalam servis bawah, bola dilambungkan sedikit di depan pinggang tepat sebelum diayun dan dipukul oleh tangan pemukul."
+      },
+
+      // 3. Senam Irama (15-20)
+      {
+        id: 15, topic: 3,
+        passage: "",
+        question: "Gerakan senam yang dilakukan secara teratur mengikuti irama musik, ketukan, atau hitungan disebut ...",
+        options: [
+          "Senam lantai",
+          "Senam irama (senam ritmik)",
+          "Senam ketangkasan",
+          "Atletik"
+        ],
+        answer: 1,
+        explanation: "Senam irama (senam ritmik) adalah rangkaian gerak tubuh yang dilakukan selaras mengikuti irama musik, ketukan, atau nyanyian."
+      },
+      {
+        id: 16, topic: 3,
+        passage: "",
+        question: "Berikut ini yang termasuk gerakan dasar kaki dalam senam irama adalah ...",
+        options: [
+          "Mengayun kedua lengan ke atas",
+          "Menolehkan kepala ke kanan dan ke kiri",
+          "Langkah biasa, langkah rapat, dan langkah keseimbangan",
+          "Memutar pergelangan tangan di depan dada"
+        ],
+        answer: 2,
+        explanation: "Langkah biasa, langkah rapat, dan langkah keseimbangan merupakan gerak dasar langkah kaki dalam senam irama."
+      },
+      {
+        id: 17, topic: 3,
+        passage: "",
+        question: "Saat melakukan kombinasi gerakan tangan, kaki, dan kepala dalam senam irama, hal utama yang harus diperhatikan adalah ...",
+        options: [
+          "Bergerak secepat mungkin tanpa memperhatikan musik",
+          "Keserasian gerakan dengan irama musik atau hitungan",
+          "Mengangkat beban berat sambil melangkah",
+          "Menahan napas selama musik diputar"
+        ],
+        answer: 1,
+        explanation: "Kunci utama senam irama adalah keserasian antara gerakan kaki, ayunan tangan, dan gerak kepala dengan irama musik atau ketukan."
+      },
+      {
+        id: 18, topic: 3,
+        passage: "",
+        question: "Contoh kombinasi gerakan tangan, kaki, dan kepala dalam senam irama adalah ...",
+        options: [
+          "Duduk diam mendengarkan lagu dari awal sampai akhir",
+          "Melangkahkan kaki ke samping sambil mengayunkan kedua lengan dan menoleh ke arah langkah",
+          "Berlari kencang mengelilingi lapangan sepak bola",
+          "Tidur telentang di atas matras sambil memejamkan mata"
+        ],
+        answer: 1,
+        explanation: "Melangkah (gerak kaki), mengayun lengan (gerak tangan), dan menoleh (gerak kepala) secara serentak merupakan contoh kombinasi gerak senam irama."
+      },
+      {
+        id: 19, topic: 3,
+        passage: "",
+        question: "Selain musik, senam irama dapat diiringi dengan ...",
+        options: [
+          "Suara peluit yang ditiup terus-menerus",
+          "Hitungan, tepuk tangan, atau nyanyian yang berirama",
+          "Teriakan bebas tanpa aturan",
+          "Suara mesin kendaraan"
+        ],
+        answer: 1,
+        explanation: "Iringan senam irama tidak harus berupa musik rekaman, tetapi juga bisa berupa hitungan (1–8), tepuk tangan, atau nyanyian yang berirama teratur."
+      },
+      {
+        id: 20, topic: 3,
+        passage: "",
+        question: "Unsur-unsur penting yang dilatih dan harus tampak saat melakukan senam irama adalah ...",
+        options: [
+          "Kekuatan mengangkat beban berat",
+          "Keluwesan, kelenturan, keseimbangan, dan ketepatan irama",
+          "Kecepatan berlari jarak jauh",
+          "Kemampuan menahan napas di dalam air"
+        ],
+        answer: 1,
+        explanation: "Senam irama menekankan keluwesan gerak, kelenturan tubuh, keseimbangan, kekompakan, serta ketepatan mengikuti irama."
+      },
+
+      // 4. Senam Lantai (21-28)
+      {
+        id: 21, topic: 4,
+        passage: "",
+        question: "Cabang olahraga senam yang dilakukan di atas lantai dengan beralaskan matras disebut ...",
+        options: [
+          "Senam irama",
+          "Senam lantai",
+          "Lari jarak pendek",
+          "Permainan bola kecil"
+        ],
+        answer: 1,
+        explanation: "Senam lantai dilakukan di atas lantai dengan alas matras untuk menjaga keselamatan dan mengurangi risiko cedera saat berguling atau bertumpu."
+      },
+      {
+        id: 22, topic: 4,
+        passage: "",
+        question: "Gerakan duduk dengan kedua kaki lurus ke depan lalu membungkukkan badan hingga wajah mendekati lutut disebut gerakan ...",
+        options: [
+          "Kayang",
+          "Meroda",
+          "Mencium lutut",
+          "Sikap pesawat terbang"
+        ],
+        answer: 2,
+        explanation: "Gerakan mencium lutut dilakukan dengan posisi kaki lurus dan badan membungkuk ke depan untuk melatih kelenturan otot punggung dan paha belakang."
+      },
+      {
+        id: 23, topic: 4,
+        passage: "",
+        question: "Posisi badan melengkung ke atas seperti busur dengan bertumpu pada kedua telapak tangan dan kedua telapak kaki di matras adalah gerakan ...",
+        options: [
+          "Roll depan",
+          "Kayang",
+          "Mencium lutut",
+          "Sikap lilin"
+        ],
+        answer: 1,
+        explanation: "Gerakan kayang membentuk lengkungan tubuh ke atas bertumpu pada kedua tangan dan kaki, berguna untuk melatih kelenturan tulang belakang."
+      },
+      {
+        id: 24, topic: 4,
+        passage: "",
+        question: "Gerakan senam lantai yang sangat baik untuk melatih keseimbangan tubuh dengan bertumpu pada satu kaki dan merentangkan kedua lengan ke samping disebut ...",
+        options: [
+          "Sikap pesawat terbang",
+          "Roll depan",
+          "Kayang",
+          "Meroda"
+        ],
+        answer: 0,
+        explanation: "Sikap pesawat terbang bertumpu pada satu kaki sementara kaki lainnya diangkat lurus ke belakang dan kedua tangan direntangkan ke samping, sehingga melatih keseimbangan."
+      },
+      {
+        id: 25, topic: 4,
+        passage: "",
+        question: "Perbedaan utama antara gerakan roll depan dan meroda dalam senam lantai adalah ...",
+        options: [
+          "Roll depan dilakukan di air, sedangkan meroda di darat",
+          "Roll depan menggulingkan badan ke depan, sedangkan meroda memutar badan ke samping bertumpu pada kedua tangan secara bergantian",
+          "Roll depan tidak memakai matras, sedangkan meroda memakai bola",
+          "Roll depan hanya memakai kaki, sedangkan meroda hanya memakai kepala"
+        ],
+        answer: 1,
+        explanation: "Roll depan (guling depan) adalah gerakan berguling ke depan melalui tengkuk dan punggung, sedangkan meroda adalah gerakan memutar tubuh ke samping menyerupai roda."
+      },
+      {
+        id: 26, topic: 4,
+        passage: "",
+        question: "Saat melakukan gerakan roll depan (guling depan), posisi dagu yang benar agar kepala tidak terbentur matras adalah ...",
+        options: [
+          "Diangkat ke atas menatap langit-langit",
+          "Menempel pada dada",
+          "Menoleh ke samping kanan",
+          "Menoleh ke samping kiri"
+        ],
+        answer: 1,
+        explanation: "Menempelkan dagu ke dada membuat bagian yang menyentuh matras adalah tengkuk/punggung atas (bukan ubun-ubun kepala), sehingga aman dari cedera."
+      },
+      {
+        id: 27, topic: 4,
+        passage: "",
+        question: "Urutan bagian tubuh yang menyentuh matras saat melakukan gerakan roll depan (guling depan) adalah ...",
+        options: [
+          "Kepala bagian atas → perut → lutut",
+          "Kedua telapak tangan → tengkuk → punggung → pinggang → panggul",
+          "Kedua siku → dada → ujung kaki",
+          "Punggung → kepala → telapak tangan"
+        ],
+        answer: 1,
+        explanation: "Roll depan dimulai dengan bertumpu pada kedua telapak tangan, lalu tengkuk menyentuh matras diikuti punggung, pinggang, dan panggul secara berurutan."
+      },
+      {
+        id: 28, topic: 4,
+        passage: "",
+        question: "Manfaat utama penggunaan matras dalam kegiatan senam lantai adalah untuk ...",
+        options: [
+          "Membuat gerakan menjadi lebih lambat",
+          "Melindungi tubuh dari benturan dan mencegah cedera",
+          "Memperberat beban tubuh saat berguling",
+          "Menggantikan sepatu olahraga"
+        ],
+        answer: 1,
+        explanation: "Matras berfungsi sebagai bantalan pengaman agar tubuh tidak langsung membentur lantai yang keras sehingga mencegah cedera."
+      },
+
+      // 5. Kebugaran Jasmani (29-34)
+      {
+        id: 29, topic: 5,
+        passage: "",
+        question: "Pengertian kebugaran jasmani yang paling tepat adalah ...",
+        options: [
+          "Kemampuan tubuh mengangkat benda yang sangat berat sekali saja",
+          "Kemampuan tubuh melakukan aktivitas sehari-hari tanpa mengalami kelelahan yang berarti",
+          "Keadaan tubuh yang selalu tidur sepanjang hari",
+          "Kemampuan berlari tanpa pernah minum air"
+        ],
+        answer: 1,
+        explanation: "Kebugaran jasmani adalah kesanggupan tubuh melakukan aktivitas sehari-hari secara efisien tanpa kelelahan berarti dan masih memiliki cadangan tenaga."
+      },
+      {
+        id: 30, topic: 5,
+        passage: "",
+        question: "Mengapa latihan kebugaran jasmani secara rutin sangat penting bagi tubuh kita?",
+        options: [
+          "Agar tubuh menjadi cepat lelah saat bermain",
+          "Untuk menjaga daya tahan tubuh, kekuatan otot, dan kesehatan jantung",
+          "Supaya kita tidak perlu makan makanan bergizi",
+          "Agar berat badan bertambah secara berlebihan"
+        ],
+        answer: 1,
+        explanation: "Latihan kebugaran jasmani meningkatkan daya tahan tubuh, kekuatan otot, kelenturan, serta melancarkan peredaran darah dan kesehatan jantung."
+      },
+      {
+        id: 31, topic: 5,
+        passage: "",
+        question: "Latihan lari santai (joging) secara teratur sangat bermanfaat untuk melatih ...",
+        options: [
+          "Penglihatan mata",
+          "Daya tahan jantung dan paru-paru",
+          "Kemampuan menghafal pelajaran",
+          "Kekuatan jari-jari tangan"
+        ],
+        answer: 1,
+        explanation: "Joging termasuk latihan kardiorespirasi yang efektif meningkatkan daya tahan jantung, paru-paru, dan pernapasan."
+      },
+      {
+        id: 32, topic: 5,
+        passage: "",
+        question: "Seseorang yang memiliki tingkat kebugaran jasmani yang baik saat mengikuti pelajaran di sekolah akan terasa ...",
+        options: [
+          "Mudah mengantuk dan lemas",
+          "Sering pusing dan tidak bersemangat",
+          "Tetap segar, bugar, dan bersemangat dalam belajar",
+          "Cepat kehabisan napas saat berjalan ke kelas"
+        ],
+        answer: 2,
+        explanation: "Tubuh yang bugar memiliki suplai oksigen dan energi yang baik sehingga siswa tetap segar dan fokus saat belajar."
+      },
+      {
+        id: 33, topic: 5,
+        passage: "",
+        question: "Berikut ini yang termasuk contoh aktivitas untuk melatih kebugaran jasmani adalah ...",
+        options: [
+          "Bermain gim di ponsel selama 5 jam tanpa bergerak",
+          "Bersepeda, lompat tali, lari pagi, dan senam",
+          "Tidur siang terlalu lama setiap hari",
+          "Makan camilan manis sambil menonton televisi"
+        ],
+        answer: 1,
+        explanation: "Bersepeda, lompat tali, lari pagi, dan senam adalah aktivitas fisik teratur yang melatih kekuatan, kelincahan, serta daya tahan tubuh."
+      },
+      {
+        id: 34, topic: 5,
+        passage: "",
+        question: "Sebelum melakukan latihan inti kebugaran jasmani, sebaiknya kita melakukan pemanasan terlebih dahulu agar ...",
+        options: [
+          "Otot menjadi kaku dan mudah kram",
+          "Suhu tubuh meningkat, otot siap bergerak, dan terhindar dari cedera",
+          "Napas menjadi tersengal-sengal sebelum latihan",
+          "Latihan cepat selesai tanpa berkeringat"
+        ],
+        answer: 1,
+        explanation: "Pemanasan mempersiapkan otot dan persendian sebelum latihan berat sehingga mengurangi risiko kram dan cedera."
+      },
+
+      // 6. Berat Badan Ideal (35-40)
+      {
+        id: 35, topic: 6,
+        passage: "",
+        question: "Alat yang kita perlukan untuk mengetahui apakah berat badan kita sudah ideal adalah ...",
+        options: [
+          "Termometer dan stopwatch",
+          "Timbangan badan dan alat ukur tinggi badan",
+          "Penggaris segitiga dan jangka",
+          "Gelas ukur dan neraca pegas"
+        ],
+        answer: 1,
+        explanation: "Untuk mengetahui berat badan ideal (misalnya melalui Indeks Massa Tubuh / IMT atau tabel standar), kita harus mengukur berat badan dengan timbangan dan tinggi badan dengan alat ukur tinggi badan."
+      },
+      {
+        id: 36, topic: 6,
+        passage: "",
+        question: "Cara mengetahui berat badan ideal seseorang dilakukan dengan membandingkan atau menghitung antara ...",
+        options: [
+          "Berat badan dan usia lahir saja",
+          "Tinggi badan dan panjang lengan",
+          "Berat badan (kg) dengan tinggi badan (m/cm)",
+          "Lingkar kepala dan ukuran sepatu"
+        ],
+        answer: 2,
+        explanation: "Status berat badan ideal ditentukan dengan membandingkan atau menghitung rasio berat badan terhadap tinggi badan (misalnya dengan IMT atau rumus berat badan ideal)."
+      },
+      {
+        id: 37, topic: 6,
+        passage: "",
+        question: "Mengapa kita perlu mengetahui berat badan ideal tubuh kita?",
+        options: [
+          "Untuk pamer kepada teman-teman di sekolah",
+          "Untuk mengetahui status gizi dan kesehatan tubuh agar terhindar dari kurang gizi maupun obesitas",
+          "Supaya kita berhenti berolahraga selamanya",
+          "Agar bisa makan makanan cepat saji setiap waktu"
+        ],
+        answer: 1,
+        explanation: "Mengetahui berat badan ideal membantu memantau status gizi sehingga kita bisa mencegah kekurangan gizi maupun kelebihan berat badan (obesitas)."
+      },
+      {
+        id: 38, topic: 6,
+        passage: "",
+        question: "Jika hasil pengukuran menunjukkan berat badan seseorang melebihi batas ideal (kelebihan berat badan), langkah sehat yang sebaiknya dilakukan adalah ...",
+        options: [
+          "Tidak makan sama sekali selama satu minggu",
+          "Mengatur pola makan bergizi seimbang dan rutin berolahraga",
+          "Terus tidur sepanjang hari agar tidak lapar",
+          "Minum minuman bersoda setiap hari"
+        ],
+        answer: 1,
+        explanation: "Berat badan berlebih diatasi secara sehat dengan menjaga pola makan bergizi seimbang (mengurangi gula/lemak berlebih) serta rutin melakukan aktivitas fisik/olahraga."
+      },
+      {
+        id: 39, topic: 6,
+        passage: "",
+        question: "Manfaat menjaga berat badan tetap berada pada kondisi ideal adalah ...",
+        options: [
+          "Tubuh menjadi sulit bergerak dan mudah lelah",
+          "Tubuh lebih sehat, lincah bergerak, dan terhindar dari berbagai penyakit",
+          "Daya tahan tubuh menjadi menurun drastis",
+          "Pertumbuhan tinggi badan menjadi terhenti"
+        ],
+        answer: 1,
+        explanation: "Berat badan yang ideal membuat tubuh tetap sehat, lincah saat beraktivitas, serta menurunkan risiko berbagai gangguan kesehatan."
+      },
+      {
+        id: 40, topic: 6,
+        passage: "",
+        question: "Salah satu cara menghitung status berat badan ideal berdasarkan perbandingan berat badan (kg) dan tinggi badan (m) adalah menggunakan ...",
+        options: [
+          "Indeks Massa Tubuh (IMT)",
+          "Kecepatan lari sprint",
+          "Jarak lemparan bola kasti",
+          "Tinggi lompatan ke atas"
+        ],
+        answer: 0,
+        explanation: "Indeks Massa Tubuh (IMT) dihitung dari berat badan (kg) dibagi kuadrat tinggi badan (m) untuk mengetahui kategori kurus, ideal/normal, atau berlebih."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let userAnswers = {}; // key: question.id, value: option index
+    let mode = "belajar"; // 'belajar' | 'ujian'
+    let examFinished = false;
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+      if (tabName === "kuis") renderQuiz();
+    }
+
+    function toggleMateri(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    function toggleAllMateri(open) {
+      document.querySelectorAll(".materi-item").forEach(item => {
+        item.classList.toggle("open", open);
+      });
+    }
+
+    function applyFilter() {
+      const val = document.getElementById("topicFilter").value;
+      if (val === "all") {
+        filteredQuestions = [...QUESTIONS];
+      } else {
+        const t = parseInt(val, 10);
+        filteredQuestions = QUESTIONS.filter(q => q.topic === t);
+      }
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function changeMode() {
+      mode = document.getElementById("modeSelect").value;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function shuffleQuestions() {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      filteredQuestions.forEach(q => delete userAnswers[q.id]);
+      currentIndex = 0;
+      examFinished = false;
+      document.getElementById("resultBanner").classList.remove("show");
+      saveState();
+      renderQuiz();
+    }
+
+    function selectOption(optIdx) {
+      const q = filteredQuestions[currentIndex];
+      if (mode === "belajar" && userAnswers[q.id] !== undefined) return;
+      if (mode === "ujian" && examFinished) return;
+
+      userAnswers[q.id] = optIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function moveQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < filteredQuestions.length) {
+        currentIndex = next;
+        renderQuiz();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      renderQuiz();
+    }
+
+    function finishExam() {
+      examFinished = true;
+      const total = filteredQuestions.length;
+      let correct = 0;
+      const byTopic = {};
+
+      filteredQuestions.forEach(q => {
+        if (!byTopic[q.topic]) byTopic[q.topic] = { total: 0, correct: 0 };
+        byTopic[q.topic].total++;
+        if (userAnswers[q.id] === q.answer) {
+          correct++;
+          byTopic[q.topic].correct++;
+        }
+      });
+
+      const score = Math.round((correct / total) * 100);
+      document.getElementById("finalScoreText").textContent = `${score} / 100 (${correct} dari ${total} benar)`;
+
+      let msg = "";
+      if (score >= 90) msg = "🌟 Luar biasa! Kamu sudah sangat siap menghadapi ujian PJOK!";
+      else if (score >= 75) msg = "👍 Bagus sekali! Tinggal mengulang sedikit topik yang masih salah.";
+      else if (score >= 60) msg = "💪 Cukup baik! Yuk pelajari lagi pembahasan materi di Tab 1.";
+      else msg = "📖 Tetap semangat! Baca lagi ringkasan materi lalu coba latihan ulang ya.";
+      document.getElementById("finalGradeMsg").textContent = msg;
+
+      const recapGrid = document.getElementById("topicRecapGrid");
+      recapGrid.innerHTML = "";
+      Object.keys(byTopic).forEach(tKey => {
+        const item = byTopic[tKey];
+        const ok = item.correct === item.total;
+        const div = document.createElement("div");
+        div.className = "recap-item";
+        div.innerHTML = `<span>${TOPICS[tKey]}</span><strong style="color:${ok ? 'var(--success)' : 'var(--warning)'}">${item.correct}/${item.total}</strong>`;
+        recapGrid.appendChild(div);
+      });
+
+      document.getElementById("resultBanner").classList.add("show");
+      renderQuiz();
+      document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderQuiz() {
+      const total = filteredQuestions.length;
+      const q = filteredQuestions[currentIndex];
+      const chosen = userAnswers[q.id];
+      const reveal = (mode === "belajar" && chosen !== undefined) || examFinished;
+
+      // Stats
+      let answeredCount = 0;
+      let correctCount = 0;
+      filteredQuestions.forEach(item => {
+        if (userAnswers[item.id] !== undefined) {
+          answeredCount++;
+          if (userAnswers[item.id] === item.answer) correctCount++;
+        }
+      });
+
+      document.getElementById("statPos").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("statAnswered").textContent = `${answeredCount} / ${total}`;
+      document.getElementById("statCorrect").textContent = (mode === "belajar" || examFinished) ? correctCount : "-";
+      const scoreNow = Math.round((correctCount / total) * 100);
+      document.getElementById("statScore").textContent = (mode === "belajar" || examFinished) ? scoreNow : "-";
+      document.getElementById("progressFill").style.width = `${(answeredCount / total) * 100}%`;
+
+      // Question content
+      document.getElementById("qTopic").textContent = `Soal #${q.id} • ${TOPICS[q.topic]}`;
+      const passageWrap = document.getElementById("qPassageWrap");
+      passageWrap.innerHTML = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+      document.getElementById("qText").textContent = `${currentIndex + 1}. ${q.question}`;
+
+      // Options
+      const optsEl = document.getElementById("optionsList");
+      optsEl.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (reveal) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add("correct");
+          else if (idx === chosen && chosen !== q.answer) btn.classList.add("wrong");
+        } else if (idx === chosen) {
+          btn.classList.add("selected");
+        }
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optsEl.appendChild(btn);
+      });
+
+      // Explanation
+      const expBox = document.getElementById("explanationBox");
+      if (reveal) {
+        const isCorrect = chosen === q.answer;
+        expBox.className = `explanation-box show ${isCorrect ? "ok" : "err"}`;
+        const statusText = chosen === undefined
+          ? `Belum dijawab • Kunci Jawaban: ${LETTERS[q.answer]}`
+          : (isCorrect ? `✅ Benar! (Jawaban: ${LETTERS[q.answer]})` : `❌ Kurang tepat. Kunci Jawaban: ${LETTERS[q.answer]}`);
+        expBox.innerHTML = `<strong>${statusText}</strong><div style="margin-top:6px;"><strong>Pembahasan:</strong> ${q.explanation}</div>`;
+      } else {
+        expBox.className = "explanation-box";
+        expBox.innerHTML = "";
+      }
+
+      // Footer
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === total - 1;
+      document.getElementById("qCounterFooter").textContent = `Soal ${currentIndex + 1} dari ${total}`;
+
+      // Number Grid
+      const grid = document.getElementById("numGrid");
+      grid.innerHTML = "";
+      filteredQuestions.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.className = "num-btn";
+        b.textContent = i + 1;
+        if (i === currentIndex) b.classList.add("current");
+        const ans = userAnswers[item.id];
+        if (ans !== undefined) {
+          if (mode === "belajar" || examFinished) {
+            b.classList.add(ans === item.answer ? "correct" : "wrong");
+          } else {
+            b.classList.add("answered");
+          }
+        }
+        b.onclick = () => jumpTo(i);
+        grid.appendChild(b);
+      });
+    }
+
+    function renderAllReview() {
+      const container = document.getElementById("allReviewContainer");
+      container.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+        const passageHtml = q.passage ? `<div class="q-passage">${q.passage}</div>` : "";
+        const optsHtml = q.options.map((o, i) => {
+          const bold = i === q.answer ? "font-weight:700;color:var(--success);" : "";
+          return `<div style="${bold}">${LETTERS[i]}. ${o}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div class="topic-chip">${TOPICS[q.topic]}</div>
+          ${passageHtml}
+          <div style="font-weight:700;margin-bottom:8px;">${idx + 1}. ${q.question}</div>
+          <div style="padding-left:6px;font-size:0.94rem;">${optsHtml}</div>
+          <div class="review-ans">
+            <strong>Kunci Jawaban: ${LETTERS[q.answer]}</strong><br />
+            <strong>Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("pjok_kls5_answers", JSON.stringify(userAnswers));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("pjok_kls5_answers");
+        if (saved) userAnswers = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    loadState();
+    renderAllReview();
+    renderQuiz();
+  </script>
+</body>
+</html>
